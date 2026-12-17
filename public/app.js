@@ -2452,6 +2452,8 @@ function render(){
       el.classList.add('has-image');
       const img=document.createElement('img');
       img.className='node-image'; img.src=n.image; img.alt=n.imageAlt||'attachment';
+      if(Number.isFinite(n.imageWidth) && n.imageWidth > 0) img.style.width=n.imageWidth+'px';
+      if(Number.isFinite(n.imageHeight) && n.imageHeight > 0) img.style.height=n.imageHeight+'px';
       img.addEventListener('mousedown',ev=>ev.stopPropagation());
       // Guarded even though sanitizeMapData() already vets n.image: a javascript:
       // URL here would run in a window that inherits this origin.
@@ -10270,6 +10272,12 @@ function sanitizeNodeFields(n){
   if('marker' in n && !(typeof n.marker === 'string' && n.marker.length <= 16 && !/[<>&"']/.test(n.marker))) delete n.marker;
   if('fontSize' in n && !(typeof n.fontSize === 'number' && isFinite(n.fontSize) && n.fontSize >= 6 && n.fontSize <= 96)) delete n.fontSize;
   if('align' in n && !NODE_ALIGNS.has(n.align)) delete n.align;
+  // Imported maps can carry the image's original on-canvas dimensions. Keep
+  // them separate from the image's intrinsic pixel size so thumbnails render
+  // at the size used by the source mind map.
+  for(const k of ['imageWidth','imageHeight']){
+    if(k in n && !(typeof n[k] === 'number' && Number.isFinite(n[k]) && n[k] >= 1 && n[k] <= 1200)) delete n[k];
+  }
   if('image' in n && !safeImageUrl(n.image)){
     if(typeof n.image === 'string' && n.image.length > MAX_IMAGE_LOAD_CHARS) console.warn('dropped an image of '+n.image.length+' characters from node '+n.id+' (limit '+MAX_IMAGE_LOAD_CHARS+')');
     delete n.image;
@@ -11305,17 +11313,226 @@ function parseFreemind(text, filename){
   return convertFreemindToMap(doc, filename);
 }
 
+
+// ---- Zhixi native archive (.zxm) import -----------------------------------
+// A .zxm export is a ZIP archive containing content.json, metadata.json and
+// resources/<resourceId>.png. Images are embedded in the archive, so the
+// importer uses those bytes rather than the signed OSS URLs in content.json.
+async function _zxmReadZipEntries(buf){
+  const bytes = new Uint8Array(buf), dv = new DataView(buf);
+  let eocd = -1;
+  const floor = Math.max(0, bytes.length - 65557);
+  for(let i=bytes.length-22; i>=floor; i--){
+    if(dv.getUint32(i,true)===0x06054b50){ eocd=i; break; }
+  }
+  if(eocd<0) throw new Error('不是有效的知犀文件：未找到 ZIP 目录');
+  const count = dv.getUint16(eocd+10,true);
+  const cdOffset = dv.getUint32(eocd+16,true);
+  const files = Object.create(null);
+  let p = cdOffset;
+  for(let i=0;i<count;i++){
+    if(p+46>bytes.length || dv.getUint32(p,true)!==0x02014b50) break;
+    const flags = dv.getUint16(p+8,true);
+    const method = dv.getUint16(p+10,true);
+    const compSize = dv.getUint32(p+20,true);
+    const nameLen = dv.getUint16(p+28,true);
+    const extraLen = dv.getUint16(p+30,true);
+    const commentLen = dv.getUint16(p+32,true);
+    const localOff = dv.getUint32(p+42,true);
+    const name = new TextDecoder('utf-8').decode(bytes.subarray(p+46,p+46+nameLen)).replace(/\\/g,'/');
+    p += 46+nameLen+extraLen+commentLen;
+    if(name.endsWith('/')) continue;
+    if(flags & 1) throw new Error('知犀文件包含加密条目，暂不支持导入');
+    if(localOff+30>bytes.length || dv.getUint32(localOff,true)!==0x04034b50) continue;
+    const localNameLen = dv.getUint16(localOff+26,true);
+    const localExtraLen = dv.getUint16(localOff+28,true);
+    const start = localOff+30+localNameLen+localExtraLen;
+    const comp = bytes.subarray(start,start+compSize);
+    let out;
+    if(method===0) out = new Uint8Array(comp);
+    else if(method===8){
+      if(typeof DecompressionStream==='undefined') throw new Error('当前浏览器不支持 ZIP 解压，请使用新版 Chrome 或 Edge');
+      const stream = new Response(comp).body.pipeThrough(new DecompressionStream('deflate-raw'));
+      out = new Uint8Array(await new Response(stream).arrayBuffer());
+    } else {
+      throw new Error('知犀文件使用了暂不支持的 ZIP 压缩方式：'+method);
+    }
+    files[name] = out;
+  }
+  return files;
+}
+function zxmBytesToBase64(bytes){
+  let binary = '';
+  const step = 0x8000;
+  for(let i=0;i<bytes.length;i+=step){
+    binary += String.fromCharCode(...bytes.subarray(i,Math.min(i+step,bytes.length)));
+  }
+  return btoa(binary);
+}
+function zxmMimeFromName(name){
+  const ext = String(name||'').split('.').pop().toLowerCase();
+  return ({png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',svg:'image/svg+xml'})[ext] || 'application/octet-stream';
+}
+function zxmChildren(node){
+  const groups = node && node.children;
+  if(!groups || typeof groups!=='object') return [];
+  const out = [];
+  for(const key of Object.keys(groups)){
+    const value = groups[key];
+    if(Array.isArray(value)) out.push(...value);
+  }
+  return out;
+}
+function zxmDeltaToHtml(data){
+  const ops = data && data.richText && data.richText.ops;
+  if(!Array.isArray(ops)) return String((data&&data.text)||'');
+  const formatted = ops.some(op=>op && typeof op==='object' && op.attributes && Object.keys(op.attributes).length);
+  if(!formatted) return data && data.text!=null ? String(data.text) : ops.map(op=>typeof op.insert==='string'?op.insert:'').join('');
+  const esc = value => String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  return ops.map(op=>{
+    if(!op || typeof op.insert!=='string') return '';
+    const a = op.attributes || {};
+    let html = esc(op.insert).replace(/\r\n?|\n/g,'<br>');
+    const styles = [];
+    const color = typeof a.color==='string' && /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(a.color) ? a.color : '';
+    const background = typeof a.background==='string' && /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(a.background) ? a.background : '';
+    if(color) styles.push('color:'+color);
+    if(background) styles.push('background-color:'+background);
+    if(a.bold) styles.push('font-weight:bold');
+    if(a.italic) styles.push('font-style:italic');
+    const decorations = [];
+    if(a.underline) decorations.push('underline');
+    if(a.strike) decorations.push('line-through');
+    if(decorations.length) styles.push('text-decoration:'+decorations.join(' '));
+    if(a.size==='small') styles.push('font-size:12px');
+    else if(a.size==='large') styles.push('font-size:20px');
+    else if(a.size==='huge') styles.push('font-size:26px');
+    else if(typeof a.size==='string' && /^\d{1,2}px$/.test(a.size)) styles.push('font-size:'+a.size);
+    if(styles.length) html='<span style="'+styles.join(';')+'">'+html+'</span>';
+    if(typeof a.link==='string' && /^https?:\/\//i.test(a.link)) html='<a href="'+esc(a.link)+'" target="_blank" rel="noopener noreferrer">'+html+'</a>';
+    if(a.code) html='<code>'+html+'</code>';
+    return html;
+  }).join('');
+}
+function convertZxmToMap(d, filename, files){
+  const contents = Array.isArray(d && d.contents) ? d.contents : [];
+  const item = contents.find(c=>c && c.root && c.type==='mind') || contents.find(c=>c && c.root) || null;
+  if(!item || !item.root) throw new Error('未找到知犀思维导图内容（content.json）');
+  const nodes = {};
+  const resourceNames = Object.keys(files||{});
+  const resourceById = new Map();
+  resourceNames.forEach(name=>{
+    const m = name.match(/(?:^|\/)resources\/([^/]+)$/i);
+    if(m) resourceById.set(m[1].replace(/\.[^.]+$/,''), name);
+  });
+  let counter = 0, rootId = null, imageCount = 0, missingImages = 0;
+  const layoutRaw = (item.config && item.config.template) || 'right';
+  const layouts = new Set(['balanced','right','left','down','up','timeline','stair','radial','grid','matrix','treetable','fishbone']);
+  const layout = layouts.has(layoutRaw) ? layoutRaw : 'right';
+  const imageDataUrl = image=>{
+    if(!image || typeof image!=='object') return null;
+    const rid = String(image.resourceId||'');
+    const path = rid ? resourceById.get(rid) : null;
+    if(path && files[path]){
+      const bytes = files[path];
+      const mime = zxmMimeFromName(path);
+      const dataUrl = 'data:'+mime+';base64,'+zxmBytesToBase64(bytes);
+      if(dataUrl.length > 16000000) throw new Error('图片超过 MindSpark 单图导入上限：'+(image.name||rid));
+      imageCount++;
+      return dataUrl;
+    }
+    if(typeof image.url==='string' && /^https:\/\//i.test(image.url)){
+      missingImages++;
+      return image.url;
+    }
+    missingImages++;
+    return null;
+  };
+  const walk = (source, parentId, isRoot, rootChildIndex)=>{
+    const data = source && source.data || {};
+    const id = 'zxm'+(counter++);
+    const text = zxmDeltaToHtml(data);
+    const node = {id,parent:parentId,x:0,y:0,text};
+    if(isRoot){ rootId=id; node.side='root'; }
+    else if(parentId===rootId){
+      const rootCount = zxmChildren(item.root).length;
+      node.side = layout==='left' ? 'left' : layout==='right' ? 'right'
+        : rootChildIndex < Math.ceil(rootCount/2) ? 'right' : 'left';
+    }
+    if(data.expanded===false || data.collapsed===true) node.collapsed=true;
+    const image = imageDataUrl(data.image);
+    if(image){
+      node.image=image;
+      node.imageAlt=(data.image && data.image.name) || '图片';
+      const iw=Number(data.image.width), ih=Number(data.image.height);
+      if(Number.isFinite(iw) && iw>=1 && iw<=1200) node.imageWidth=iw;
+      if(Number.isFinite(ih) && ih>=1 && ih<=1200) node.imageHeight=ih;
+    }
+    const style = data.style || data;
+    const textColor = style.textColor || style.color;
+    if(typeof textColor==='string' && /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(textColor)) node.textColor=textColor;
+    const bg = style.backgroundColor || style.fill;
+    if(typeof bg==='string' && /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(bg)) node.color=bg;
+    const fs=Number(style.fontSize);
+    if(Number.isFinite(fs) && fs>=6 && fs<=96) node.fontSize=fs;
+    if(style.bold===true || style.fontWeight==='bold') node.bold=true;
+    if(style.italic===true || style.fontStyle==='italic') node.italic=true;
+    if(style.underline===true) node.underline=true;
+    if(style.strike===true) node.strike=true;
+    if(['left','center','right'].includes(style.align)) node.align=style.align;
+    const note = data.note || data.notes;
+    if(typeof note==='string' && note.trim()) node.notes=note.replace(/\r\n?/g,'\n').replace(/\n/g,'<br>');
+    nodes[id]=node;
+    const kids=zxmChildren(source);
+    kids.forEach((child,i)=>walk(child,id,false,isRoot?i:0));
+    return id;
+  };
+  walk(item.root,null,true,0);
+  const rootText = String((item.root.data && item.root.data.text) || '').replace(/[\r\n]+$/,'').trim();
+  const fallbackTitle = String(filename||'知犀导图').replace(/\.zxm_?$/i,'').replace(/^_+|_+$/g,'');
+  const theme = item.config && item.config.theme;
+  const map = {
+    id:uid(),
+    title:rootText || fallbackTitle || '导入的知犀导图',
+    titleAuto:false,
+    color:'#e0613a',
+    layout,
+    style:theme && /^classical/i.test(theme) ? 'classic' : 'modern',
+    rootId,
+    nodes,
+    links:[],
+    vars:{},
+    _foldDeclared:true,
+    _zxmImport:{source:'zhixi',theme:theme||null,embeddedImages:imageCount,missingImages}
+  };
+  return map;
+}
+async function parseZxm(buf, filename){
+  const files=await _zxmReadZipEntries(buf);
+  const contentName=Object.keys(files).find(name=>/(^|\/)content\.json$/i.test(name));
+  if(!contentName) throw new Error('不是有效的知犀文件：缺少 content.json');
+  let d;
+  try{ d=JSON.parse(new TextDecoder('utf-8').decode(files[contentName])); }
+  catch(e){ throw new Error('知犀文件的 content.json 解析失败'); }
+  return convertZxmToMap(d,filename,files);
+}
+
 function importFile(){
   if(needSignIn()) return;
   const inp=document.createElement('input');
   inp.type='file';
-  inp.accept='.json,.opml,.xml,.md,.markdown,.txt,.gmind,.mind,.mm';
+  inp.accept='.json,.opml,.xml,.md,.markdown,.txt,.gmind,.mind,.mm,.zxm';
   inp.onchange=async()=>{
     const f=inp.files[0]; if(!f) return;
     const name=(f.name||'').toLowerCase();
     try{
-      let m, preserveState=false, mdAppearance=null;
-      if(name.endsWith('.gmind')){
+      let m, preserveState=false, mdAppearance=null, zxmImportInfo=null;
+      if(name.endsWith('.zxm')){
+        // Zhixi native ZIP. The archive contains its own image resources and
+        // the original layout direction; keep the imported expansion state.
+        m=await parseZxm(await f.arrayBuffer(), f.name);
+        preserveState=true;
+      } else if(name.endsWith('.gmind')){
         // Binary ZIP - read as bytes, not text. GitMind carries its own
         // expanded/collapsed state, so don't force-collapse afterwards.
         m=await parseGmind(await f.arrayBuffer(), f.name);
@@ -11340,6 +11557,7 @@ function importFile(){
       // collapse-to-overview default below.
       const foldDeclared = !!(m && m._foldDeclared);
       mdAppearance = (m && m._mdAppearance) || null;
+      zxmImportInfo = (m && m._zxmImport) || null;
       m=sanitizeMapData(stripRuntimeFields(m));   // a file is content only - never a share binding or a cloud session
       if(!m || !m.nodes || !m.rootId) throw new Error('No recognizable outline');
       // Start collapsed so the user sees a clean top-level overview (unless the
@@ -11362,7 +11580,13 @@ function importFile(){
       // proper tree, then frame the result.
       autoLayout(); fit();
       refreshList();
-      toast('Imported '+f.name + ((preserveState||foldDeclared)?'':' (collapsed - click ＋ to expand)'));
+      if(zxmImportInfo){
+        const count=Object.keys(m.nodes).length;
+        const msg='导入成功：'+count+' 个节点，'+(zxmImportInfo.embeddedImages||0)+' 张图片。';
+        toast(msg+(Store.lastBackupOk===false?' 本地备份空间不足，请确认云端已保存。':''));
+      } else {
+        toast('Imported '+f.name + ((preserveState||foldDeclared)?'':' (collapsed - click ＋ to expand)'));
+      }
     }catch(e){ console.error(e); alert('Could not import this file:\n'+e.message); }
   };
   inp.click();
