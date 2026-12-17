@@ -73,10 +73,12 @@ process.env.PORT = String(PORT);
 // into a cookie and drops it from the address bar.
 const serverUrl = `http://localhost:${PORT}` + (process.env.ACCESS_TOKEN ? '/?token=' + encodeURIComponent(process.env.ACCESS_TOKEN.trim()) : '');
 
+let activeServer = null;
 try {
   // Requiring it starts it (server.listen()); open the browser once it listens -
   // not after a fixed delay, and never when the port turned out to be taken.
   const server = require('./server.js');
+  activeServer = server;
   if (OPEN_BROWSER) {
     server.once('listening', () => {
       console.log(`  Opening browser → ${serverUrl}\n`);
@@ -92,9 +94,29 @@ try {
 }
 
 // ---- Graceful shutdown ---------------------------------------------------
+let shuttingDown = false;
 function shutdown() {
-  console.log('\n  Shutting down MindSpark...');
-  process.exit(0);
+  if (shuttingDown) return;
+  shuttingDown = true;
+  console.log('\n  Shutting down MindSpark and stopping Git/SSH child processes...');
+  const forceExit = setTimeout(() => process.exit(1), 8000);
+  if (forceExit.unref) forceExit.unref();
+  const stopSync = activeServer && typeof activeServer.stopMindSpark === 'function'
+    ? activeServer.stopMindSpark()
+    : Promise.resolve();
+  Promise.resolve(stopSync).catch(err => {
+    console.error('  Sync shutdown warning:', err && err.message || err);
+  }).finally(() => {
+    if (activeServer && activeServer.listening) {
+      activeServer.close(() => {
+        clearTimeout(forceExit);
+        process.exit(0);
+      });
+    } else {
+      clearTimeout(forceExit);
+      process.exit(0);
+    }
+  });
 }
 
 process.on('SIGINT', shutdown);

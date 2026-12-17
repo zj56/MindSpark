@@ -7,9 +7,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
-const { execFile } = require('node:child_process');
-const { promisify } = require('node:util');
-const execFileAsync = promisify(execFile);
+const { spawn } = require('node:child_process');
 
 const SAFE_ID = /^[\w-]{1,64}$/;
 const SAFE_BRANCH = /^[A-Za-z0-9._-]{1,100}$/;
@@ -99,30 +97,133 @@ function createSyncEngine(options) {
   };
 
   let running = null;
+  let configuring = null;
   let scheduled = null;
   let interval = null;
-  let live = { state: '未配置', lastSyncAt: Number(S.metaGet.get('lastSyncAt')?.value || 0), lastError: '', pushed: 0, pulled: 0, conflicts: 0 };
+  let operationQueue = Promise.resolve();
+  let activeOperation = '';
+  let stopping = false;
+  const activeGitChildren = new Set();
+  const GIT_TIMEOUT_MS = Math.max(15000, Number(process.env.MINDSpark_GIT_TIMEOUT_MS) || 120000);
+  const GIT_MAX_OUTPUT = 128 * 1024 * 1024;
+  let live = { state: '未配置', phase: '', lastSyncAt: Number(S.metaGet.get('lastSyncAt')?.value || 0), lastError: '', pushed: 0, pulled: 0, conflicts: 0 };
 
   function config() { return S.configGet.get() || null; }
-  function git(args, cwd = repoPath) {
-    return execFileAsync('git', args, {
-      cwd, encoding: 'utf8', maxBuffer: 128 * 1024 * 1024, timeout: 180000, windowsHide: true,
-      env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GCM_INTERACTIVE: 'Never' },
-    }).then(r => String(r.stdout || '').trimEnd()).catch(e => {
-      const detail = String(e.stderr || e.message || '').trim().split(/\r?\n/).slice(-4).join(' ');
-      throw new Error('Git 操作失败：' + detail);
+  function killProcessTree(child) {
+    if (!child || !child.pid) return Promise.resolve();
+    if (process.platform === 'win32') {
+      return new Promise(resolve => {
+        let settled = false;
+        const done = () => { if (!settled) { settled = true; resolve(); } };
+        let killer;
+        try {
+          killer = spawn('taskkill', ['/PID', String(child.pid), '/T', '/F'], { windowsHide: true, stdio: 'ignore' });
+          killer.once('error', () => { try { child.kill('SIGKILL'); } catch {} done(); });
+          killer.once('close', done);
+          const fallback = setTimeout(() => { try { child.kill('SIGKILL'); } catch {} done(); }, 5000);
+          if (fallback.unref) fallback.unref();
+        } catch { try { child.kill('SIGKILL'); } catch {} done(); }
+      });
+    }
+    return new Promise(resolve => {
+      try { process.kill(-child.pid, 'SIGTERM'); } catch { try { child.kill('SIGTERM'); } catch {} }
+      const timer = setTimeout(() => {
+        try { process.kill(-child.pid, 'SIGKILL'); } catch { try { child.kill('SIGKILL'); } catch {} }
+        resolve();
+      }, 1200);
+      if (timer.unref) timer.unref();
+      child.once('close', () => { clearTimeout(timer); resolve(); });
     });
   }
+
+  function git(args, cwd = repoPath) {
+    if (stopping) return Promise.reject(new Error('MindSpark 正在关闭，已阻止新的 Git 操作。'));
+    return new Promise((resolve, reject) => {
+      const command = ['git', ...args].join(' ');
+      const env = {
+        ...process.env,
+        GIT_TERMINAL_PROMPT: '0',
+        GCM_INTERACTIVE: 'Never',
+        GIT_SSH_COMMAND: 'ssh -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=15 -o ServerAliveCountMax=2',
+      };
+      let child;
+      try {
+        child = spawn('git', args, {
+          cwd, env, windowsHide: true,
+          detached: process.platform !== 'win32',
+          stdio: ['ignore', 'pipe', 'pipe'],
+        });
+      } catch (error) {
+        reject(new Error('无法启动 Git：' + (error.message || String(error))));
+        return;
+      }
+      activeGitChildren.add(child);
+      const stdout = [], stderr = [];
+      let stdoutBytes = 0, stderrBytes = 0, timedOut = false, overflow = false, settled = false;
+      const finish = (error, value) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        activeGitChildren.delete(child);
+        if (error) reject(error); else resolve(value);
+      };
+      const collect = (target, chunk, stream) => {
+        if (settled) return;
+        if (stream === 'stdout') stdoutBytes += chunk.length; else stderrBytes += chunk.length;
+        if (stdoutBytes + stderrBytes > GIT_MAX_OUTPUT) {
+          overflow = true;
+          killProcessTree(child).catch(() => {});
+          return;
+        }
+        target.push(chunk);
+      };
+      child.stdout.on('data', chunk => collect(stdout, chunk, 'stdout'));
+      child.stderr.on('data', chunk => collect(stderr, chunk, 'stderr'));
+      child.once('error', error => finish(new Error('无法执行 Git 命令：' + (error.message || String(error)))));
+      const timer = setTimeout(() => {
+        timedOut = true;
+        killProcessTree(child).catch(() => {});
+      }, GIT_TIMEOUT_MS);
+      if (timer.unref) timer.unref();
+      child.once('close', (code, signal) => {
+        const out = Buffer.concat(stdout).toString('utf8').trimEnd();
+        const err = Buffer.concat(stderr).toString('utf8').trim().split(/\r?\n/).slice(-6).join(' ');
+        if (timedOut) return finish(new Error(`Git 操作超时（${Math.round(GIT_TIMEOUT_MS / 1000)} 秒）：${command}。已终止该 Git 进程树，请检查网络后重试。`));
+        if (overflow) return finish(new Error(`Git 输出超过安全上限，操作已终止：${command}`));
+        if (code !== 0) return finish(new Error('Git 操作失败：' + (err || `退出码 ${code}${signal ? `，信号 ${signal}` : ''}`)));
+        finish(null, out);
+      });
+    });
+  }
+
+  function exclusiveOperation(label, fn) {
+    const task = operationQueue.then(async () => {
+      if (stopping) throw new Error('MindSpark 正在关闭，请重新启动后再操作。');
+      activeOperation = label;
+      live.phase = label;
+      try { return await fn(); }
+      finally { activeOperation = ''; if (!live.phase || live.phase === label) live.phase = ''; }
+    });
+    operationQueue = task.catch(() => {});
+    return task;
+  }
   async function ensureClone(remoteUrl, branch) {
+    const shallowLock = path.join(repoPath, '.git', 'shallow.lock');
+    if (fs.existsSync(shallowLock)) {
+      throw new Error('检测到 Git 克隆锁文件 .git/shallow.lock。为避免破坏仓库，程序没有自动删除它。请先停止所有 MindSpark 实例，确认没有 Git/SSH 进程后再清理未完成的克隆目录。');
+    }
     if (!fs.existsSync(path.join(repoPath, '.git'))) {
       if (fs.existsSync(repoPath) && fs.readdirSync(repoPath).length)
         throw new Error('本地同步目录已存在但不是 Git 仓库，请先备份并移走 data/mindspark-cloud-repo。');
+      live.phase = '正在克隆 GitHub 私有仓库';
       fs.mkdirSync(path.dirname(repoPath), { recursive: true });
       await git(['clone', '--depth=1', '--origin', 'origin', remoteUrl, repoPath], resolvedDataDir);
     } else {
+      live.phase = '正在检查本地仓库地址';
       const current = await git(['remote', 'get-url', 'origin']);
       if (current !== remoteUrl) throw new Error('本地同步目录已连接到另一个仓库。为防止误覆盖，请先备份 data/mindspark-cloud-repo。');
     }
+    live.phase = '正在获取 GitHub 云端分支';
     await git(['fetch', '--depth=1', '--prune', 'origin']);
     let chosen = branch;
     if (!chosen) {
@@ -248,6 +349,8 @@ function createSyncEngine(options) {
     const c = config();
     return {
       ...live,
+      busy: !!activeOperation,
+      activeOperation,
       state: c && c.enabled && live.state === '未配置' ? '待同步' : live.state,
       configured: !!(c && c.enabled),
       remoteUrl: c && c.remoteUrl || '',
@@ -265,21 +368,36 @@ function createSyncEngine(options) {
   }
 
   async function configure(input = {}) {
+    if (configuring) return configuring;
     const remoteUrl = validRemote(input.remoteUrl, allowLocalRemotes);
     let branch = String(input.branch || '').trim();
     if (branch && !SAFE_BRANCH.test(branch)) throw new Error('分支名称不合法。');
-    branch = await ensureClone(remoteUrl, branch || null);
-    S.configSet.run(remoteUrl, branch);
-    live.lastError = '';
-    return await runNow();
+    configuring = exclusiveOperation('正在连接 GitHub 私有仓库', async () => {
+      live.state = '连接中';
+      live.lastError = '';
+      try {
+        branch = await ensureClone(remoteUrl, branch || null);
+        S.configSet.run(remoteUrl, branch);
+        live.phase = '正在执行首次双向同步';
+        return await syncCycle();
+      } catch (error) {
+        live.state = '同步失败';
+        live.lastError = error.message || String(error);
+        throw error;
+      }
+    }).finally(() => { configuring = null; });
+    return configuring;
   }
 
   async function syncCycle() {
     const c = config();
     if (!c || !c.enabled) throw new Error('尚未配置云端仓库。');
+    live.phase = '正在获取云端最新版本';
     await git(['fetch', '--depth=1', '--prune', 'origin']);
+    live.phase = '正在切换到云端主分支';
     await git(['checkout', '-B', c.branch, 'origin/' + c.branch]);
 
+    live.phase = '正在比较本地与云端导图';
     const remoteMaps = listRemoteMaps();
     const localMaps = localMapMap();
     const states = new Map(S.states.all().map(s => [s.id, s]));
@@ -379,6 +497,7 @@ function createSyncEngine(options) {
       }
     }
 
+    live.phase = '正在合并文件夹与删除记录';
     // Folder tombstones are retained, and always win over a live row on either side.
     const remoteFolders = readJsonFile('_folders.json', []);
     if (!Array.isArray(remoteFolders)) throw new Error('云端 _folders.json 格式异常；已停止同步以避免覆盖文件夹结构。');
@@ -397,16 +516,21 @@ function createSyncEngine(options) {
     writeRepoFile('_folders.json', JSON.stringify(mergedFolders));
     fs.mkdirSync(path.join(repoPath, MAP_DIR), { recursive: true });
 
+    live.phase = '正在准备云端文件';
     // The cloud data paths are authoritative even if a repository-level .gitignore
     // happens to contain a broad `maps/` or `*.json` pattern.
+    live.phase = '正在检查待上传变更';
     await git(['add', '-f', '-A', '--', MAP_DIR, '_index.json', '_deleted.json', '_folders.json']);
     const dirty = await git(['status', '--porcelain']);
     if (dirty) {
+      live.phase = '正在提交本地变更';
       await git(['-c','user.name=MindSpark Local Sync','-c','user.email=mindspark-sync@users.noreply.github.com',
         'commit','-m',`MindSpark sync: ${new Date().toISOString()}`]);
+      live.phase = '正在上传到 GitHub';
       await git(['push','origin',c.branch]);
     }
 
+    live.phase = '正在更新双端同步基线';
     // Record the exact common state only after a successful push. If the push
     // failed, the next cycle starts from the remote branch and recomputes safely.
     const currentLocal = localMapMap();
@@ -423,19 +547,20 @@ function createSyncEngine(options) {
     live.pushed = pushed.size; live.pulled = pulled.size;
     live.conflicts = S.conflicts.all().length;
     live.state = live.conflicts ? '存在待处理冲突' : '已同步';
+    live.phase = live.conflicts ? '同步完成，等待处理冲突' : '同步完成';
     return status();
   }
 
   async function runNow() {
     if (running) return running;
-    running = (async()=>{
+    running = exclusiveOperation('正在执行双向同步', async () => {
       live.state = '同步中'; live.lastError = '';
       try { return await syncCycle(); }
       catch (e) {
         live.state = '同步失败'; live.lastError = e.message || String(e);
         throw e;
       } finally { live.conflicts = S.conflicts.all().length; }
-    })().finally(()=>{ running = null; });
+    }).finally(()=>{ running = null; });
     return running;
   }
   function schedule(delay = 2500) {
@@ -457,6 +582,7 @@ function createSyncEngine(options) {
     return [...byId.values()];
   }
   async function resolveConflict(id, resolution) {
+    return exclusiveOperation('正在处理同步冲突', async () => {
     const c = S.conflictGet.get(id);
     if (!c) throw new Error('冲突记录不存在或已处理。');
     if (resolution !== 'keep-local' && resolution !== 'keep-cloud') throw new Error('不支持的冲突处理方式。');
@@ -515,6 +641,7 @@ function createSyncEngine(options) {
     S.conflictDel.run(id);
     schedule(500);
     return status();
+    });
   }
 
   function disable() {
@@ -524,8 +651,17 @@ function createSyncEngine(options) {
     return status();
   }
 
+  async function stop() {
+    stopping = true;
+    if (scheduled) clearTimeout(scheduled);
+    scheduled = null;
+    if (interval) clearInterval(interval);
+    interval = null;
+    await Promise.all([...activeGitChildren].map(child => killProcessTree(child).catch(() => {})));
+  }
+
   return {
-    configure, runNow, schedule, start, status, conflicts, resolveConflict, disable,
+    configure, runNow, schedule, start, status, conflicts, resolveConflict, disable, stop,
     recordMapDelete, recordFolderDelete, listFoldersForClient,
     repoPath,
   };

@@ -123,3 +123,33 @@ test('local-first Git sync pulls, pushes, and surfaces same-map conflicts', asyn
   assert.ok(git(['show','main:'+duplicatePath],bare).includes('本地恢复副本'));
   db.close();
 });
+
+test('concurrent first-connect requests share one clone and serialize Git operations', async t => {
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'mindspark-sync-concurrent-'));
+  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+  const {bare}=seedRepo(root);
+  const db=new DatabaseSync(':memory:');
+  const maps=[];
+  const folders=[];
+  const engine=createSyncEngine({
+    db,dataDir:path.join(root,'data'),allowLocalRemotes:true,
+    getLocalMaps:()=>maps.map(x=>({...x})),
+    getLocalFolders:()=>folders.map(x=>({...x})),
+    upsertLocalMap:m=>{const raw=JSON.stringify(m);const i=maps.findIndex(x=>x.id===m.id);if(i<0)maps.push({id:m.id,data:raw});else maps[i]={id:m.id,data:raw};},
+    removeLocalMap:id=>{const i=maps.findIndex(x=>x.id===id);if(i>=0)maps.splice(i,1);},
+    upsertLocalFolder:f=>{const i=folders.findIndex(x=>x.id===f.id);if(i<0)folders.push({...f});else folders[i]={...f};},
+    removeLocalFolder:id=>{const i=folders.findIndex(x=>x.id===id);if(i>=0)folders.splice(i,1);},
+  });
+  const results=await Promise.all([
+    engine.configure({remoteUrl:bare,branch:'main'}),
+    engine.configure({remoteUrl:bare,branch:'main'}),
+    engine.configure({remoteUrl:bare,branch:'main'}),
+    engine.runNow(),
+  ]);
+  assert.ok(results.every(result=>result.state==='已同步'));
+  assert.equal(engine.status().configured,true);
+  assert.equal(engine.status().busy,false);
+  assert.ok(maps.some(map=>map.id==='cloud-map'));
+  await engine.stop();
+  db.close();
+});

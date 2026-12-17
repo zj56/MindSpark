@@ -821,6 +821,11 @@ server.on('error', (e) => {
   }
   throw e;
 });
+// The local launcher calls this before closing the HTTP server so active Git/SSH
+// child-process trees are terminated instead of being orphaned on Windows.
+server.stopMindSpark = () => syncEngine.stop();
+server.once('close', () => { syncEngine.stop().catch(error => console.warn('[MindSpark sync shutdown]', error.message)); });
+
 // The launcher waits for 'listening' before it opens a browser.
 module.exports = server;
 

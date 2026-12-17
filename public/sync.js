@@ -18,11 +18,13 @@ function paintStatus(s) {
   $('#pulled').textContent=String(s.pulled||0);
   $('#conflictCount').textContent=String(s.conflictCount||0);
   $('#repoLine').textContent=s.configured?`仓库：${s.remoteUrl} · 分支：${s.branch}`:'尚未连接 GitHub 私有仓库';
+  $('#phaseLine').textContent=s.phase || (s.busy ? (s.activeOperation || '正在处理') : '等待操作');
+  $('#phaseLine').classList.toggle('busy', !!s.busy);
   $('#errorBox').hidden=!s.lastError;
   $('#errorBox').textContent=s.lastError||'';
-  $('#runBtn').disabled=!s.configured;
-  $('#disableBtn').disabled=!s.configured;
-  $('#connectBtn').disabled=s.state==='同步中';
+  $('#runBtn').disabled=!s.configured || !!s.busy;
+  $('#disableBtn').disabled=!s.configured || !!s.busy;
+  $('#connectBtn').disabled=!!s.busy || s.state==='同步中' || s.state==='连接中';
   if(s.configured){ $('#remoteUrl').value=s.remoteUrl; $('#branch').value=s.branch; }
 }
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
