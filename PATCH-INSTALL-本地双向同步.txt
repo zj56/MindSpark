@@ -1,0 +1,37 @@
+MindSpark 本地优先 + GitHub 双向同步补丁
+
+1. 请先关闭正在运行的 MindSpark 本地服务。
+2. 将本压缩包解压到现有项目根目录：C:\Users\你的用户名\Documents\MindSpark
+   选择覆盖同名文件；不要删除 .git、data 或 node_modules。
+3. 在 Git Bash 进入项目目录，运行测试：
+
+   cd ~/Documents/MindSpark
+   npm test
+
+   预期：2075 tests，全部通过。
+
+4. 提交补丁（逐行执行）：
+
+   git add server.js sync-engine.js public/app.js public/index.html public/styles.css public/sw.js public/sync.html public/sync.js public/sync.css test/local-github-sync.test.mjs README-ZH-CN.txt README-本地双向同步.md PATCH-INSTALL-本地双向同步.txt 启动本地MindSpark.bat
+   git commit -m "Add local-first GitHub bidirectional sync"
+   git push origin main
+
+5. 双击“启动本地MindSpark.bat”，浏览器打开 http://localhost:3000
+6. 左侧栏点击“云端同步管理”，或直接访问 http://localhost:3000/sync.html
+7. 仓库地址填写：git@github.com:zj56/mindspark-maps.git
+   分支填写：main
+   点击“连接并开始首次同步”。
+
+首次连接前建议在 Git Bash 测试 SSH：
+   ssh -T git@github.com
+   git ls-remote git@github.com:zj56/mindspark-maps.git
+
+说明：
+- 本地 SQLite 是编辑主存储；GitHub 私有仓库是跨设备同步与备份。
+- 本地修改保存后约 2.5 秒触发上传；后台每 60 秒检查云端变化。
+- 关闭浏览器后，只要本地服务器窗口仍运行，同步仍继续。
+- 使用 Git SSH，不需要在 MindSpark 中粘贴或保存 GitHub Token。
+- 冲突不会静默覆盖，可在同步管理页选择本地或云端版本。
+- 首次同步前建议备份 data/mindspark.db。不要删除 data/mindspark-cloud-repo。
+- 需 Node.js 22+ 和 Git for Windows。
+- 当前同步引擎已通过本地 bare Git 仓库双向集成测试；尚未使用你的真实 GitHub 私有仓库进行端到端验证。

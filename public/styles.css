@@ -4006,6 +4006,7 @@ body.ui-classic.tabs-on.md-ready .stage{grid-column:3;grid-row:2}
     font-size:12px; font-weight:500; white-space:nowrap;
   }
   .side-links a:hover{color:var(--accent-text)}
+  .side-links a[hidden]{display:none}
   /* A long label ellipsizes instead of spilling past the edge: the sidebar
      drags down to 180px, which leaves about 148px for the row. */
   .side-links .li-lbl{min-width:0; overflow:hidden; text-overflow:ellipsis}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>MindSpark 云端同步管理</title>
+  <link rel="stylesheet" href="./sync.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="head">
+      <a class="back" href="./">← 返回思维导图</a>
+      <div class="brand">Mind<span>Spark</span></div>
+      <h1>本地与云端同步</h1>
+      <p>本地 SQLite 负责快速编辑，GitHub 私有仓库负责跨设备同步与备份。</p>
+    </header>
+
+    <section class="card">
+      <div class="section-head">
+        <div><h2>连接私有仓库</h2><p>使用你电脑现有的 Git SSH 密钥，无需在这里填写 GitHub Token。</p></div>
+        <span class="pill neutral" id="connectionPill">尚未连接</span>
+      </div>
+      <form id="configForm">
+        <label for="remoteUrl">Git 仓库地址</label>
+        <input id="remoteUrl" name="remoteUrl" value="git@github.com:zj56/mindspark-maps.git" spellcheck="false" autocomplete="off" required>
+        <div class="hint">建议使用 SSH 地址：git@github.com:用户名/仓库.git</div>
+        <label for="branch">分支</label>
+        <input id="branch" name="branch" value="main" spellcheck="false" autocomplete="off">
+        <div class="actions">
+          <button class="primary" id="connectBtn" type="submit">连接并开始首次同步</button>
+          <button class="secondary" id="runBtn" type="button" disabled>立即同步</button>
+          <button class="danger subtle" id="disableBtn" type="button" disabled>断开同步</button>
+        </div>
+      </form>
+      <div class="message" id="message" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head"><div><h2>同步状态</h2><p>后台服务独立运行；关闭浏览器后仍会按周期检查云端变化。</p></div><span class="pill neutral" id="statePill">未配置</span></div>
+      <div class="stats">
+        <div class="stat"><strong id="lastSync">尚无记录</strong><span>上次成功同步</span></div>
+        <div class="stat"><strong id="pushed">0</strong><span>最近上传导图</span></div>
+        <div class="stat"><strong id="pulled">0</strong><span>最近下载导图</span></div>
+        <div class="stat"><strong id="conflictCount">0</strong><span>待处理冲突</span></div>
+      </div>
+      <div class="repo-line" id="repoLine"></div>
+      <div class="error" id="errorBox" hidden></div>
+      <div class="hint">自动同步周期：约 60 秒；本地编辑保存后会在短暂防抖后触发上传。同步失败不会阻止本地编辑。</div>
+    </section>
+
+    <section class="card">
+      <div class="section-head"><div><h2>同步冲突</h2><p>当本地和云端同时修改同一张导图时，不会静默覆盖。</p></div><span class="pill neutral" id="conflictPill">无冲突</span></div>
+      <div id="conflictList" class="conflicts"><div class="empty">目前没有待处理冲突。</div></div>
+    </section>
+
+    <section class="card note">
+      <h2>首次连接前检查</h2>
+      <ol>
+        <li>确认 Git for Windows 已安装，并且在 PowerShell 或 Git Bash 中能运行 <code>git --version</code>。</li>
+        <li>确认 SSH 公钥已添加到 GitHub 账户。</li>
+        <li>确认该 SSH 密钥能够访问私有仓库 <code>zj56/mindspark-maps</code>。</li>
+      </ol>
+      <p>可在 Git Bash 中先测试：<code>ssh -T git@github.com</code> 和 <code>git ls-remote git@github.com:zj56/mindspark-maps.git</code>。</p>
+      <p class="warning">首次连接会把云端和本地导图合并。若同 ID 导图在两端内容不同，会创建冲突记录；请先保留备份，不要手动删除 data 目录。</p>
+    </section>
+    <footer>MindSpark Local Sync · 数据保存在本机 SQLite 与你自己的 GitHub 私有仓库</footer>
+  </main>
+  <script src="./sync.js"></script>
+</body>
+</html>

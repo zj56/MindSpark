@@ -27,3 +27,14 @@ Git Bash：
 - 重要限制：本次 .zxm 样本没有保存独立节点坐标、完整主题色板或节点样式参数，因此无法仅凭该文件做到像素级复刻；导入会按 MindSpark 布局引擎重新排版，采用相近的 classic 风格。
 - 大图导入会使导图 JSON 变大。本样本转为内嵌图片后的 JSON 约 8.8 MB，可能超过浏览器 localStorage 的本地备份额度；云端 GitHub 保存仍需等待成功提示。若网络中断，请先不要关闭页面，确认云端保存状态。
 - 自动化测试：新增 .zxm ZIP 解析、图片资源嵌入和布局方向测试。
+
+新增：本地优先 + GitHub 私有仓库双向同步
+- 本地编辑使用 Node.js + SQLite；GitHub 仅负责跨设备同步和备份，编辑时不等待 GitHub 网络响应。
+- 新增 sync-engine.js：使用本机 Git SSH 密钥同步现有 mindspark-maps 仓库，不需要在应用中保存 GitHub PAT。
+- 本地修改保存后约 2.5 秒触发上传；后台每 60 秒检查一次云端变化。关闭浏览器后，只要本地 MindSpark 服务仍在运行，后台同步仍继续。
+- 新增 /sync.html 同步管理页，可配置仓库地址、分支、手动同步、查看状态和处理冲突。
+- 本地/云端同时修改同一张导图时保留双方快照，不静默覆盖；冲突页可选择保留本地或采用云端版本。云端墓碑删除为最终删除，选择保留本地编辑时会生成新 ID 的恢复副本。
+- 新增“启动本地MindSpark.bat”，手动启动本地服务并自动打开浏览器。
+- 本地数据库位于 data/mindspark.db；Git 同步工作副本位于 data/mindspark-cloud-repo/。data/ 已在 .gitignore 中排除，不要提交或公开。
+- 首次连接前需确认 Git for Windows、Node.js 22+ 和 GitHub SSH 私钥可用。推荐先在 Git Bash 执行 ssh -T git@github.com 与 git ls-remote git@github.com:zj56/mindspark-maps.git。
+- 同步测试使用本地 bare Git 仓库模拟远端，覆盖本地上传、云端拉取、文件夹合并、删除墓碑和冲突处理。尚未使用你的真实 GitHub 私有仓库进行端到端验证。

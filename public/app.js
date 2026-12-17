@@ -21364,6 +21364,7 @@ else loadQotd();
   const _sh=(location.hash||'').match(/^#shared=([^:]+)(?::(.+))?$/);
   const _openSharedAfterBoot=async()=>{ if(_sh) await openSharedInPlace(decodeURIComponent(_sh[1]), _sh[2]?decodeURIComponent(_sh[2]):null); };
   const {mode, loggedIn} = await initStore();
+  const localSyncLink=$('#localSyncLink'); if(localSyncLink) localSyncLink.hidden = mode!=='server';
   if(mode==='cloud'){
     if(loggedIn){ showUserPill(); await ensureCollabIdentity(); await proceedBoot(); await _openSharedAfterBoot(); }
     else if(_sh && await tryEnterSharedMap()){ /* open: nothing more to do */ }

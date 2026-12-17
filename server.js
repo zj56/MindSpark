@@ -35,6 +35,7 @@ const zlib = require('node:zlib');
 const crypto = require('node:crypto');
 const net = require('node:net');
 const { DatabaseSync } = require('node:sqlite');
+const { createSyncEngine } = require('./sync-engine');
 
 const PORT = process.env.PORT || 3000;
 const HOST = (process.env.HOST || '127.0.0.1').trim();
@@ -112,7 +113,7 @@ const Q = {
   fInsert: db.prepare('INSERT INTO folders (id,name,parent_id,updated) VALUES (?,?,?,?)'),
   fUpdate: db.prepare('UPDATE folders SET name=?, parent_id=?, updated=? WHERE id=?'),
   fDel:    db.prepare('DELETE FROM folders WHERE id = ?'),
-  fReparent: db.prepare('UPDATE folders SET parent_id=? WHERE parent_id=?'),
+  fReparent: db.prepare('UPDATE folders SET parent_id=?, updated=? WHERE parent_id=?'),
   fMaps:   db.prepare('SELECT id FROM maps WHERE folder_id = ?'),
   mapData: db.prepare('SELECT data FROM maps WHERE id = ?'),
   // Re-filing a map IS a write to it, so it bumps `rev` like any other: a tab that
@@ -232,13 +233,18 @@ const refileMap = (id, folderId) => {
   if (folderId) m.folderId = folderId; else delete m.folderId;
   Q.mapRefile.run(folderId, JSON.stringify(m), id);
 };
+let syncEngine = null;
 const deleteFolder = (id, deleteMaps) => {
   const folder = Q.fGet.get(id);
   if (!folder) return null;
   return inTransaction(() => {
     const parent = folderParent(folder);
     const maps = Q.fMaps.all(id).map(r => r.id);
-    Q.fReparent.run(parent, id);
+    if (syncEngine) {
+      syncEngine.recordFolderDelete(id, parent, Date.now());
+      if (deleteMaps) for (const mapId of maps) syncEngine.recordMapDelete(mapId, Date.now());
+    }
+    Q.fReparent.run(parent, Date.now(), id);
     if (deleteMaps) for (const mapId of maps) { Q.del.run(mapId); Q.vDelAll.run(mapId); }
     else for (const mapId of maps) refileMap(mapId, parent);
     Q.fDel.run(id);
@@ -529,6 +535,24 @@ const deniedPage = (title, body) => `<!doctype html><meta charset=utf-8><title>$
   code{background:#f0ece3;padding:2px 6px;border-radius:5px}h1{color:#b8451f}</style><h1>${title}</h1>${body}`;
 const wantsHtml = (req) => /text\/html/.test(req.headers.accept || '');
 
+// ---- local-first Git sync --------------------------------------------------
+// Maps remain in SQLite for fast editing. A background worker mirrors them to
+// the user's private GitHub repository through the Git CLI/SSH key. The worker
+// is intentionally server-side so it keeps running after the browser closes.
+syncEngine = createSyncEngine({
+  db,
+  dataDir: path.dirname(path.resolve(DB_PATH)),
+  getLocalMaps: () => Q.list.all().map(row => {
+    const stored = Q.get.get(row.id);
+    return stored ? { id: row.id, data: stored.data } : null;
+  }).filter(Boolean),
+  getLocalFolders: () => Q.fAll.all(),
+  upsertLocalMap: m => upsert(m),
+  removeLocalMap: id => inTransaction(() => { Q.del.run(id); Q.vDelAll.run(id); }),
+  upsertLocalFolder: f => upsertFolder(f),
+  removeLocalFolder: (id, deleteMaps) => deleteFolder(id, !!deleteMaps),
+});
+
 // ---- server --------------------------------------------------------------
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
@@ -606,6 +630,25 @@ const server = http.createServer(async (req, res) => {
     }
 
     // ----- API -----
+    if (p === '/api/sync/status' && req.method === 'GET') return send(res, 200, syncEngine.status());
+    if (p === '/api/sync/conflicts' && req.method === 'GET') return send(res, 200, syncEngine.conflicts());
+    if (p === '/api/sync/config' && req.method === 'POST') {
+      const body = await readBody(req);
+      try { return send(res, 200, await syncEngine.configure(body)); }
+      catch (e) { return send(res, 400, { error: String(e && e.message || e), status: syncEngine.status() }); }
+    }
+    if (p === '/api/sync/config' && req.method === 'DELETE') return send(res, 200, syncEngine.disable());
+    if (p === '/api/sync/run' && req.method === 'POST') {
+      try { return send(res, 200, await syncEngine.runNow()); }
+      catch (e) { return send(res, 502, { error: String(e && e.message || e), status: syncEngine.status() }); }
+    }
+    const syncConflictMatch = p.match(/^\/api\/sync\/conflicts\/([\w-]+)$/);
+    if (syncConflictMatch && req.method === 'POST') {
+      const body = await readBody(req);
+      try { return send(res, 200, await syncEngine.resolveConflict(syncConflictMatch[1], body.resolution)); }
+      catch (e) { return send(res, 400, { error: String(e && e.message || e) }); }
+    }
+
     if (p === '/api/maps' && req.method === 'GET') return send(res, 200, Q.list.all());
 
     if (p === '/api/maps' && req.method === 'POST') {
@@ -614,7 +657,7 @@ const server = http.createServer(async (req, res) => {
       if (!m.id) return send(res, 400, { error: 'missing map id' });
       const cur = staleWrite(req, String(m.id));
       if (cur !== null) return revConflict(res, cur);
-      const rev = upsert(m); res.setHeader('ETag', '"' + rev + '"');
+      const rev = upsert(m); syncEngine.schedule(); res.setHeader('ETag', '"' + rev + '"');
       return send(res, 201, { ok: true, id: m.id, rev });
     }
 
@@ -646,7 +689,7 @@ const server = http.createServer(async (req, res) => {
       const named = has('name') && typeof f.name === 'string' && f.name.trim();
       const name = named ? f.name.trim().slice(0, 200) : (stored && !has('name') ? stored.name : 'Folder');
       const updated = Number.isFinite(f.updated) ? Math.round(f.updated) : Date.now();
-      upsertFolder({ id: f.id, name, parentId, updated });
+      upsertFolder({ id: f.id, name, parentId, updated }); syncEngine.schedule();
       return send(res, 201, { ok: true, id: f.id });
     }
 
@@ -655,6 +698,7 @@ const server = http.createServer(async (req, res) => {
       if (req.method === 'DELETE') {
         const r = deleteFolder(folderMatch[1], url.searchParams.get('deleteMaps') === '1');
         if (!r) return send(res, 404, { error: 'not found' });
+        syncEngine.schedule();
         return send(res, 200, { ok: true, ...r });
       }
     }
@@ -666,7 +710,7 @@ const server = http.createServer(async (req, res) => {
       let m;
       try { m = buildMapFromSpec(spec); }
       catch (e) { return send(res, 400, { error: String(e && e.message || e) }); }
-      upsert(m);
+      upsert(m); syncEngine.schedule();
       const proto = req.headers['x-forwarded-proto'] || 'http';
       const host = req.headers['x-forwarded-host'] || req.headers.host || ('localhost:' + PORT);
       return send(res, 201, { id: m.id, url: `${proto}://${host}/?map=${m.id}` });
@@ -686,11 +730,11 @@ const server = http.createServer(async (req, res) => {
         if (!isMapBody(m)) return send(res, 400, { error: 'body must be a JSON object' });
         const cur = staleWrite(req, id);
         if (cur !== null) return revConflict(res, cur);
-        m.id = id; const rev = upsert(m);
+        m.id = id; const rev = upsert(m); syncEngine.schedule();
         res.setHeader('ETag', '"' + rev + '"');
         return send(res, 200, { ok: true, id, rev });
       }
-      if (req.method === 'DELETE') { inTransaction(() => { Q.del.run(id); Q.vDelAll.run(id); }); res.writeHead(204); return res.end(); }
+      if (req.method === 'DELETE') { inTransaction(() => { syncEngine.recordMapDelete(id, Date.now()); Q.del.run(id); Q.vDelAll.run(id); }); syncEngine.schedule(); res.writeHead(204); return res.end(); }
     }
 
     // ----- version history -----
@@ -782,6 +826,7 @@ module.exports = server;
 
 const LOOPBACK = HOST === 'localhost' || /^127\./.test(HOST) || HOST === '::1';
 server.listen(PORT, HOST, () => {
+  syncEngine.start();
   const shown = LOOPBACK ? 'localhost' : (HOST === '0.0.0.0' || HOST === '::' ? 'localhost' : HOST);
   console.log(`\n  MindSpark running → http://${shown}:${PORT}${ACCESS_TOKEN ? '/?token=' + encodeURIComponent(ACCESS_TOKEN) : ''}`);
   console.log(`  Listening on      → ${HOST}:${PORT}${LOOPBACK ? '  (this computer only)' : ''}`);
