@@ -78,9 +78,9 @@ describe('build prompt panel: Run with API', () => {
 // a detached element and never returned focus to where it came from.
 describe('build prompt panel: closing after Add', () => {
   test('the Add handler goes through closePanel()', () => {
-    const at = APP.indexOf("add.textContent='Add as child nodes'");
+    const at = APP.indexOf("add.textContent='添加为子主题'");
     assert.notEqual(at, -1);
-    const handler = APP.slice(at, APP.indexOf('\n', at + 60));
+    const handler = APP.slice(at, APP.indexOf('\n', at + 48));
     assert.match(handler, /add\.onclick=\(\)=>\{[^\n]*closePanel\(\)/);
     assert.doesNotMatch(handler, /panel\.remove\(\)/);
   });

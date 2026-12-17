@@ -13,7 +13,7 @@ describe('the row menu delete', () => {
     const del = src.slice(src.indexOf('[data-a="del"]'));
     assert.match(del, /try\s*\{[^}]*await deleteMapEverywhere\(m\.id\)/, 'the removal is guarded');
     assert.match(del, /catch\s*\(e\)\s*\{[^}]*toast\(/, 'and its failure is shown');
-    const done = del.indexOf("toast('Map deleted')"), tried = del.indexOf('await deleteMapEverywhere(m.id)');
+    const done = del.indexOf("toast('导图已删除')"), tried = del.indexOf('await deleteMapEverywhere(m.id)');
     assert.ok(tried !== -1 && done > tried, '"Map deleted" only after the store agreed');
   });
 

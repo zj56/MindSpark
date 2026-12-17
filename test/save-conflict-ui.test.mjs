@@ -44,7 +44,7 @@ describe('scheduleSave and conflicts', () => {
     h.run(); await flush(h.timers);
     assert.equal(h.saves.length, 2, 'one retry');
     assert.match(h.toasts[0], /saved on this device and will retry/);
-    assert.equal(h.el.saveText.textContent, 'Saved');
+    assert.equal(h.el.saveText.textContent, '已保存');
   });
 
   // An edit made while a save of the same map is still on the wire used to start a
@@ -60,7 +60,7 @@ describe('scheduleSave and conflicts', () => {
     assert.equal(h.saves.length, 1, 'no second request while the first is in flight');
     release(); await first;
     assert.equal(h.saves.length, 2, 'the queued save runs once the first has landed');
-    assert.equal(h.el.saveText.textContent, 'Saved');
+    assert.equal(h.el.saveText.textContent, '已保存');
   });
 
   test('a conflict is reported in its own words and NOT retried', async () => {
@@ -69,7 +69,7 @@ describe('scheduleSave and conflicts', () => {
     assert.equal(h.saves.length, 1, 'a retry would overwrite the other person\'s save');
     assert.equal(h.toasts.length, 1);
     assert.match(h.toasts[0], /changed elsewhere/);
-    assert.equal(h.el.saveText.textContent, 'Conflict');
+    assert.equal(h.el.saveText.textContent, '同步冲突');
   });
 });
 
@@ -88,7 +88,7 @@ describe('a failed save is never forgotten', () => {
     for (let i = 0; i < 6; i++) { const t = h.timers.shift(); delays.push(t.ms); await t.fn(); }
     assert.deepEqual(delays, [4000, 8000, 15000, 30000, 60000, 60000]);
     assert.equal(h.timers.length, 1, 'still retrying');
-    assert.equal(h.el.saveText.textContent, 'Not saved - retrying');
+    assert.equal(h.el.saveText.textContent, '未保存 - 正在重试');
     assert.equal(h.api.hasUnsavedWork(), true, 'closing the tab must prompt');
     assert.equal(h.toasts.length, 1, 'said once, not on every retry');
     assert.match(h.toasts[0], /Couldn’t reach the server/);
@@ -99,7 +99,7 @@ describe('a failed save is never forgotten', () => {
     const h = harness({ saveImpl: () => { if (++n <= 3) down(); } });
     h.run(); await flush(h.timers);
     assert.equal(h.saves.length, 4);
-    assert.equal(h.el.saveText.textContent, 'Saved');
+    assert.equal(h.el.saveText.textContent, '已保存');
     assert.equal(h.api.hasUnsavedWork(), false);
   });
 
@@ -108,7 +108,7 @@ describe('a failed save is never forgotten', () => {
     h.run(); await h.timers.shift().fn();
     h.run(); await h.timers.find(t => t.ms === 1500).fn();   // another edit's debounced save
     assert.equal(h.toasts.length, 1);
-    assert.equal(h.el.saveText.textContent, 'Not saved - retrying');
+    assert.equal(h.el.saveText.textContent, '未保存 - 正在重试');
   });
 
   test('going back online retries at once', async () => {
@@ -130,7 +130,7 @@ describe('a failed save is never forgotten', () => {
     const h = harness({ saveImpl: () => { const e = new Error('This map is 9.0 MB, more than this server accepts'); e.tooLarge = true; throw e; }, mode: 'server' });
     h.run(); await flush(h.timers);
     assert.equal(h.saves.length, 1, 'the same bytes would be refused again');
-    assert.equal(h.el.saveText.textContent, 'Too large to save');
+    assert.equal(h.el.saveText.textContent, '文件过大，无法保存');
     assert.match(h.toasts[0], /more than this server accepts/);
     assert.equal(h.api.hasUnsavedWork(), true);
   });

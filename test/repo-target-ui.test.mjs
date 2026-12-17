@@ -48,7 +48,7 @@ describe('repository field folds away by default', () => {
       const close = HTML.indexOf('</details>', open);
       assert.ok(open !== -1 && close > at, `#${id} is not inside a login-repo details`);
       assert.doesNotMatch(HTML.slice(open, HTML.indexOf('>', open)), /\bopen\b/, `#${id}'s details must start collapsed`);
-      assert.match(HTML.slice(open, at), /<summary>Configure repository <code class="repo-current">/, 'summary carries the current value');
+      assert.match(HTML.slice(open, at), /<summary>配置仓库 <code class="repo-current">/, 'summary carries the current value');
     }
   });
 

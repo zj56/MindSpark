@@ -1,7 +1,7 @@
 {
-  "name": "MindSpark - Mind Mapping",
+  "name": "MindSpark - 思维导图",
   "short_name": "MindSpark",
-  "description": "Open-source, self-hostable mind mapping. Your maps stay yours.",
+  "description": "开源、自托管的思维导图工具。导图数据由你掌控。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -27,5 +27,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "lang": "zh-CN"
 }

@@ -26,7 +26,7 @@ describe('canvas nodes are a tree to assistive technology', () => {
   });
   test('the viewport is the tree, and the edge drawing is hidden from it', () => {
     const html = read('public/index.html');
-    assert.match(html, /<div id="viewport" role="tree" aria-label="Mind map">/);
+    assert.match(html, /<div id="viewport" role="tree" aria-label="思维导图">/);
     assert.match(html, /<svg id="edges" aria-hidden="true">/);
   });
   test('both the new-element and the reused-element paths of render() set the attributes', () => {
@@ -62,7 +62,7 @@ describe('a change of selection is read out', () => {
 describe('the outline dock is a keyboard tree', () => {
   test('rows are treeitems with roving tabindex inside role=tree / role=group', () => {
     const r = extractFunction('renderOutline');
-    assert.match(r, /role="tree" aria-label="Outline"/);
+    assert.match(r, /role="tree" aria-label="大纲"/);
     assert.match(r, /class="ol-sub" role="group"/);
     assert.match(r, /role="treeitem" aria-selected=/);
     assert.match(r, /tabindex="\$\{focusable\?0:-1\}"/);
@@ -84,7 +84,7 @@ describe('the sidebar map list is a keyboard tree', () => {
     assert.match(r, /aria-level="'\+n\.level/);
     assert.match(r, /aria-expanded=/);
     assert.match(r, /aria-selected=/);
-    assert.match(APP, /<ul class="ol-tree side-tree" role="tree" aria-label="Your maps">/);
+    assert.match(APP, /<ul class="ol-tree side-tree" role="tree" aria-label="我的导图">/);
     assert.match(APP, /<ul class="ol-sub" role="group">/);
   });
   test('it uses the same handler as the outline dock, on the list element', () => {

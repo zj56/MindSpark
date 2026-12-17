@@ -158,7 +158,7 @@ describe('deleting a map', () => {
     assert.equal(open.folderId, 'old', 'or the next autosave would make the move the user was told failed');
     await h.api.togglePin('a');
     assert.equal('pinned' in open, false);
-    assert.equal(h.toasts.filter(t => /Could not/.test(t)).length, 2, 'and each failure is said');
+    assert.equal(h.toasts.filter(t => /Could not|无法/.test(t)).length, 2, 'and each failure is said');
   });
 
   test('a folder delete re-files every copy of a map open here, not only the open one', async () => {
@@ -274,7 +274,7 @@ describe('a shared map\'s edits are not lost', () => {
     up = true;
     await Promise.all(h.t.fire());
     assert.equal(h.api.hasUnsavedWork(), false);
-    assert.equal(h.text.textContent, 'Saved');
+    assert.equal(h.text.textContent, '已保存');
   });
 
   test('the save on the way out leaves at once, keepalive, with the identity already held', () => {

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
 <!-- Content-Security-Policy, in the document because the static deployments
@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#e0613a" />
 <meta name="apple-mobile-web-app-title" content="MindSpark" />
 <meta name="application-name" content="MindSpark" />
-<title>MindSpark - Mind Mapping</title>
+<title>MindSpark - 思维导图</title>
 <!-- Inline-SVG favicon: orange spark on a rounded square - matches the brand mark -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='g' cx='30%25' cy='25%25'><stop offset='0%25' stop-color='%23ff8a5b'/><stop offset='100%25' stop-color='%23e0613a'/></radialGradient></defs><rect x='4' y='4' width='56' height='56' rx='14' fill='url(%23g)'/><path d='M32 16 L36 28 L48 32 L36 36 L32 48 L28 36 L16 32 L28 28 Z' fill='%23fff' opacity='0.95'/></svg>" />
 <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23e0613a'/><path d='M32 16 L36 28 L48 32 L36 36 L32 48 L28 36 L16 32 L28 28 Z' fill='%23fff'/></svg>" />
@@ -38,43 +38,43 @@
 <div class="app">
   <div id="tabStrip" class="hidden">
     <div class="tab-row" id="tabRow"></div>
-    <button class="tab-new" id="tabNew" title="New map">＋</button>
+    <button class="tab-new" id="tabNew" title="新建导图">＋</button>
   </div>
   <div class="topbar">
-    <input class="title-edit" id="mapTitle" placeholder="Untitled map" />
+    <input class="title-edit" id="mapTitle" placeholder="未命名导图" />
     <div class="tb-group">
-      <button class="tb" id="undo" title="Undo (Ctrl+Z)">↶</button>
-      <button class="tb" id="redo" title="Redo (Ctrl+Y)">↷</button>
+      <button class="tb" id="undo" title="撤销 (Ctrl+Z)">↶</button>
+      <button class="tb" id="redo" title="重做 (Ctrl+Y)">↷</button>
     </div>
     <span class="tb-sep"></span>
     <div class="tb-group">
-      <button class="tb wide primary" id="addChild" title="Add child (Tab)">＋ Topic</button>
-      <button class="tb" id="layout" title="Tidy layout (rearrange topics into a balanced tree)">⟐</button>
-      <button class="tb" id="collapseAll" title="Collapse / expand all branches, one level per click">⊟</button>
-      <button class="tb" id="mdToggle" title="Markdown mode - edit as text with live preview">&lt;/&gt;</button>
+      <button class="tb wide primary" id="addChild" title="添加子主题 (Tab)">＋ 主题</button>
+      <button class="tb" id="layout" title="整理布局（将主题重新排列为平衡树）">⟐</button>
+      <button class="tb" id="collapseAll" title="逐级折叠 / 展开所有分支">⊟</button>
+      <button class="tb" id="mdToggle" title="Markdown 模式 - 文本编辑与实时预览">&lt;/&gt;</button>
     </div>
     <div class="spacer"></div>
     <div class="search-wrap" id="searchWrap">
-      <input id="search" placeholder="Find in nodes…" autocomplete="off" />
+      <input id="search" placeholder="搜索节点…" autocomplete="off" />
       <span class="search-count" id="searchCount"></span>
-      <button class="search-toggle" id="allMapsToggle" title="Search across all maps">🌐</button>
-      <button class="search-toggle" id="replaceToggle" title="Toggle replace (Ctrl/⌘+H)">⇄</button>
-      <input id="replace" placeholder="Replace with…" autocomplete="off" />
-      <button class="search-act" id="replaceOne" title="Replace next match">Replace</button>
-      <button class="search-act" id="replaceAll" title="Replace all matches">All</button>
+      <button class="search-toggle" id="allMapsToggle" title="搜索所有导图">🌐</button>
+      <button class="search-toggle" id="replaceToggle" title="切换替换 (Ctrl/⌘+H)">⇄</button>
+      <input id="replace" placeholder="替换为…" autocomplete="off" />
+      <button class="search-act" id="replaceOne" title="替换下一处匹配">替换</button>
+      <button class="search-act" id="replaceAll" title="替换全部匹配">全部</button>
     </div>
     <span class="tb-sep"></span>
     <div class="tb-group">
-      <button class="tb" id="searchBtn" title="Search">⌕</button>
-      <button class="tb tb-sec" id="varsBtn" title="Map variables - set {{placeholder}} defaults">{ }</button>
-      <button class="tb" id="themeBtn" title="Theme">◐</button>
-      <button class="tb tb-sec" id="prefsBtn" title="Preferences - what this browser remembers">⚙</button>
-      <button class="tb tb-sec" id="menuExport" title="Export">⤓</button>
-      <button class="tb tb-sec" id="focusBtn" title="Focus mode (Esc to exit)">⛶</button>
-      <button class="tb tb-sec" id="outlineBtn" title="Show the map outline (tree panel)">▤</button>
-      <button class="tb tb-sec" id="tabsBtn" title="Tabbed workspace - open several maps at once">▭</button>
-      <button class="tb donate-btn tb-sec" id="donateBtn" title="Support MindSpark">♥</button>
-      <button class="tb tb-more" id="moreBtn" title="More actions" aria-label="More actions">⋯</button>
+      <button class="tb" id="searchBtn" title="搜索">⌕</button>
+      <button class="tb tb-sec" id="varsBtn" title="导图变量 - 设置 {{placeholder}} 默认值">{ }</button>
+      <button class="tb" id="themeBtn" title="主题样式">◐</button>
+      <button class="tb tb-sec" id="prefsBtn" title="偏好设置 - 当前浏览器保存的信息">⚙</button>
+      <button class="tb tb-sec" id="menuExport" title="导出">⤓</button>
+      <button class="tb tb-sec" id="focusBtn" title="专注模式 (Esc 退出)">⛶</button>
+      <button class="tb tb-sec" id="outlineBtn" title="显示导图大纲（树状面板）">▤</button>
+      <button class="tb tb-sec" id="tabsBtn" title="多标签工作区 - 同时打开多张导图">▭</button>
+      <button class="tb donate-btn tb-sec" id="donateBtn" title="支持 MindSpark">♥</button>
+      <button class="tb tb-more" id="moreBtn" title="更多操作" aria-label="更多操作">⋯</button>
     </div>
   </div>
 
@@ -86,16 +86,16 @@
         <path d="M32 16 L36 28 L48 32 L36 36 L32 48 L28 36 L16 32 L28 28 Z" fill="#fff" opacity=".95"/>
       </svg>
       <h1>Mind<span>Spark</span></h1>
-      <button class="tb" id="newMap" title="New mind map" aria-label="New mind map">＋</button>
-      <button class="tb" id="toggleSide" title="Toggle sidebar" aria-label="Toggle sidebar">☰</button>
+      <button class="tb" id="newMap" title="新建思维导图" aria-label="新建思维导图">＋</button>
+      <button class="tb" id="toggleSide" title="切换侧边栏" aria-label="切换侧边栏">☰</button>
     </div>
     <div class="side-tabs">
-      <button class="side-tab active" id="sideTabMaps" title="Your maps">🗺 Maps</button>
-      <button class="side-tab" id="sideTabTpls" title="Start from a template">✦ Templates</button>
+      <button class="side-tab active" id="sideTabMaps" title="我的导图">🗺 导图</button>
+      <button class="side-tab" id="sideTabTpls" title="从模板创建">✦ 模板</button>
     </div>
     <div class="side-pane active" id="sidePaneMaps">
       <div class="side-scroll">
-        <div class="side-label side-label-row"><span>Your maps</span><button type="button" class="side-mini" id="newFolder" title="New map or folder" aria-label="New map or folder" aria-haspopup="menu">＋</button></div>
+        <div class="side-label side-label-row"><span>我的导图</span><button type="button" class="side-mini" id="newFolder" title="新建导图或文件夹" aria-label="新建导图或文件夹" aria-haspopup="menu">＋</button></div>
         <div id="mapList"></div>
       </div>
     </div>
@@ -103,21 +103,21 @@
       <div class="side-scroll" id="tplList"></div>
     </div>
     <div class="side-foot">
-      Open source · <b>no limits</b>
+      开源 · <b>无限制</b>
       <div class="side-links">
-        <a id="ghRepoLink" href="#" target="_blank" rel="noopener" title="View source on GitHub">
+        <a id="ghRepoLink" href="#" target="_blank" rel="noopener" title="在 GitHub 查看源码">
           <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.08c-3.2.69-3.87-1.36-3.87-1.36-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.04 11.04 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.05.78 2.12v3.14c0 .31.21.66.79.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5Z"/></svg>
           <span>GitHub</span>
-          <span id="ghStars" class="gh-stars" hidden title="GitHub stars">☆ --</span>
+          <span id="ghStars" class="gh-stars" hidden title="GitHub 星标数">☆ --</span>
         </a>
-        <a id="ghIssueLink" href="#" target="_blank" rel="noopener" title="Report an issue">
-          <span class="li-ic">🐞</span><span>Report bug</span>
+        <a id="ghIssueLink" href="#" target="_blank" rel="noopener" title="反馈问题">
+          <span class="li-ic">🐞</span><span>反馈问题</span>
         </a>
-        <a id="gptLink" href="https://github.com/prasadpatil25/mindspark-mcp/blob/main/plugin/README.md" target="_blank" rel="noopener" title="Make maps in ChatGPT with the MindSpark plugin">
+        <a id="gptLink" href="https://github.com/prasadpatil25/mindspark-mcp/blob/main/plugin/README.md" target="_blank" rel="noopener" title="在 ChatGPT 中使用 MindSpark 插件创建导图">
           <span class="li-ic">🤖</span><span>MindSpark for ChatGPT</span>
         </a>
-        <a id="memoryStudioLink" href="https://huggingface.co/spaces/prasadpatil25/memory-studio" target="_blank" rel="noopener" title="Memory Studio: turn numbers, words and lists into images that stick. A separate app that runs on Hugging Face.">
-          <span class="li-ic">🧠</span><span class="li-lbl">Mapped it? Now memorize it</span>
+        <a id="memoryStudioLink" href="https://huggingface.co/spaces/prasadpatil25/memory-studio" target="_blank" rel="noopener" title="记忆工作室：将数字、词语和列表转换为易记的图像（Hugging Face 独立应用）。">
+          <span class="li-ic">🧠</span><span class="li-lbl">制作导图后，试试记忆练习</span>
         </a>
       </div>
       <div class="qotd-sep" role="separator" aria-hidden="true"></div>
@@ -126,23 +126,23 @@
         <div class="qotd-author"></div>
         <div class="qotd-word" hidden></div>
         <div class="qotd-worddef" hidden></div>
-        <button class="qotd-refresh" id="qotdRefresh" title="New" aria-label="New">↻</button>
+        <button class="qotd-refresh" id="qotdRefresh" title="新建" aria-label="新建">↻</button>
       </div>
     </div>
-    <div class="side-rail"><button class="tb" id="railToggle" title="Open sidebar">☰</button></div>
-    <div class="side-resize" id="sideResize" title="Drag to resize"></div>
+    <div class="side-rail"><button class="tb" id="railToggle" title="打开侧边栏">☰</button></div>
+    <div class="side-resize" id="sideResize" title="拖动调整大小"></div>
   </aside>
 
   <div class="stage" id="stage">
-    <div id="viewport" role="tree" aria-label="Mind map">
+    <div id="viewport" role="tree" aria-label="思维导图">
       <svg id="edges" aria-hidden="true"></svg>
     </div>
 
     <div class="empty" id="empty" style="display:none">
       <div class="e-card">
-        <h2>A blank canvas</h2>
-        <p>Create your first mind map and start branching ideas. Everything saves automatically.</p>
-        <button class="tb wide primary" id="emptyNew" style="margin:0 auto;height:42px">＋ Create a map</button>
+        <h2>空白画布</h2>
+        <p>创建第一张思维导图，开始拓展创意。更改将自动保存。</p>
+        <button class="tb wide primary" id="emptyNew" style="margin:0 auto;height:42px">＋ 创建导图</button>
       </div>
     </div>
 
@@ -154,29 +154,29 @@
   <div class="statusbar" id="statusBar">
     <div class="hint" id="hint">
       <button class="close" id="hintClose">×</button>
-      <span class="hint-text"><b>Tab</b> child · <b>Enter</b> sibling · <b>↑↓←→</b> navigate · <b>F2</b>/dbl-click edit · <b>L</b> link · <b>Del</b> remove · <b>?</b> all shortcuts</span>
+      <span class="hint-text"><b>Tab</b> 子主题 · <b>Enter</b> 同级主题 · <b>↑↓←→</b> 移动选择 · <b>F2</b>/ 双击编辑 · <b>L</b> 关联 · <b>Del</b> 删除 · <b>?</b> 全部快捷键</span>
     </div>
     <div class="sb-right">
-      <div class="save-pill" id="savePill"><span class="ring"></span><span id="saveText">Saved</span></div>
-      <div class="token-total" id="tokenTotal" title="Rough estimate of total tokens across all nodes (~4 chars/token)"></div>
+      <div class="save-pill" id="savePill"><span class="ring"></span><span id="saveText">已保存</span></div>
+      <div class="token-total" id="tokenTotal" title="所有节点的 Token 数量粗略估算（约 4 字符/Token）"></div>
       <div class="user-pill" id="userPill" style="display:none">
         <img id="userAvatar" alt="" />
         <span id="userInitial" class="user-initial" aria-hidden="true" hidden></span>
         <span id="userName"></span>
-        <button id="userSignOut" title="Sign out">⏻</button>
-        <button id="sharedSignIn" class="shared-signin" type="button">Sign in</button>
+        <button id="userSignOut" title="退出登录">⏻</button>
+        <button id="sharedSignIn" class="shared-signin" type="button">登录</button>
       </div>
     </div>
     <div class="overview" id="overview">
-      <div class="minimap" id="minimap" title="Overview - click to jump"></div>
+      <div class="minimap" id="minimap" title="缩略图 - 点击跳转"></div>
       <div class="zoom-row">
-        <button id="zoomOut" title="Zoom out">－</button>
-        <input type="range" id="zoomSlider" min="10" max="300" step="1" value="100" aria-label="Zoom level" />
-        <button id="zoomIn" title="Zoom in">＋</button>
-        <div class="zoom-val" id="zoomVal" title="Click to set custom zoom %">100%</div>
-        <button id="zoomFit" title="Fit all topics to screen (camera only)">⊡</button>
+        <button id="zoomOut" title="缩小">－</button>
+        <input type="range" id="zoomSlider" min="10" max="300" step="1" value="100" aria-label="缩放比例" />
+        <button id="zoomIn" title="放大">＋</button>
+        <div class="zoom-val" id="zoomVal" title="点击设置缩放比例">100%</div>
+        <button id="zoomFit" title="将所有主题适配屏幕（仅调整视图）">⊡</button>
       </div>
-      <button class="overview-toggle" id="overviewToggle" title="Collapse overview" aria-label="Collapse overview">▾</button>
+      <button class="overview-toggle" id="overviewToggle" title="折叠缩略图" aria-label="折叠缩略图">▾</button>
     </div>
   </div>
 </div>
@@ -194,10 +194,10 @@
     </div>
     <button class="login-back" id="loginBack" type="button" hidden>&larr; Back to the map</button>
     <div class="login-share-note" id="loginShareNote" style="display:none"></div>
-    <h2>Sign in</h2>
-    <p>Your mind maps are saved as private JSON files in a repository called <code>mindspark-maps</code> on your own account. This app talks to your git host directly - there's no server in between.</p>
+    <h2>登录</h2>
+    <p>你的思维导图以私有 JSON 文件的形式保存于名为 <code>mindspark-maps</code> 的个人仓库中。应用直接连接 Git 托管平台，无需中间服务器。</p>
 
-    <div class="forge-tabs" role="tablist" aria-label="Choose your git host">
+    <div class="forge-tabs" role="tablist" aria-label="选择 Git 托管平台">
       <button class="forge-tab is-on" type="button" role="tab" data-forge="github" aria-selected="true">GitHub</button>
       <button class="forge-tab" type="button" role="tab" data-forge="gitea" aria-selected="false">Gitea / Forgejo</button>
       <button class="forge-tab" type="button" role="tab" data-forge="gitlab" aria-selected="false">GitLab</button>
@@ -205,60 +205,57 @@
 
     <div class="forge-pane" data-forge-pane="github">
       <details class="login-repo" id="ghRepoDetails">
-        <summary>Configure repository <code class="repo-current">mindspark-maps</code></summary>
+        <summary>配置仓库 <code class="repo-current">mindspark-maps</code></summary>
         <input type="text" id="ghRepo" class="instance-input repo-input" placeholder="mindspark-maps"
-               aria-label="Repository" autocomplete="off" spellcheck="false" />
+               aria-label="仓库" autocomplete="off" spellcheck="false" />
         <div class="login-step-hint">
-          Where your maps are stored. <code>mindspark-maps</code> means a private repository of your own,
-          created for you on first sign-in. For a shared one enter its full path, e.g.
-          <code>team/mindspark-maps</code> - it must already exist and you need write access to it.
+          导图保存位置。 <code>mindspark-maps</code> 表示个人私有仓库（支持时将在首次登录时创建）。共享仓库请输入完整路径，例如
+          <code>team/mindspark-maps</code> - 该仓库必须已存在，并且你需要拥有写入权限。
         </div>
       </details>
     <div class="login-oauth" id="loginOauth" style="display:none">
       <button id="ghOauthBtn" class="oauth-btn" type="button">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-        Sign in with GitHub
+        使用 GitHub 登录
       </button>
       <div class="login-step-hint">
-        No GitHub account yet? GitHub's sign-in page has a <b>Create an account</b> link - sign up
-        there and you come straight back here, already signed in.
+        还没有 GitHub 账号？GitHub 登录页提供 <b>创建账号</b> 链接。注册并登录后将返回这里。
       </div>
     </div>
 
     <p class="login-signup">
       <a href="https://github.com/signup" target="_blank" rel="noopener">Create a free GitHub account &rarr;</a>
-      MindSpark can't create one for you - GitHub only allows signup on their own page.
+      MindSpark 无法代为注册，GitHub 仅允许在其官方页面注册。
     </p>
 
     <details class="login-token" id="ghTokenDetails">
-      <summary>Sign in with an access token</summary>
+      <summary>使用访问令牌登录</summary>
     <ol class="login-steps">
       <li>
         <a class="login-step-link" href="https://github.com/new?name=mindspark-maps&amp;description=My+MindSpark+mind+maps" target="_blank" rel="noopener">
-          Create the <code>mindspark-maps</code> repository →
+          创建 <code>mindspark-maps</code> 仓库 →
         </a>
-        <div class="login-step-hint">Set it to <b>Private</b> and tick <b>Add a README</b>. Already have it? Go to step 2.
-          Both links here need a GitHub account - create one above first if you don't have one.</div>
+        <div class="login-step-hint">将其设为 <b>私有 (Private)</b> 并设置 <b>添加 README</b>。已创建仓库？直接进入第 2 步。以上链接需要 GitHub 账号。</div>
       </li>
       <li>
         <a class="login-step-link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">
-          Create a fine-grained token →
+          创建细粒度令牌 (Fine-grained token) →
         </a>
         <div class="login-step-hint">
-          <b>Repository access:</b> Only select repositories → <code>mindspark-maps</code>.<br>
-          <b>Permissions:</b> Repository permissions → <code>Contents</code> → <b>Read and write</b>. Nothing else is needed.<br>
-          A token scoped this way can reach that one repository and nothing else in your account.
+          <b>仓库访问权限：</b> 仅选择指定仓库 (Only select repositories) → <code>mindspark-maps</code>.<br>
+          <b>权限：</b> 仓库权限 (Repository permissions) → <code>内容 (Contents)</code> → <b>读写 (Read and write)</b>。无需其他权限。<br>
+          这样配置的令牌仅能访问指定仓库，不会访问账号下的其他仓库。
         </div>
         <details class="login-fallback">
-          <summary>Or use a classic token</summary>
-          <p>A <a href="https://github.com/settings/tokens/new?description=MindSpark&amp;scopes=repo" target="_blank" rel="noopener">classic token with the <code>repo</code> scope</a> works too and creates the repository for you, so you can skip step 1. The trade-off: <code>repo</code> grants read/write to <b>every</b> private repository you own, so anything that got hold of the token would reach all of them.</p>
+          <summary>或使用经典令牌</summary>
+          <p>A <a href="https://github.com/settings/tokens/new?description=MindSpark&amp;scopes=repo" target="_blank" rel="noopener">经典令牌，具有 <code>repo</code> 权限范围</a> 也可使用并自动创建仓库，因此可以跳过第 1 步。但请注意： <code>repo</code> 允许读写 <b>所有</b> 个人私有仓库，因此令牌泄露可能影响所有仓库。</p>
         </details>
       </li>
       <li>
-        <label for="ghPat">Paste your token here:</label>
+        <label for="ghPat">在此粘贴访问令牌：</label>
         <div class="token-input">
           <input type="password" id="ghPat" placeholder="github_pat_…" autocomplete="off" spellcheck="false" />
-          <button id="ghSignIn">Sign in</button>
+          <button id="ghSignIn">登录</button>
         </div>
         <div class="login-error" id="ghError"></div>
       </li>
@@ -267,7 +264,7 @@
     </div><!-- /github pane -->
 
     <div class="forge-pane" data-forge-pane="gitea" hidden>
-      <label class="pane-label" for="giteaInstance">Your Gitea or Forgejo instance</label>
+      <label class="pane-label" for="giteaInstance">你的 Gitea 或 Forgejo 实例</label>
       <input type="url" id="giteaInstance" class="instance-input" list="giteaSuggest"
              placeholder="https://codeberg.org" autocomplete="off" spellcheck="false" />
       <datalist id="giteaSuggest">
@@ -275,74 +272,66 @@
         <option value="https://gitea.com"></option>
       </datalist>
       <div class="login-step-hint">
-        The address you browse your repos at - just the origin, e.g. <code>https://codeberg.org</code>.
-        Codeberg and gitea.com work as-is; a <b>self-hosted</b> instance also needs its origin added to
-        this deployment's Content-Security-Policy, and MindSpark will tell you exactly what to add.
+        访问仓库的地址，仅填写站点源地址，例如 <code>https://codeberg.org</code>.
+        Codeberg and gitea.com work as-is; a <b>自托管</b> 实例还需要将源地址添加到部署的内容安全策略（CSP），MindSpark 会提示具体配置。
       </div>
 
       <details class="login-repo" id="giteaRepoDetails">
-        <summary>Configure repository <code class="repo-current">mindspark-maps</code></summary>
+        <summary>配置仓库 <code class="repo-current">mindspark-maps</code></summary>
         <input type="text" id="giteaRepo" class="instance-input repo-input" placeholder="mindspark-maps"
-               aria-label="Repository" autocomplete="off" spellcheck="false" />
+               aria-label="仓库" autocomplete="off" spellcheck="false" />
         <div class="login-step-hint">
-          Where your maps are stored. <code>mindspark-maps</code> means a private repository of your own,
-          created for you on first sign-in. For a shared one enter its full path, e.g.
-          <code>team/mindspark-maps</code> - it must already exist and you need write access to it.
+          导图保存位置。 <code>mindspark-maps</code> 表示个人私有仓库（支持时将在首次登录时创建）。共享仓库请输入完整路径，例如
+          <code>team/mindspark-maps</code> - 该仓库必须已存在，并且你需要拥有写入权限。
         </div>
       </details>
       <div class="login-oauth">
         <button id="giteaOauthBtn" class="oauth-btn" type="button">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0Zm0 2.2a5.8 5.8 0 1 1 0 11.6A5.8 5.8 0 0 1 8 2.2Zm-.9 2.1v2.2H4.9v1.8h2.2v3.4h1.8V8.3h2.2V6.5H8.9V4.3H7.1Z"/></svg>
-          Sign in with Gitea / Forgejo
+          使用 Gitea / Forgejo 登录
         </button>
         <input type="text" id="giteaClientId" class="instance-input" style="margin-top:8px"
-               placeholder="OAuth application client ID" autocomplete="off" spellcheck="false" />
+               placeholder="OAuth 应用客户端 ID" autocomplete="off" spellcheck="false" />
         <details class="login-fallback">
-          <summary>Where does the client ID come from?</summary>
+          <summary>如何获取客户端 ID？</summary>
           <p>
-            Nobody can pre-register an OAuth app on <i>your</i> server, so you register one once:
-            <b>Settings → Applications → Create a new OAuth2 application</b> on your instance.
+            无法预先为 <i>your</i> 的服务器注册 OAuth 应用，请自行注册一次：
+            <b>设置 → 应用 → 创建 OAuth2 应用</b> （在你的实例中操作）。
           </p>
           <p>
-            <b>Redirect URI</b> (must match exactly): <code id="giteaRedirect"></code><br>
-            <b>Leave “Confidential Client” unchecked</b> - MindSpark is a public client and uses PKCE,
-            so there is no secret to store in your browser.
+            <b>重定向 URI</b> （必须完全匹配）： <code id="giteaRedirect"></code><br>
+            <b>不要勾选 Confidential Client（机密客户端）</b> - MindSpark 是使用 PKCE 的公开客户端，不需要在浏览器中保存客户端密钥。
           </p>
           <p>
-            Your instance must also allow this page to make the token request: in <code>app.ini</code>,
-            <code>[cors] ENABLED = true</code>. Codeberg has this on already. If it is off you'll get a
-            clear message and can use an access token instead - that path needs no instance configuration.
+            你的实例还必须允许本页面发起令牌请求：在 <code>app.ini</code>,
+            <code>[cors] ENABLED = true</code>。Codeberg 已启用此选项。若未启用，可使用访问令牌登录，无需修改实例配置。
           </p>
         </details>
       </div>
 
       <p class="login-signup">
         <a id="giteaSignupLink" target="_blank" rel="noopener" aria-disabled="true">Create an account on that instance &rarr;</a>
-        Registration lives on your own instance, so this link follows the URL above. Many instances
-        turn self-registration off - if yours does, ask its admin for an account.
+        注册由实例自身提供。若实例关闭自助注册，请联系管理员创建账号。
       </p>
 
       <details class="login-token" id="giteaTokenDetails">
-        <summary>Sign in with an access token</summary>
+        <summary>使用访问令牌登录</summary>
         <ol class="login-steps">
           <li>
             <a class="login-step-link" id="giteaTokenLink" target="_blank" rel="noopener">
-              Create an access token →
+              创建访问令牌 →
             </a>
             <div class="login-step-hint">
-              <b>Settings → Applications → Generate New Token.</b> Select the
-              <code>write:repository</code> scope (and <code>read:user</code> if your instance lists it).
-              MindSpark creates the private <code>mindspark-maps</code> repo for you on first sign-in.<br>
-              <b>Note:</b> Gitea and Forgejo tokens are <b>account-wide</b> - they can't be scoped to a
-              single repository the way GitHub's fine-grained tokens can, so this token reaches every
-              repo on your account.
+              <b>设置 → 应用 → 生成新令牌。</b> 选择
+              <code>write:repository</code> 权限（以及 <code>read:user</code> ，若实例提供）。MindSpark 首次登录时会创建私有 <code>mindspark-maps</code> 仓库。<br>
+              <b>注意：</b> Gitea 和 Forgejo 的令牌具有 <b>账号级权限</b> - 无法像 GitHub 细粒度令牌一样限制到单个仓库，因此可以访问账号下的所有仓库。
             </div>
           </li>
           <li>
-            <label for="giteaPat">Paste your token here:</label>
+            <label for="giteaPat">在此粘贴访问令牌：</label>
             <div class="token-input">
-              <input type="password" id="giteaPat" placeholder="access token" autocomplete="off" spellcheck="false" />
-              <button id="giteaSignIn">Sign in</button>
+              <input type="password" id="giteaPat" placeholder="访问令牌" autocomplete="off" spellcheck="false" />
+              <button id="giteaSignIn">登录</button>
             </div>
             <div class="login-error" id="giteaError"></div>
           </li>
@@ -351,7 +340,7 @@
     </div><!-- /gitea pane -->
 
     <div class="forge-pane" data-forge-pane="gitlab" hidden>
-      <label class="pane-label" for="glInstance">Your GitLab instance</label>
+      <label class="pane-label" for="glInstance">你的 GitLab 实例</label>
       <input type="url" id="glInstance" class="instance-input" list="glSuggest"
              placeholder="https://gitlab.com" autocomplete="off" spellcheck="false" />
       <datalist id="glSuggest">
@@ -359,72 +348,64 @@
       </datalist>
       <div class="login-step-hint">
         The address you browse your projects at - just the origin, e.g. <code>https://gitlab.com</code>.
-        GitLab.com works as-is; a <b>self-managed</b> instance also needs its origin added to this
-        deployment's Content-Security-Policy, and MindSpark will tell you exactly what to add.
+        GitLab.com works as-is; a <b>自建</b> 实例还需要将源地址添加到部署的内容安全策略（CSP），MindSpark 会提示具体配置。
       </div>
 
       <details class="login-repo" id="glRepoDetails">
-        <summary>Configure repository <code class="repo-current">mindspark-maps</code></summary>
+        <summary>配置仓库 <code class="repo-current">mindspark-maps</code></summary>
         <input type="text" id="glRepo" class="instance-input repo-input" placeholder="mindspark-maps"
-               aria-label="Repository" autocomplete="off" spellcheck="false" />
+               aria-label="仓库" autocomplete="off" spellcheck="false" />
         <div class="login-step-hint">
-          Where your maps are stored. <code>mindspark-maps</code> means a private repository of your own,
-          created for you on first sign-in. For a shared one enter its full path, e.g.
-          <code>team/mindspark-maps</code> - it must already exist and you need write access to it.
+          导图保存位置。 <code>mindspark-maps</code> 表示个人私有仓库（支持时将在首次登录时创建）。共享仓库请输入完整路径，例如
+          <code>team/mindspark-maps</code> - 该仓库必须已存在，并且你需要拥有写入权限。
         </div>
       </details>
       <div class="login-oauth">
         <button id="glOauthBtn" class="oauth-btn" type="button">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15.5 5.06 6.46h5.88L8 15.5Zm-6.9-9.04h3.4L8 15.5 1.1 6.46Zm0 0L.13 9.5a.66.66 0 0 0 .24.74L8 15.5 1.1 6.46Zm0 0L3.05.86a.34.34 0 0 1 .64 0l1.37 5.6H1.1Zm13.8 0h-3.4L8 15.5l6.9-9.04Zm0 0 .97 3.04a.66.66 0 0 1-.24.74L8 15.5l6.9-9.04Zm0 0L12.95.86a.34.34 0 0 0-.64 0l-1.37 5.6h3.96Z"/></svg>
-          Sign in with GitLab
+          使用 GitLab 登录
         </button>
         <input type="text" id="glClientId" class="instance-input" style="margin-top:8px"
-               placeholder="OAuth application ID" autocomplete="off" spellcheck="false" />
+               placeholder="OAuth 应用 ID" autocomplete="off" spellcheck="false" />
         <details class="login-fallback">
-          <summary>Where does the application ID come from?</summary>
+          <summary>如何获取应用 ID？</summary>
           <p>
-            MindSpark has no server to hold a client secret, so it signs in as a public
-            application you register once: <b>Preferences &rarr; Applications &rarr; Add new application</b>
-            on your instance.
+            MindSpark 没有用于保存客户端密钥的服务器，需注册一次公开 OAuth 应用： <b>偏好设置 &rarr; 应用 &rarr; Add new application</b>
+            （在你的实例中操作）。
           </p>
           <p>
-            <b>Redirect URI</b> (must match exactly): <code id="glRedirect"></code><br>
-            <b>Leave &ldquo;Confidential&rdquo; unchecked</b> and tick <b>Expire access tokens</b> off if offered -
-            MindSpark is a public client and uses PKCE, so there is no secret to store in your browser.<br>
-            <b>Scope:</b> <code>api</code>.
+            <b>重定向 URI</b> （必须完全匹配）： <code id="glRedirect"></code><br>
+            <b>Leave &ldquo;Confidential&rdquo; unchecked</b> 并设置 <b>访问令牌过期设置</b> 为关闭（若提供）。MindSpark 使用 PKCE，不需要保存客户端密钥。<br>
+            <b>权限范围：</b> <code>api</code>.
           </p>
         </details>
       </div>
 
       <p class="login-signup">
         <a id="glSignupLink" target="_blank" rel="noopener" aria-disabled="true">Create an account on that instance &rarr;</a>
-        Registration lives on your own instance, so this link follows the URL above. Self-managed
-        instances often turn self-registration off - if yours does, ask its admin for an account.
+        注册由实例自身提供。若自建实例关闭自助注册，请联系管理员。
       </p>
 
       <details class="login-token" id="glTokenDetails">
-        <summary>Sign in with an access token</summary>
+        <summary>使用访问令牌登录</summary>
         <ol class="login-steps">
           <li>
             <a class="login-step-link" id="glTokenLink" target="_blank" rel="noopener">
               Create an access token &rarr;
             </a>
             <div class="login-step-hint">
-              <b>Preferences &rarr; Access tokens &rarr; Add new token.</b> Select the
-              <code>api</code> scope. MindSpark creates the private <code>mindspark-maps</code>
-              project for you on first sign-in.<br>
-              <b>Note:</b> GitLab's Files API is only reachable with <code>api</code>, which is
-              <b>account-wide</b> - <code>read_repository</code> and <code>write_repository</code> cover
-              only git over HTTP and will not work here. So unlike GitHub's fine-grained tokens, this
-              token can reach everything your account can. A project access token cannot be used either,
-              because the project does not exist yet.
+              <b>偏好设置 &rarr; Access tokens &rarr; Add new token.</b> 选择
+              <code>api</code> 权限。MindSpark 首次登录时会创建私有 <code>mindspark-maps</code>
+              项目。<br>
+              <b>注意：</b> GitLab Files API 需要 <code>api</code>权限，该权限覆盖
+              <b>账号级权限</b> - <code>read_repository</code> and <code>write_repository</code> 仅用于 HTTP Git 操作，不适用于此处。因此该令牌可访问账号权限内的全部资源，无法使用尚未创建的项目令牌。
             </div>
           </li>
           <li>
-            <label for="glPat">Paste your token here:</label>
+            <label for="glPat">在此粘贴访问令牌：</label>
             <div class="token-input">
               <input type="password" id="glPat" placeholder="glpat-…" autocomplete="off" spellcheck="false" />
-              <button id="glSignIn">Sign in</button>
+              <button id="glSignIn">登录</button>
             </div>
             <div class="login-error" id="glError"></div>
           </li>
@@ -433,11 +414,11 @@
     </div><!-- /gitlab pane -->
 
     <details class="login-extra">
-      <summary>How does this work / is it safe?</summary>
-      <p>MindSpark runs entirely in your browser. The token is stored only in <code>localStorage</code> on this device, and is sent only to the git host you signed in to - never to any third party. A Content-Security-Policy on this page blocks scripts and network calls to any other origin, so there is no route out for it. On GitHub, a fine-grained token also keeps the damage to one repository if that ever fails; Gitea, Forgejo and GitLab have no usable per-repo token scoping, so their tokens are account-wide.</p>
-      <p>Because the token lives in this browser, treat signing in the way you would treat staying logged in anywhere: don't do it on a shared or untrusted machine, and sign out when you're done.</p>
-      <p>Every save commits a small JSON file to your <code>mindspark-maps</code> repo, so your data is versioned and you can <code>git clone</code> it any time. (On Gitea, Forgejo and GitLab - and with a GitHub classic token - MindSpark creates that repo on first sign-in. A GitHub fine-grained token can't create repositories, which is why its step 1 exists.)</p>
-      <p>To revoke access on GitHub: <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">fine-grained tokens</a> / <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">classic tokens</a>. On Gitea or Forgejo: <b>Settings → Applications</b> on your instance. On GitLab: <b>Preferences → Access tokens</b> (and <b>Applications</b> for an OAuth sign-in).</p>
+      <summary>工作原理与安全说明</summary>
+      <p>MindSpark 完全在浏览器中运行。令牌仅保存在本设备的 <code>localStorage</code> 中，并仅用于连接登录的 Git 托管平台。页面内容安全策略限制脚本和网络请求的来源。GitHub 细粒度令牌可将权限限制在单个仓库；Gitea、Forgejo 和 GitLab 的此类令牌则具有账号级权限。</p>
+      <p>令牌保存在浏览器中，请勿在共享或不可信设备上登录，使用结束后请退出。</p>
+      <p>每次保存都会向你的 <code>mindspark-maps</code> 仓库提交 JSON 文件，因此数据具有版本历史，可以随时使用 <code>git clone</code> 克隆。（Gitea、Forgejo、GitLab 和 GitHub 经典令牌支持首次登录时创建仓库；GitHub 细粒度令牌无法创建仓库，因此需要手动创建。）</p>
+      <p>撤销 GitHub 授权： <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">细粒度令牌</a> / <a href="https://github.com/settings/tokens" target="_blank" rel="noopener">经典令牌</a>。Gitea 或 Forgejo： <b>设置 → 应用</b> （在实例中）。GitLab： <b>偏好设置 → 访问令牌</b> （以及 <b>应用</b> ，用于 OAuth 登录）。</p>
     </details>
   </div>
 </div>

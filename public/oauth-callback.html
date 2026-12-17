@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
 <!-- Same-origin popup landing page for the Gitea/Forgejo PKCE flow. It holds no
@@ -8,7 +8,7 @@
      that has the code_verifier). Deliberately far stricter than the app's own
      policy - this page loads nothing and talks to nobody. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'" />
-<title>Signing in…</title>
+<title>正在登录…</title>
 <style>
   body{margin:0;display:flex;align-items:center;justify-content:center;height:100vh;
        font:14px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#4a4038;background:#f5f1ec}
@@ -17,7 +17,7 @@
 </style>
 </head>
 <body>
-<div class="box" id="msg">Completing sign-in…</div>
+<div class="box" id="msg">正在完成登录…</div>
 <script src="./oauth-callback.js"></script>
 </body>
 </html>

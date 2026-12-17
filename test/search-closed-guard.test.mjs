@@ -58,10 +58,10 @@ describe('a value in the hidden search field never dims the map', () => {
     h.doSearch('learning');
     assert.equal(matched(h), 2);
     assert.equal(dimmed(h), 1);
-    assert.equal(h.count.textContent, '2 found');
+    assert.equal(h.count.textContent, '2 处匹配');
     h.doSearch('zzz');
     assert.equal(dimmed(h), 3);
-    assert.equal(h.count.textContent, 'none');
+    assert.equal(h.count.textContent, '无');
   });
 });
 

@@ -14,9 +14,41 @@
    ============================================================ */
 
 const TEMPLATES = {
+  zh_project_plan: {
+    name:'项目实施计划（中文）', desc:'项目目标、工作分解、里程碑、风险与验收', color:'#2f6f6a', group:'pm', icon:'📋', layout:'balanced',
+    nodes:[
+      {k:'root', text:'项目实施计划'},
+      {k:'goals', parent:'root', text:'项目目标'}, {k:'g1',parent:'goals',text:'业务需求'}, {k:'g2',parent:'goals',text:'交付指标'},
+      {k:'work',parent:'root',text:'工作分解'}, {k:'w1',parent:'work',text:'需求与方案'}, {k:'w2',parent:'work',text:'研发与测试'}, {k:'w3',parent:'work',text:'部署与验收'},
+      {k:'time',parent:'root',text:'里程碑'}, {k:'t1',parent:'time',text:'启动阶段'}, {k:'t2',parent:'time',text:'阶段评审'}, {k:'t3',parent:'time',text:'最终交付'},
+      {k:'risk',parent:'root',text:'风险管理'}, {k:'r1',parent:'risk',text:'技术风险'}, {k:'r2',parent:'risk',text:'进度风险'}, {k:'r3',parent:'risk',text:'应对措施'},
+      {k:'check',parent:'root',text:'验收与复盘'}, {k:'c1',parent:'check',text:'验收标准'}, {k:'c2',parent:'check',text:'成果沉淀'}
+    ]
+  },
+  zh_tech_plan: {
+    name:'技术方案设计（中文）', desc:'需求分析、总体架构、核心技术、部署与评估', color:'#3a6ea5', group:'software', icon:'🧩', layout:'balanced',
+    nodes:[
+      {k:'root',text:'技术方案设计'}, {k:'req',parent:'root',text:'需求分析'}, {k:'r1',parent:'req',text:'业务场景'}, {k:'r2',parent:'req',text:'功能与性能需求'},
+      {k:'arch',parent:'root',text:'总体架构'}, {k:'a1',parent:'arch',text:'数据接入'}, {k:'a2',parent:'arch',text:'核心服务'}, {k:'a3',parent:'arch',text:'业务应用'},
+      {k:'tech',parent:'root',text:'关键技术'}, {k:'t1',parent:'tech',text:'算法与模型'}, {k:'t2',parent:'tech',text:'接口与数据'}, {k:'t3',parent:'tech',text:'安全与权限'},
+      {k:'deploy',parent:'root',text:'实施部署'}, {k:'d1',parent:'deploy',text:'软硬件环境'}, {k:'d2',parent:'deploy',text:'部署与运维'},
+      {k:'eval',parent:'root',text:'测试与评估'}, {k:'e1',parent:'eval',text:'测试方法'}, {k:'e2',parent:'eval',text:'验收指标'}
+    ]
+  },
+  zh_annual_review: {
+    name:'年度工作总结（中文）', desc:'工作总览、重点成果、能力沉淀与下一步计划', color:'#8c5da7', group:'pm', icon:'🗂', layout:'balanced',
+    nodes:[
+      {k:'root',text:'年度工作总结'}, {k:'overview',parent:'root',text:'年度工作总览'}, {k:'o1',parent:'overview',text:'项目与任务'}, {k:'o2',parent:'overview',text:'职责与贡献'},
+      {k:'results',parent:'root',text:'重点成果'}, {k:'r1',parent:'results',text:'项目交付'}, {k:'r2',parent:'results',text:'技术创新'}, {k:'r3',parent:'results',text:'客户支撑'},
+      {k:'growth',parent:'root',text:'能力沉淀'}, {k:'g1',parent:'growth',text:'技术资产'}, {k:'g2',parent:'growth',text:'团队协作'},
+      {k:'review',parent:'root',text:'问题与改进'}, {k:'v1',parent:'review',text:'问题分析'}, {k:'v2',parent:'review',text:'改进措施'},
+      {k:'next',parent:'root',text:'下一步计划'}, {k:'n1',parent:'next',text:'工作重点'}, {k:'n2',parent:'next',text:'发展目标'}
+    ]
+  },
+
   /* ===== AI & agents (flagship) ===== */
   agent_architecture: {
-    name:'AI Agent Architecture', desc:'The anatomy of a single agent: model, memory, planning, tools, loop & guardrails', color:'#8c5da7', group:'ai', icon:'🧠', layout:'radial',
+    name:"AI 智能体架构", desc:"模型、记忆、规划、工具、控制循环与安全护栏", color:'#8c5da7', group:'ai', icon:'🧠', layout:'radial',
     nodes:[
       { k:'root', text:'AI Agent Architecture', notes:'<p>The anatomy of a single AI agent \u2014 the model at its core, what it remembers, how it plans, the tools it can call, and the loop &amp; guardrails that keep it on track.</p>' },
       { k:'model', parent:'root', text:'Model (LLM core)' },
@@ -58,7 +90,7 @@ const TEMPLATES = {
     links:[ { from:'loop', to:'tools' }, { from:'loop', to:'memory' }, { from:'plan', to:'model' } ]
   },
   agentic_patterns: {
-    name:'Agentic Workflow Patterns', desc:'From an augmented LLM to autonomous agents \u2014 and how to choose between them', color:'#2f6f6a', group:'ai', icon:'🔀', layout:'fishbone',
+    name:"智能体工作流模式", desc:"从增强型大模型到自主智能体，选择合适的协同模式", color:'#2f6f6a', group:'ai', icon:'🔀', layout:'fishbone',
     nodes:[
       { k:'root', text:'Agentic Workflow Patterns', notes:'<p>Common patterns for building agentic systems, from a single augmented LLM up to autonomous agents \u2014 and how to choose between them. Rule of thumb: prefer the <strong>simplest pattern that works</strong>.</p>' },
       { k:'aug', parent:'root', text:'Augmented LLM (foundation)' },
@@ -92,7 +124,7 @@ const TEMPLATES = {
     links:[ { from:'auto', to:'aug' } ]
   },
   claude_skill: {
-    name:'Claude Agent Skill', desc:'Scaffold a SKILL.md - instructions Claude loads dynamically for a specialized task',
+    name:"Claude 智能体技能", desc:"构建用于特定任务的 SKILL.md 技能说明",
     color:'#8c5da7', group:'ai', icon:'🧩', layout:'down',
     nodes:[
       { k:'root', text:'My Skill Name', notes:'<p>A <strong>Skill</strong> is a folder with a <code>SKILL.md</code> file that teaches Claude how to do a specific task in a repeatable way \u2014 e.g. following your brand guidelines, or your team\u2019s specific workflow. The YAML block below is the file\u2019s required frontmatter; edit its table like any other node. See <a href="https://github.com/anthropics/skills" target="_blank" rel="noopener noreferrer">github.com/anthropics/skills</a>.</p>' },
@@ -108,8 +140,8 @@ const TEMPLATES = {
     ]
   },
   rtcce: {
-    name: 'Role / Task / Context / Constraints / Examples',
-    desc: 'Classic structured prompt - the bread-and-butter shape',
+    name: "角色 / 任务 / 背景 / 约束 / 示例",
+    desc: "结构化提示词模板",
     color: '#5b8db2', group:'prompt', icon:'⊟', layout:'right',
     nodes: [
       { k:'root', text:'Prompt: [your task]' },
@@ -126,8 +158,8 @@ const TEMPLATES = {
     ]
   },
   cot: {
-    name: 'Chain-of-Thought',
-    desc: 'Step-by-step reasoning prompt',
+    name: "思维链",
+    desc: "分步骤推理提示词模板",
     color: '#6a8c3f', group:'prompt', icon:'⟶', layout:'timeline',
     nodes: [
       { k:'root', text:'Reasoning prompt' },
@@ -143,8 +175,8 @@ const TEMPLATES = {
     ]
   },
   fc: {
-    name: 'Function-calling schema',
-    desc: 'Tool / function definition outline',
+    name: "函数调用结构",
+    desc: "定义函数调用参数与结构",
     color: '#8c5da7', group:'prompt', icon:'ƒ', layout:'grid',
     nodes: [
       { k:'root', text:'function_name' },
@@ -161,8 +193,8 @@ const TEMPLATES = {
     ]
   },
   fewshot: {
-    name: 'Few-shot examples',
-    desc: 'Pattern-by-example prompt',
+    name: "少样本示例",
+    desc: "通过示例约束模型输出",
     color: '#c2783c', group:'prompt', icon:'≡', layout:'timeline',
     nodes: [
       { k:'root', text:'Few-shot prompt' },
@@ -181,8 +213,8 @@ const TEMPLATES = {
 
   /* ===== Research & academic writing ===== */
   imrad: {
-    name: 'Research paper (IMRaD)',
-    desc: 'Standard empirical paper skeleton',
+    name: "科研论文（IMRaD）",
+    desc: "按引言、方法、结果与讨论组织论文",
     color: '#3a6ea5', group:'research', icon:'📄',
     nodes: [
       { k:'root', text:'Paper title' },
@@ -220,8 +252,8 @@ const TEMPLATES = {
     ]
   },
   rebuttal: {
-    name: 'Reviewer response / rebuttal',
-    desc: 'Point-by-point reply for paper revisions',
+    name: "审稿回复 / 答辩",
+    desc: "逐条回应审稿意见",
     color: '#b8451f', group:'research', icon:'✍',
     nodes: [
       { k:'root', text:'Response to reviewers' },
@@ -243,8 +275,8 @@ const TEMPLATES = {
     ]
   },
   litreview: {
-    name: 'Literature review synthesis',
-    desc: 'Turn a pile of papers into structure',
+    name: "文献综述",
+    desc: "综合研究主题、证据与研究空白",
     color: '#2f6f6a', group:'research', icon:'📚',
     nodes: [
       { k:'root', text:'Topic' },
@@ -260,8 +292,8 @@ const TEMPLATES = {
     ]
   },
   proposal: {
-    name: 'Research proposal',
-    desc: 'Grant, fellowship, or project scoping',
+    name: "研究计划",
+    desc: "研究背景、问题、方法与预期成果",
     color: '#8c5da7', group:'research', icon:'🎯',
     nodes: [
       { k:'root', text:'Proposal' },
@@ -279,8 +311,8 @@ const TEMPLATES = {
     ]
   },
   experiment: {
-    name: 'Experiment design',
-    desc: 'Plan a study before you run it',
+    name: "实验设计",
+    desc: "假设、变量、实验方法与评估",
     color: '#6a8c3f', group:'research', icon:'🧪',
     nodes: [
       { k:'root', text:'Experiment' },
@@ -300,8 +332,8 @@ const TEMPLATES = {
     ]
   },
   thesis: {
-    name: 'Thesis / multi-paper arc',
-    desc: 'How separate papers compose into a dissertation',
+    name: "学位论文 / 多论文规划",
+    desc: "组织多篇论文与研究主线",
     color: '#c98a1a', group:'research', icon:'🎓',
     nodes: [
       { k:'root', text:'Central thesis contribution' },
@@ -321,8 +353,8 @@ const TEMPLATES = {
     ]
   },
   prisma: {
-    name: 'Systematic review (PRISMA)',
-    desc: 'Formal screening-based review',
+    name: "系统综述（PRISMA）",
+    desc: "系统检索、筛选与证据综合",
     color: '#5b8db2', group:'research', icon:'🔍',
     nodes: [
       { k:'root', text:'Systematic review' },
@@ -343,8 +375,8 @@ const TEMPLATES = {
     ]
   },
   talk: {
-    name: 'Conference talk outline',
-    desc: 'Structure a research presentation',
+    name: "学术会议报告",
+    desc: "规划学术汇报提纲",
     color: '#c2783c', group:'research', icon:'🎤',
     nodes: [
       { k:'root', text:'Talk title' },
@@ -359,8 +391,8 @@ const TEMPLATES = {
     ]
   },
   finer: {
-    name: 'Research question (FINER)',
-    desc: 'Pressure-test a question before committing',
+    name: "研究问题（FINER）",
+    desc: "从可行性、趣味性、创新性、伦理与相关性评价研究问题",
     color: '#2f6f6a', group:'research', icon:'❓',
     nodes: [
       { k:'root', text:'Research question' },
@@ -379,7 +411,7 @@ const TEMPLATES = {
 
   /* ===== Students & educators ===== */
   study_revision: {
-    name:'Study / revision map', desc:'Organize a topic for exams', color:'#6a8c3f', group:'study', icon:'📖',
+    name:"学习 / 复习导图", desc:"按主题组织考试复习", color:'#6a8c3f', group:'study', icon:'📖',
     nodes:[
       { k:'root', text:'Topic' },
       { k:'kc', parent:'root', text:'Key concepts' },
@@ -393,7 +425,7 @@ const TEMPLATES = {
     ]
   },
   essay_plan: {
-    name:'Essay planner', desc:'Thesis, arguments, evidence', color:'#3a6ea5', group:'study', icon:'✏',
+    name:"文章写作规划", desc:"论点、论据与证据", color:'#3a6ea5', group:'study', icon:'✏',
     nodes:[
       { k:'root', text:'Essay question' },
       { k:'th', parent:'root', text:'Thesis statement' },
@@ -409,7 +441,7 @@ const TEMPLATES = {
     ]
   },
   lesson_plan: {
-    name:'Lesson plan', desc:'For teachers & instructors', color:'#c2783c', group:'study', icon:'🍎',
+    name:"教学计划", desc:"适合教师与培训讲师", color:'#c2783c', group:'study', icon:'🍎',
     nodes:[
       { k:'root', text:'Lesson title' },
       { k:'ob', parent:'root', text:'Learning objectives' },
@@ -424,7 +456,7 @@ const TEMPLATES = {
     ]
   },
   cornell: {
-    name:'Cornell notes', desc:'Cues, notes, summary', color:'#2f6f6a', group:'study', icon:'🗒',
+    name:"康奈尔笔记", desc:"提示词、笔记、总结", color:'#2f6f6a', group:'study', icon:'🗒',
     nodes:[
       { k:'root', text:'Lecture / chapter' },
       { k:'cu', parent:'root', text:'Cues / questions' },
@@ -439,7 +471,7 @@ const TEMPLATES = {
 
   /* ===== Software & technical ===== */
   architecture: {
-    name:'System architecture', desc:'Services, data, dependencies', color:'#8c5da7', group:'software', icon:'🧩',
+    name:"系统架构", desc:"服务、数据与依赖关系", color:'#8c5da7', group:'software', icon:'🧩',
     nodes:[
       { k:'root', text:'System name' },
       { k:'cl', parent:'root', text:'Clients' },
@@ -454,7 +486,7 @@ const TEMPLATES = {
     ]
   },
   sprint: {
-    name:'Sprint / feature plan', desc:'Epic → stories → tasks', color:'#3a6ea5', group:'software', icon:'🏃',
+    name:"迭代 / 功能计划", desc:"史诗任务 → 用户故事 → 子任务", color:'#3a6ea5', group:'software', icon:'🏃',
     nodes:[
       { k:'root', text:'Epic' },
       { k:'s1', parent:'root', text:'User story 1' },
@@ -468,7 +500,7 @@ const TEMPLATES = {
     ]
   },
   postmortem: {
-    name:'Incident post-mortem', desc:'Blameless RCA structure', color:'#b8451f', group:'software', icon:'🚨',
+    name:"故障复盘", desc:"无责根因分析结构", color:'#b8451f', group:'software', icon:'🚨',
     nodes:[
       { k:'root', text:'Incident summary' },
       { k:'tl', parent:'root', text:'Timeline' },
@@ -482,7 +514,7 @@ const TEMPLATES = {
     ]
   },
   rfc: {
-    name:'Design doc / RFC', desc:'Technical proposal outline', color:'#2f6f6a', group:'software', icon:'📐',
+    name:"技术设计文档 / RFC", desc:"技术方案提纲", color:'#2f6f6a', group:'software', icon:'📐',
     nodes:[
       { k:'root', text:'RFC title' },
       { k:'co', parent:'root', text:'Context & problem' },
@@ -495,7 +527,7 @@ const TEMPLATES = {
     ]
   },
   ddd: {
-    name:'Domain-Driven Design', desc:'Bounded contexts, aggregates, events', color:'#3a6ea5', group:'software', icon:'🧱',
+    name:"领域驱动设计", desc:"限界上下文、聚合、事件", color:'#3a6ea5', group:'software', icon:'🧱',
     nodes:[
       { k:'root', text:'Domain' },
       { k:'ul',  parent:'root', text:'Ubiquitous language' },
@@ -520,7 +552,7 @@ const TEMPLATES = {
 
   /* ===== Product & founders ===== */
   prd: {
-    name:'PRD (product requirements)', desc:'Problem, users, features, metrics', color:'#c2783c', group:'product', icon:'📝',
+    name:"产品需求文档（PRD）", desc:"问题、用户、功能与指标", color:'#c2783c', group:'product', icon:'📝',
     nodes:[
       { k:'root', text:'Product / feature' },
       { k:'pb', parent:'root', text:'Problem' },
@@ -534,7 +566,7 @@ const TEMPLATES = {
     ]
   },
   okr: {
-    name:'OKRs', desc:'Objectives & key results', color:'#3a6ea5', group:'product', icon:'🎯',
+    name:"目标与关键结果（OKR）", desc:"目标与关键结果", color:'#3a6ea5', group:'product', icon:'🎯',
     nodes:[
       { k:'root', text:'Quarter / theme' },
       { k:'o1', parent:'root', text:'Objective 1' },
@@ -547,7 +579,7 @@ const TEMPLATES = {
     ]
   },
   persona: {
-    name:'User persona', desc:'Who you are building for', color:'#8c5da7', group:'product', icon:'👤',
+    name:"用户画像", desc:"明确目标用户", color:'#8c5da7', group:'product', icon:'👤',
     nodes:[
       { k:'root', text:'Persona name' },
       { k:'bg', parent:'root', text:'Background' },
@@ -559,7 +591,7 @@ const TEMPLATES = {
     ]
   },
   gtm: {
-    name:'Go-to-market plan', desc:'Launch & growth strategy', color:'#6a8c3f', group:'product', icon:'📣',
+    name:"市场推广计划", desc:"发布与增长策略", color:'#6a8c3f', group:'product', icon:'📣',
     nodes:[
       { k:'root', text:'Product launch' },
       { k:'ta', parent:'root', text:'Target market' },
@@ -573,7 +605,7 @@ const TEMPLATES = {
 
   /* ===== Writers & creators ===== */
   novel: {
-    name:'Novel / story plan', desc:'Premise, characters, plot, themes', color:'#b8451f', group:'writing', icon:'📕',
+    name:"小说 / 故事规划", desc:"设定、人物、情节与主题", color:'#b8451f', group:'writing', icon:'📕',
     nodes:[
       { k:'root', text:'Story title' },
       { k:'pr', parent:'root', text:'Premise' },
@@ -589,7 +621,7 @@ const TEMPLATES = {
     ]
   },
   three_act: {
-    name:'Three-act structure', desc:'Classic screenplay shape', color:'#c2783c', group:'writing', icon:'🎬',
+    name:"三幕式结构", desc:"经典剧本结构", color:'#c2783c', group:'writing', icon:'🎬',
     nodes:[
       { k:'root', text:'Story' },
       { k:'a1', parent:'root', text:'Act I - Setup' },
@@ -604,7 +636,7 @@ const TEMPLATES = {
     ]
   },
   article: {
-    name:'Article / blog outline', desc:'Hook, sections, takeaways', color:'#2f6f6a', group:'writing', icon:'🖊',
+    name:"文章 / 博客大纲", desc:"开头、章节与要点", color:'#2f6f6a', group:'writing', icon:'🖊',
     nodes:[
       { k:'root', text:'Article title' },
       { k:'ho', parent:'root', text:'Hook / intro' },
@@ -616,7 +648,7 @@ const TEMPLATES = {
     ]
   },
   video_script: {
-    name:'Video / podcast script', desc:'For YouTube & shows', color:'#8c5da7', group:'writing', icon:'🎙',
+    name:"视频 / 播客脚本", desc:"适用于视频与节目", color:'#8c5da7', group:'writing', icon:'🎙',
     nodes:[
       { k:'root', text:'Episode title' },
       { k:'ho', parent:'root', text:'Hook (first 10s)' },
@@ -631,7 +663,7 @@ const TEMPLATES = {
 
   /* ===== Project management ===== */
   charter: {
-    name:'Project charter', desc:'Scope, stakeholders, deliverables', color:'#2f6f6a', group:'pm', icon:'📜',
+    name:"项目章程", desc:"范围、利益相关方与交付物", color:'#2f6f6a', group:'pm', icon:'📜',
     nodes:[
       { k:'root', text:'Project name' },
       { k:'sc', parent:'root', text:'Scope' },
@@ -644,7 +676,7 @@ const TEMPLATES = {
     ]
   },
   wbs: {
-    name:'Work breakdown structure', desc:'Phases → tasks → subtasks', color:'#3a6ea5', group:'pm', icon:'🗂',
+    name:"工作分解结构（WBS）", desc:"阶段 → 任务 → 子任务", color:'#3a6ea5', group:'pm', icon:'🗂',
     nodes:[
       { k:'root', text:'Project' },
       { k:'p1', parent:'root', text:'Phase 1' },
@@ -658,7 +690,7 @@ const TEMPLATES = {
     ]
   },
   swot: {
-    name:'SWOT analysis', desc:'Strengths, weaknesses, etc.', color:'#c98a1a', group:'pm', icon:'⊞',
+    name:"SWOT 分析", desc:"优势、劣势、机会与威胁", color:'#c98a1a', group:'pm', icon:'⊞',
     nodes:[
       { k:'root', text:'Subject of analysis' },
       { k:'s', parent:'root', text:'Strengths' },
@@ -668,7 +700,7 @@ const TEMPLATES = {
     ]
   },
   meeting: {
-    name:'Meeting agenda', desc:'Topics, decisions, actions', color:'#6a8c3f', group:'pm', icon:'👥',
+    name:"会议议程", desc:"主题、决策与行动项", color:'#6a8c3f', group:'pm', icon:'👥',
     nodes:[
       { k:'root', text:'Meeting title' },
       { k:'ag', parent:'root', text:'Agenda' },
@@ -682,7 +714,7 @@ const TEMPLATES = {
 
   /* ===== Career & job search ===== */
   interview_prep: {
-    name:'Interview prep', desc:'Research, stories, questions', color:'#c98a1a', group:'career', icon:'💬',
+    name:"面试准备", desc:"调研、经历与问题", color:'#c98a1a', group:'career', icon:'💬',
     nodes:[
       { k:'root', text:'Company / role' },
       { k:'re', parent:'root', text:'Company research' },
@@ -695,7 +727,7 @@ const TEMPLATES = {
     ]
   },
   resume: {
-    name:'Résumé brainstorm', desc:'Surface your achievements', color:'#3a6ea5', group:'career', icon:'📄',
+    name:"简历构思", desc:"梳理个人成果", color:'#3a6ea5', group:'career', icon:'📄',
     nodes:[
       { k:'root', text:'Target role' },
       { k:'ex', parent:'root', text:'Experience' },
@@ -707,7 +739,7 @@ const TEMPLATES = {
     ]
   },
   career_decision: {
-    name:'Career decision', desc:'Weigh options & priorities', color:'#8c5da7', group:'career', icon:'🧭',
+    name:"职业决策", desc:"权衡选项与优先级", color:'#8c5da7', group:'career', icon:'🧭',
     nodes:[
       { k:'root', text:'Decision' },
       { k:'o1', parent:'root', text:'Option A' },
@@ -722,7 +754,7 @@ const TEMPLATES = {
 
   /* ===== Design & UX ===== */
   design_brief: {
-    name:'Design brief', desc:'Goals, audience, constraints', color:'#5b8db2', group:'design', icon:'🎨',
+    name:"设计任务书", desc:"目标、受众与约束", color:'#5b8db2', group:'design', icon:'🎨',
     nodes:[
       { k:'root', text:'Project' },
       { k:'go', parent:'root', text:'Goals' },
@@ -734,7 +766,7 @@ const TEMPLATES = {
     ]
   },
   user_journey: {
-    name:'User journey map', desc:'Stages, actions, emotions', color:'#6a8c3f', group:'design', icon:'🚶',
+    name:"用户旅程图", desc:"阶段、行为与情绪", color:'#6a8c3f', group:'design', icon:'🚶',
     nodes:[
       { k:'root', text:'Journey: [persona + goal]' },
       { k:'s1', parent:'root', text:'Awareness' },
@@ -748,7 +780,7 @@ const TEMPLATES = {
     ]
   },
   usability_test: {
-    name:'Usability test plan', desc:'Tasks, metrics, participants', color:'#c2783c', group:'design', icon:'🔬',
+    name:"可用性测试计划", desc:"任务、指标与参与者", color:'#c2783c', group:'design', icon:'🔬',
     nodes:[
       { k:'root', text:'Test plan' },
       { k:'go', parent:'root', text:'Research goals' },
@@ -763,7 +795,7 @@ const TEMPLATES = {
 
   /* ===== Event & personal ===== */
   personal_hub: {
-    name:'Personal dashboard', desc:'Journal, to-dos, habits, goals - your life in one map', color:'#8c5da7', group:'personal', icon:'🌱',
+    name:"个人管理看板", desc:"日记、待办、习惯与目标", color:'#8c5da7', group:'personal', icon:'🌱',
     nodes:[
       { k:'root', text:'My life' },
       { k:'jr',  parent:'root', text:'Journal' },
@@ -789,7 +821,7 @@ const TEMPLATES = {
     ]
   },
   event: {
-    name:'Event planning', desc:'Venue, guests, schedule, budget', color:'#6a8c3f', group:'personal', icon:'🎉',
+    name:"活动策划", desc:"场地、嘉宾、日程与预算", color:'#6a8c3f', group:'personal', icon:'🎉',
     nodes:[
       { k:'root', text:'Event name' },
       { k:'ve', parent:'root', text:'Venue' },
@@ -802,7 +834,7 @@ const TEMPLATES = {
     ]
   },
   trip: {
-    name:'Trip planner', desc:'Destinations, logistics, budget', color:'#5b8db2', group:'personal', icon:'✈',
+    name:"旅行计划", desc:"目的地、行程与预算", color:'#5b8db2', group:'personal', icon:'✈',
     nodes:[
       { k:'root', text:'Trip' },
       { k:'de', parent:'root', text:'Destinations' },
@@ -815,7 +847,7 @@ const TEMPLATES = {
     ]
   },
   decision_matrix: {
-    name:'Decision matrix', desc:'Pros / cons / criteria', color:'#c98a1a', group:'personal', icon:'⚖',
+    name:"决策矩阵", desc:"优点、缺点与评价标准", color:'#c98a1a', group:'personal', icon:'⚖',
     nodes:[
       { k:'root', text:'Decision' },
       { k:'cr', parent:'root', text:'Criteria' },
@@ -828,7 +860,7 @@ const TEMPLATES = {
     ]
   },
   weekly_goals: {
-    name:'Weekly goals', desc:'Plan your week by area', color:'#6a8c3f', group:'personal', icon:'🗓',
+    name:"每周目标", desc:"按领域规划一周目标", color:'#6a8c3f', group:'personal', icon:'🗓',
     nodes:[
       { k:'root', text:'This week' },
       { k:'wo', parent:'root', text:'Work' },
@@ -841,7 +873,7 @@ const TEMPLATES = {
 
   /* ===== Professional (use as documentation scaffolds) ===== */
   case_brief: {
-    name:'Legal case brief', desc:'Facts, issue, rule, analysis', color:'#8c5da7', group:'pro', icon:'⚖',
+    name:"法律案例摘要", desc:"事实、争议、规则与分析", color:'#8c5da7', group:'pro', icon:'⚖',
     nodes:[
       { k:'root', text:'Case name & citation' },
       { k:'fa', parent:'root', text:'Facts' },
@@ -853,7 +885,7 @@ const TEMPLATES = {
     ]
   },
   soap_note: {
-    name:'SOAP note (clinical)', desc:'Documentation scaffold only', color:'#2f6f6a', group:'pro', icon:'🩺',
+    name:"SOAP 临床记录", desc:"仅供文档结构参考", color:'#2f6f6a', group:'pro', icon:'🩺',
     nodes:[
       { k:'root', text:'Encounter' },
       { k:'s', parent:'root', text:'Subjective' },
@@ -865,7 +897,7 @@ const TEMPLATES = {
 
   /* ===== Thinking tools ===== */
   six_hats: {
-    name:'Six Thinking Hats', desc:'Run one question through six modes of thinking', color:'#8c5da7', group:'thinking', icon:'🎩', layout:'radial',
+    name:"六顶思考帽", desc:"从六种思考模式分析同一问题", color:'#8c5da7', group:'thinking', icon:'🎩', layout:'radial',
     nodes:[
       { k:'root', text:'Six Thinking Hats', notes:'<p>Run the same question through six modes of thinking, one at a time. What decision are you examining?</p>' },
       { k:'white', parent:'root', text:'White hat: facts' },
@@ -890,7 +922,7 @@ const TEMPLATES = {
     ]
   },
   scamper: {
-    name:'SCAMPER', desc:'Seven prompts for turning an existing idea into a better one', color:'#c2783c', group:'thinking', icon:'💡', layout:'right',
+    name:"SCAMPER 创新法", desc:"七种改善现有创意的方法", color:'#c2783c', group:'thinking', icon:'💡', layout:'right',
     nodes:[
       { k:'root', text:'SCAMPER: [product or process]', notes:'<p>Pick one product, service or process. Which of these seven prompts opens the most useful line of thinking?</p>' },
       { k:'s', parent:'root', text:'Substitute' },
@@ -910,7 +942,7 @@ const TEMPLATES = {
     ]
   },
   pre_mortem: {
-    name:'Pre-mortem', desc:'Imagine the failure first, then prevent it', color:'#b8451f', group:'thinking', icon:'⚠', layout:'down',
+    name:"事前复盘", desc:"预想失败并提前预防", color:'#b8451f', group:'thinking', icon:'⚠', layout:'down',
     nodes:[
       { k:'root', text:'Pre-mortem: [project]', notes:'<p>Imagine the project has already failed. What happened, and what would you have noticed earlier?</p>' },
       { k:'imagine', parent:'root', text:'Imagine the failure' },
@@ -933,7 +965,7 @@ const TEMPLATES = {
     ]
   },
   five_whys: {
-    name:'Five Whys', desc:'Ask why until the root cause is concrete', color:'#3a6ea5', group:'thinking', icon:'❓', layout:'down',
+    name:"五问法", desc:"持续追问直至明确根因", color:'#3a6ea5', group:'thinking', icon:'❓', layout:'down',
     nodes:[
       { k:'root', text:'Five Whys: [problem]', notes:'<p>Start with a specific problem, then ask why until you reach something you can fix. What is the problem in one sentence?</p>' },
       { k:'why1', parent:'root', text:'Why is this happening? (1)' },
@@ -949,7 +981,7 @@ const TEMPLATES = {
     ]
   },
   toulmin: {
-    name:'Toulmin argument', desc:'Claim, grounds, warrant, backing, qualifier, rebuttal', color:'#2f6f6a', group:'thinking', icon:'⚖', layout:'right',
+    name:"图尔敏论证模型", desc:"主张、依据、论证、支持、限定与反驳", color:'#2f6f6a', group:'thinking', icon:'⚖', layout:'right',
     nodes:[
       { k:'root', text:'Toulmin argument', notes:'<p>Build an argument that can survive scrutiny. What claim are you defending, and what would change your mind?</p>' },
       { k:'claim', parent:'root', text:'Claim' },
@@ -969,7 +1001,7 @@ const TEMPLATES = {
     ]
   },
   belief_audit: {
-    name:'Belief audit', desc:'Test a belief against evidence and alternatives', color:'#8c5da7', group:'thinking', icon:'🧭', layout:'balanced',
+    name:"信念审视", desc:"使用证据与替代解释检验观点", color:'#8c5da7', group:'thinking', icon:'🧭', layout:'balanced',
     nodes:[
       { k:'root', text:'Belief audit: [belief]', notes:'<p>Treat the belief as a hypothesis. What evidence would raise or lower your confidence?</p>' },
       { k:'belief', parent:'root', text:'Belief statement' },
@@ -994,7 +1026,7 @@ const TEMPLATES = {
   /* ===== Feature showcase - demonstrates colours, formatting, notes, tasks,
      markers, an image and cross-links. A friendly first map to explore. ===== */
   showcase: {
-    name:'Feature showcase', desc:'Markers, tasks, notes, links & formatting', color:'#e0613a', group:'pro', icon:'✨',
+    name:"功能演示", desc:"标记、任务、备注、链接与格式", color:'#e0613a', group:'pro', icon:'✨',
     nodes:[
       { k:'root', text:'MindSpark tour', notes:'<p>This map shows off a few things MindSpark can do \u2014 try clicking the ⭐ badges, the ☑ task boxes, or a node to see its toolbar.</p>' },
       { k:'mk', parent:'root', text:'Markers & priorities', marker:'\u2B50', fontSize:16, bold:true, color:'#ffedc2' },
@@ -1016,19 +1048,19 @@ const TEMPLATES = {
 };
 // Template categories (ordered) for the drill-down menu.
 const TEMPLATE_CATEGORIES = [
-  { id:'prompt',   label:'Prompt engineering',  icon:'✦', color:'#5b8db2' },
-  { id:'ai',       label:'AI & agents',          icon:'🤖', color:'#8c5da7' },
-  { id:'research', label:'Research & writing',   icon:'🔬', color:'#3a6ea5' },
-  { id:'thinking', label:'Thinking tools',       icon:'💭', color:'#8c5da7' },
-  { id:'study',    label:'Students & educators', icon:'🎓', color:'#6a8c3f' },
-  { id:'software', label:'Software & technical', icon:'💻', color:'#8c5da7' },
-  { id:'product',  label:'Product & founders',   icon:'🚀', color:'#c2783c' },
-  { id:'writing',  label:'Writers & creators',   icon:'✒', color:'#b8451f' },
-  { id:'pm',       label:'Project management',   icon:'📋', color:'#2f6f6a' },
-  { id:'career',   label:'Career & job search',  icon:'💼', color:'#c98a1a' },
-  { id:'design',   label:'Design & UX',          icon:'🎨', color:'#5b8db2' },
-  { id:'personal', label:'Event & personal',     icon:'🗓', color:'#6a8c3f' },
-  { id:'pro',      label:'Professional',         icon:'⚖', color:'#8c5da7' }
+  { id:'prompt',   label:"提示词工程",  icon:'✦', color:'#5b8db2' },
+  { id:'ai',       label:"AI 与智能体",          icon:'🤖', color:'#8c5da7' },
+  { id:'research', label:"科研与写作",   icon:'🔬', color:'#3a6ea5' },
+  { id:'thinking', label:"思考工具",       icon:'💭', color:'#8c5da7' },
+  { id:'study',    label:"学习与教学", icon:'🎓', color:'#6a8c3f' },
+  { id:'software', label:"软件与技术", icon:'💻', color:'#8c5da7' },
+  { id:'product',  label:"产品与创业",   icon:'🚀', color:'#c2783c' },
+  { id:'writing',  label:"写作与创作",   icon:'✒', color:'#b8451f' },
+  { id:'pm',       label:"项目管理",   icon:'📋', color:'#2f6f6a' },
+  { id:'career',   label:"职业与求职",  icon:'💼', color:'#c98a1a' },
+  { id:'design',   label:"设计与用户体验",          icon:'🎨', color:'#5b8db2' },
+  { id:'personal', label:"活动与个人事务",     icon:'🗓', color:'#6a8c3f' },
+  { id:'pro',      label:"专业领域",         icon:'⚖', color:'#8c5da7' }
 ];
 
 // Seed a new map from a template. Mirrors createMap()'s lifecycle but uses

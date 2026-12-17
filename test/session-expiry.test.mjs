@@ -52,7 +52,7 @@ describe('an expired session', () => {
   test('the sign-in screen can say the session expired', () => {
     const src = extractFunction('showLoginOverlay');
     assert.match(src, /opts\s*&&\s*opts\.expired/, 'showLoginOverlay must accept {expired:true}');
-    assert.match(src, /session (has )?expired/i, 'and tell the user in those words');
+    assert.match(src, /会话已过期/, 'and tell the user in those words');
   });
 
   test('the store tells the app, and the app goes to sign-in with that reason', () => {

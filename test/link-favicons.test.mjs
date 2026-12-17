@@ -49,6 +49,6 @@ describe('link favicons preference', () => {
   test('the Preferences control names the host and goes through setLinkFavicons', () => {
     const at = APP.indexOf('function showPreferences(');
     const body = APP.slice(at, at + APP.slice(at).search(/\r?\n\}\r?\n/));
-    assert.match(body, /row\(ap, 'Link favicons', check\('[^']*duckduckgo\.com[^']*', linkFaviconsEnabled\(\), setLinkFavicons\)\)/);
+    assert.match(body, /row\(ap, '链接网站图标', check\('[^']*duckduckgo\.com[^']*', linkFaviconsEnabled\(\), setLinkFavicons\)\)/);
   });
 });

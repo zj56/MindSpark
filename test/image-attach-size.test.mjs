@@ -77,7 +77,7 @@ describe('an attached image always fits what a load keeps', () => {
     assert.match(fn, /fitImageAttachment\(img\)/);
     assert.doesNotMatch(fn, /catch\(e\)\{ data=reader\.result; \}/, 'the raw file used to be stored whatever its size');
     assert.match(fn, /reader\.result\.length<=MAX_IMAGE_CHARS/);
-    assert.match(fn, /too large to attach/);
+    assert.match(fn, /图片过大/);
   });
 });
 

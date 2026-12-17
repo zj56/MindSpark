@@ -45,7 +45,7 @@ describe('the top bar overflow menu', () => {
   test('#moreBtn is the last button of the right cluster and is labelled', () => {
     const more = buttonTag('moreBtn');
     assert.match(more, /tb-more/);
-    assert.match(more, /aria-label="More actions"/);
+    assert.match(more, /aria-label="更多操作"/);
     for (const id of SEC_IDS) {
       assert.ok(HTML.indexOf('id="moreBtn"') > HTML.indexOf(`id="${id}"`), `#moreBtn must come after #${id}`);
     }

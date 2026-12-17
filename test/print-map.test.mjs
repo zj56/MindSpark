@@ -135,7 +135,7 @@ describe('both print actions go through printOnly', () => {
     await tick(); await tick(); await tick();
     env.runTimers();
     assert.equal(env.prints, 0);
-    assert.deepEqual(env.toasts, ['Could not prepare the map for printing']);
+    assert.deepEqual(env.toasts, ['无法准备打印导图']);
     assert.deepEqual(env.revoked, ['blob:map']);
   });
 

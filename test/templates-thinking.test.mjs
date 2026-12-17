@@ -18,7 +18,7 @@ describe('Thinking tools templates', () => {
   test('the category exists once and has a label and icon', () => {
     const matches = TEMPLATE_CATEGORIES.filter(c => c.id === 'thinking');
     assert.equal(matches.length, 1);
-    assert.equal(matches[0].label, 'Thinking tools');
+    assert.equal(matches[0].label, '思考工具');
     assert.ok(matches[0].icon);
   });
 

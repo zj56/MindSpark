@@ -32,7 +32,7 @@
  *     background to refresh the cache for next time. With nothing cached there
  *     is nothing better to offer, so it waits for the network as before.
  */
-const CACHE = 'mindspark-shell-v5';   // bumped: v4 kept a copy of index.html per ?map= link; v3 held an index.html with inline scripts; v2 had stale CSP, v1 could pin clients to a stale app.js
+const CACHE = 'mindspark-shell-v5-zh-cn-1';   // bumped: v4 kept a copy of index.html per ?map= link; v3 held an index.html with inline scripts; v2 had stale CSP, v1 could pin clients to a stale app.js
 // The app's own path prefix ('/' at the root, '/MindSpark/' on GitHub Pages,
 // '/mindspark/' behind a reverse proxy). The API and health probe live under
 // it, and the app resolves them the same way (appUrl() in app.js).

@@ -540,7 +540,7 @@ function repoLink(){
   const a=document.createElement('a');
   a.href=url; a.target='_blank'; a.rel='noopener noreferrer';
   a.textContent=full;
-  a.title='Open '+full+' on '+forgeName()+' (new tab)';
+  a.title='打开 '+full+' on '+forgeName()+' (new tab)';
   a.setAttribute('aria-label', full+', opens on '+forgeName()+' in a new tab');
   return a;
 }
@@ -1771,12 +1771,12 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 // four hex digits, so '\u1F6A9' silently parses as '\u1F6A' followed by a
 // literal '9' and renders as garbage rather than a flag.
 const MARKERS=[
-  {c:'\u2B50',    label:'Star'},     {c:'\u2757',    label:'Important'},
-  {c:'\u2753',    label:'Question'}, {c:'\u{1F6A9}', label:'Flag'},
-  {c:'\u{1F525}', label:'Hot'},      {c:'\u{1F4A1}', label:'Idea'},
-  {c:'\u{1F440}', label:'Review'},   {c:'\u{1F512}', label:'Blocked'},
-  {c:'\u2705',    label:'Approved'}, {c:'\u26A0',    label:'Risk'},
-  {c:'\u{1F3AF}', label:'Goal'},     {c:'\u{1F4CC}', label:'Pinned'},
+  {c:'\u2B50',    label:'星标'},     {c:'\u2757',    label:'重要'},
+  {c:'\u2753',    label:'疑问'}, {c:'\u{1F6A9}', label:'旗标'},
+  {c:'\u{1F525}', label:'热门'},      {c:'\u{1F4A1}', label:'创意'},
+  {c:'\u{1F440}', label:'审阅'},   {c:'\u{1F512}', label:'受阻'},
+  {c:'\u2705',    label:'已批准'}, {c:'\u26A0',    label:'风险'},
+  {c:'\u{1F3AF}', label:'目标'},     {c:'\u{1F4CC}', label:'已固定'},
 ];
 const NODE_COLORS=['#ffffff','#ffe2d6','#ffedc2','#dcefce','#cfe9e6','#d8e0fb','#efd9f2','#e9e2d6'];
 const PALETTE=['#e0613a','#2f6f6a','#c98a1a','#5a7d3a','#3a6ea5','#9b4f96','#8a8175'];
@@ -2577,7 +2577,7 @@ function render(){
     }
     // Resize grip - drag from the bottom-right corner to resize the node
     const grip=document.createElement('span');
-    grip.className='resize-grip'; grip.title='Drag to resize';
+    grip.className='resize-grip'; grip.title='拖动调整大小';
     grip.addEventListener('mousedown',ev=>{ ev.stopPropagation(); ev.preventDefault(); startResize(id,ev); });
     el.appendChild(grip);
     // Notes indicator - visible only if a non-empty note exists
@@ -4876,10 +4876,10 @@ function ensureMdPane(){
   }
   const app=document.querySelector('.app'), stage=document.querySelector('.stage'); if(!app||!stage) return;
   const pane=document.createElement('div'); pane.id='mdPane';
-  pane.innerHTML='<div class="md-head"><span class="md-ttl">Markdown</span><span class="md-pos"></span><button class="md-pdf-btn" title="Download the rendered preview as a PDF">Download PDF</button><button class="md-wrap-btn" title="Toggle word wrap">Wrap</button><button class="md-prev-btn" title="Toggle rendered preview">Preview</button><button class="md-close" title="Exit Markdown mode (Esc)">\u2715</button></div>'
-    +'<div class="md-toolbar"><button data-fmt="bold" title="Bold"><b>B</b></button><button data-fmt="italic" title="Italic"><i>I</i></button><button data-fmt="strike" title="Strikethrough"><s>S</s></button><button data-fmt="code" title="Inline code">&lt;/&gt;</button><span class="md-sep"></span><button data-fmt="h1" title="Heading 1">H1</button><button data-fmt="h2" title="Heading 2">H2</button><button data-fmt="h3" title="Heading 3">H3</button><span class="md-sep"></span><button data-fmt="quote" title="Blockquote">\u275D</button><button data-fmt="ul" title="Bullet list">\u2022</button><button data-fmt="ol" title="Numbered list">1.</button><button data-fmt="hr" title="Divider">-</button><span class="md-sep"></span><button data-fmt="link" title="Link">\uD83D\uDD17</button><button data-fmt="image" title="Image">\uD83D\uDDBC</button><button data-fmt="codeblock" title="Code block">\u2317</button><button data-fmt="table" title="Table">\u25A6</button></div><div class="md-body"><div class="md-gutter" aria-hidden="true"><div class="md-gutter-inner"></div></div><div class="md-code"><pre class="md-hl" aria-hidden="true"><div class="md-hl-inner"></div></pre>'
-    +'<textarea id="mdEditor" spellcheck="false" wrap="off" placeholder="# Central idea&#10;- a branch&#10;  - a leaf"></textarea><div class="md-prev" aria-hidden="true"></div></div></div>'
-    +'<div class="md-resize" title="Drag to resize"></div>';
+  pane.innerHTML='<div class="md-head"><span class="md-ttl">Markdown</span><span class="md-pos"></span><button class="md-pdf-btn" title="将渲染预览下载为 PDF">下载 PDF</button><button class="md-wrap-btn" title="切换自动换行">换行</button><button class="md-prev-btn" title="切换渲染预览">预览</button><button class="md-close" title="退出 Markdown 模式 (Esc)">✕</button></div>'
+    +'<div class="md-toolbar"><button data-fmt="bold" title="加粗"><b>B</b></button><button data-fmt="italic" title="斜体"><i>I</i></button><button data-fmt="strike" title="删除线"><s>S</s></button><button data-fmt="code" title="行内代码">&lt;/&gt;</button><span class="md-sep"></span><button data-fmt="h1" title="一级标题">H1</button><button data-fmt="h2" title="二级标题">H2</button><button data-fmt="h3" title="三级标题">H3</button><span class="md-sep"></span><button data-fmt="quote" title="引用">❝</button><button data-fmt="ul" title="无序列表">•</button><button data-fmt="ol" title="有序列表">1.</button><button data-fmt="hr" title="分隔线">-</button><span class="md-sep"></span><button data-fmt="link" title="链接">🔗</button><button data-fmt="image" title="图片">🖼</button><button data-fmt="codeblock" title="代码块">⌗</button><button data-fmt="table" title="表格">▦</button></div><div class="md-body"><div class="md-gutter" aria-hidden="true"><div class="md-gutter-inner"></div></div><div class="md-code"><pre class="md-hl" aria-hidden="true"><div class="md-hl-inner"></div></pre>'
+    +'<textarea id="mdEditor" spellcheck="false" wrap="off" placeholder="# 中心主题&#10;- 分支&#10;  - 子主题"></textarea><div class="md-prev" aria-hidden="true"></div></div></div>'
+    +'<div class="md-resize" title="拖动调整大小"></div>';
   app.insertBefore(pane, stage);
   document.body.classList.add('md-ready');
   window.addEventListener('resize', ()=>{ if(mdMode){ mdCalibrate(); mdSyncGutterRowHeights(); } });
@@ -5302,7 +5302,7 @@ function mdTogglePreview(){
   mdPreview=!mdPreview;
   const pane=document.getElementById('mdPane'); if(!pane) return;
   pane.classList.toggle('md-preview', mdPreview);
-  const btn=pane.querySelector('.md-prev-btn'); if(btn){ btn.classList.toggle('on', mdPreview); btn.textContent=mdPreview?'Edit':'Preview'; }
+  const btn=pane.querySelector('.md-prev-btn'); if(btn){ btn.classList.toggle('on', mdPreview); btn.textContent=mdPreview?'编辑':'预览'; }
   if(mdPreview) mdRenderPreviewIfActive();
   else mdRefreshDecorations();   // gutter/highlight were display:none while previewing - re-sync now that they're visible again, rather than trusting whatever was last written while hidden
 }
@@ -5624,7 +5624,7 @@ function mdCommitVisibleEdit(){
     const freshView=mdBuildView(); _mdView=freshView;
     const freshVis=mdVisibleText(freshView);
     ed.value=freshVis; _mdPrevVisible=freshVis;
-    if(changed) toast('Expanded a folded section - try that edit again');
+    if(changed) toast('已展开折叠区域，请重试编辑');
     return;
   }
   const newFullLines=newLines.slice(p,newEnd);
@@ -5844,7 +5844,7 @@ function addNode(parentId,asSibling){
   const _termNew = resolvedMapStyle(map)==='terminal' || resolvedMapStyle(map)==='organic';
   const palette=NODE_COLORS.slice(1);
   const color=_termNew ? null : palette[Math.floor(Math.random()*palette.length)];
-  map.nodes[id]={id,text:'New topic',parent,
+  map.nodes[id]={id,text:'新主题',parent,
     x:pn.x+(side==='left'?-180:180),y:pn.y+40,side, created:Date.now()};
   if(color) map.nodes[id].color=color;
   if(pn.collapsed) pn.collapsed=false;
@@ -5983,25 +5983,25 @@ function showBulkBar(prompt){
   bar.id = 'bulkBar'; bar.className = 'bulk-bar';
   if(prompt){
     bar.innerHTML = `<span class="bulk-count">${prompt}</span>
-      <button class="bulk-cancel" data-a="cancel">Cancel</button>`;
+      <button class="bulk-cancel" data-a="cancel">取消</button>`;
   } else {
     bar.innerHTML = `
-      <span class="bulk-count">${multiSel.size} selected</span>
+      <span class="bulk-count">已选中 ${multiSel.size} 项</span>
       <div class="bulk-sep"></div>
-      <button data-a="bold" title="Bold all"><b>B</b></button>
-      <button data-a="italic" title="Italic all"><i>I</i></button>
-      <button data-a="underline" title="Underline all"><u>U</u></button>
-      <button data-a="strike" title="Strikethrough all"><s>S</s></button>
+      <button data-a="bold" title="全部加粗"><b>B</b></button>
+      <button data-a="italic" title="全部斜体"><i>I</i></button>
+      <button data-a="underline" title="全部下划线"><u>U</u></button>
+      <button data-a="strike" title="全部删除线"><s>S</s></button>
       <div class="bulk-sep"></div>
-      <button data-a="size" title="Font size">A<span style="font-size:9px">▾</span></button>
-      <button data-a="align" title="Text alignment">⇆</button>
-      <button data-a="textcolor" title="Text color"><span style="border-bottom:2px solid var(--accent)">A</span></button>
-      <button data-a="highlight" title="Highlight">▦</button>
-      <button data-a="color" title="Node background">🎨</button>
+      <button data-a="size" title="字号">A<span style="font-size:9px">▾</span></button>
+      <button data-a="align" title="文字对齐">⇆</button>
+      <button data-a="textcolor" title="文字颜色"><span style="border-bottom:2px solid var(--accent)">A</span></button>
+      <button data-a="highlight" title="高亮">▦</button>
+      <button data-a="color" title="节点背景">🎨</button>
       <div class="bulk-sep"></div>
-      <button data-a="reparent" title="Move all under a new parent">⤷</button>
-      <button data-a="delete" class="bulk-danger" title="Delete all">🗑</button>
-      <button class="bulk-cancel" data-a="cancel" title="Clear selection">✕</button>`;
+      <button data-a="reparent" title="全部移动到新的父主题下">⤷</button>
+      <button data-a="delete" class="bulk-danger" title="全部删除">🗑</button>
+      <button class="bulk-cancel" data-a="cancel" title="取消选择">✕</button>`;
   }
   document.body.appendChild(bar);
   bar.addEventListener('mousedown', e=>e.stopPropagation());
@@ -6065,7 +6065,7 @@ function showBulkColorPicker(anchorBtn, kind){
   const pk = document.createElement('div');
   pk.className = 'picker';
   pk.innerHTML =
-    (allowNone ? `<button class="p-sw" style="background:transparent;position:relative" data-c="" title="None">∅</button>` : '') +
+    (allowNone ? `<button class="p-sw" style="background:transparent;position:relative" data-c="" title="无">∅</button>` : '') +
     colors.map(c=>`<button class="p-sw" style="background:${c}" data-c="${c}"></button>`).join('');
   document.body.appendChild(pk);
   positionPopup(pk, anchorBtn);
@@ -6086,7 +6086,7 @@ function bulkColor(color){
 }
 function bulkDelete(){
   const targets = [...multiSel].filter(id => id !== map.rootId);
-  if(!targets.length){ toast('Can’t delete the root'); return; }
+  if(!targets.length){ toast('无法删除中心主题'); return; }
   const removed = new Set();
   targets.forEach(id=>{
     if(!map.nodes[id]) return;
@@ -6134,7 +6134,7 @@ function startLinkMode(sourceId){
   if(!sourceId || READONLY){ return; }
   linkMode = true; linkSource = sourceId;
   document.querySelector(`.node[data-id="${sourceId}"]`)?.classList.add('link-source');
-  toast('Link mode - click another node (Esc to cancel)');
+  toast('关联模式 - 点击另一节点 (Esc 取消)');
 }
 function cancelLinkMode(){
   linkMode = false; linkSource = null;
@@ -6151,10 +6151,10 @@ function completeLink(targetId){
     (l.from===from && l.to===targetId) || (l.from===targetId && l.to===from));
   if(existsIdx >= 0){
     map.links.splice(existsIdx, 1);
-    toast('Cross-link removed');
+    toast('已移除关联线');
   } else {
     map.links.push({ from, to: targetId });
-    toast('Cross-link added');
+    toast('已添加关联线');
   }
   pushHistory(); render(); scheduleSave();
 }
@@ -6179,8 +6179,8 @@ function showMarkerPicker(anchor, id){
   p.innerHTML = MARKERS.map(m=>
       `<button data-v="${m.c}" title="${escapeHtml(m.label)}" class="${m.c===cur?'on':''}">${m.c}</button>`
     ).join('') +
-    `<button data-v="" title="Remove marker" class="mk-none">\u2716</button>` +
-    `<button type="button" class="mk-custom" title="Paste any emoji - copy it from Emojipedia or anywhere else">\uFF0B Custom emoji</button>`;
+    `<button data-v="" title="移除标记" class="mk-none">✖</button>` +
+    `<button type="button" class="mk-custom" title="粘贴任意表情符号">＋ 自定义表情</button>`;
   document.body.appendChild(p);
   positionPopup(p, anchor, {align:'left'});
   p.addEventListener('mousedown',ev=>ev.stopPropagation());
@@ -6195,8 +6195,8 @@ function showMarkerPicker(anchor, id){
   p.querySelector('.mk-custom').onclick=ev=>{
     ev.stopPropagation();
     p.innerHTML = `<div class="mk-custom-row">
-        <input type="text" maxlength="16" placeholder="Paste an emoji\u2026" spellcheck="false">
-        <button type="button" class="mk-apply" disabled>Apply</button>
+        <input type="text" maxlength="16" placeholder="粘贴表情…" spellcheck="false">
+        <button type="button" class="mk-apply" disabled>应用</button>
       </div>`;
     const input=p.querySelector('input'), apply=p.querySelector('.mk-apply');
     const valid=()=>{
@@ -6295,7 +6295,7 @@ function openVarForm(inner){
   document.querySelectorAll('.var-form').forEach(p=>p.remove());
   const m=document.createElement('div'); m.className='var-form';
   m.innerHTML='<div class="vf-backdrop"></div><div class="vf-card">'
-    +'<button class="vf-close" aria-label="Close">\u00d7</button>'+inner+'</div>';
+    +'<button class="vf-close" aria-label="关闭">×</button>'+inner+'</div>';
   document.body.appendChild(m);
   m.addEventListener('mousedown',e=>e.stopPropagation());
   const dismissOn=close=>{
@@ -6313,7 +6313,7 @@ function showLayoutImportForm(){
   }, null, 2);
   const customs = loadCustomLayouts();
   const {m, dismissOn}=openVarForm(`
-      <h2>Import a layout</h2>
+      <h2>导入布局</h2>
       <div class="vf-hint">A layout picks one of the built-in engines
         (${LAYOUT_ENGINES.join(', ')}) and tunes it - it cannot define a new
         algorithm. Imported layouts are saved on this device; the maps you apply
@@ -6322,13 +6322,13 @@ function showLayoutImportForm(){
         <textarea class="vf-input vf-json" rows="14" spellcheck="false">${escapeHtml(sample)}</textarea>
       </div>
       <div class="vf-err" hidden></div>
-      ${customs.length ? `<div class="vf-hint" style="margin-top:10px">Saved layouts</div>
+      ${customs.length ? `<div class="vf-hint" style="margin-top:10px">已保存布局</div>
         <div class="li-list">${customs.map(c=>
-          `<span class="li-chip">${escapeHtml(c.name)}<button data-del="${escapeHtml(c.id)}" title="Remove">\u00d7</button></span>`
+          `<span class="li-chip">${escapeHtml(c.name)}<button data-del="${escapeHtml(c.id)}" title="移除">×</button></span>`
         ).join('')}</div>` : ''}
       <div class="vf-actions">
-        <button class="vf-cancel">Cancel</button>
-        <button class="vf-go primary">Import</button>
+        <button class="vf-cancel">取消</button>
+        <button class="vf-go primary">导入</button>
       </div>
   `);
   const ta=m.querySelector('.vf-json'), err=m.querySelector('.vf-err');
@@ -6357,7 +6357,7 @@ function showLayoutImportForm(){
     const id=b.dataset.del;
     saveCustomLayouts(loadCustomLayouts().filter(c=>c.id!==id));
     // A map already using it keeps working: engine and options live on the map.
-    close(); toast('Layout removed');
+    close(); toast('已移除布局');
     try{ $('#themeBtn').click(); }catch(_){}
   });
   dismissOn(close);
@@ -6370,17 +6370,15 @@ function showLayoutConfigForm(){
   const current = JSON.stringify(layoutConfigFor(engine, map.layoutConfig), null, 2);
   const {m, dismissOn}=openVarForm(`
       <h2>Layout settings - ${escapeHtml((findLayout(map.layoutPreset||engine)||{name:engine}).name)}</h2>
-      <div class="vf-hint">Saved with this map and included in share links. Out-of-range
-        values are clamped and unknown keys ignored, so what you get back may differ
-        from what you type.</div>
+      <div class="vf-hint">与当前导图一起保存并包含在分享链接中。超出范围的数值会被限制，未知字段会被忽略，因此结果可能与输入不同。</div>
       <div class="vf-fields">
         <textarea class="vf-input vf-json" rows="14" spellcheck="false">${escapeHtml(current)}</textarea>
       </div>
       <div class="vf-err" hidden></div>
       <div class="vf-actions">
-        <button class="vf-unref">Reset to defaults</button>
-        <button class="vf-cancel">Cancel</button>
-        <button class="vf-go primary">Apply</button>
+        <button class="vf-unref">恢复默认</button>
+        <button class="vf-cancel">取消</button>
+        <button class="vf-go primary">应用</button>
       </div>
   `);
   const ta=m.querySelector('.vf-json'), err=m.querySelector('.vf-err');
@@ -6396,7 +6394,7 @@ function showLayoutConfigForm(){
     // path conditional.
     pushHistory(); render(); autoLayout();
     try{ scheduleSave(); }catch(e){ console.warn('saving layout settings failed:', e.message); }
-    close(); toast('Layout settings saved');
+    close(); toast('布局设置已保存');
   };
   m.querySelector('.vf-go').onclick=()=>{
     let parsed;
@@ -6430,9 +6428,9 @@ function showStyleConfigForm(){
       </div>
       <div class="vf-err" hidden></div>
       <div class="vf-actions">
-        <button class="vf-unref">Reset to defaults</button>
-        <button class="vf-cancel">Cancel</button>
-        <button class="vf-go primary">Apply</button>
+        <button class="vf-unref">恢复默认</button>
+        <button class="vf-cancel">取消</button>
+        <button class="vf-go primary">应用</button>
       </div>
   `);
   const ta=m.querySelector('.vf-json'), err=m.querySelector('.vf-err');
@@ -6447,7 +6445,7 @@ function showStyleConfigForm(){
     // cardPad/radius change can resize cards and shift neighbours.
     pushHistory(); render(); autoLayout();
     try{ scheduleSave(); }catch(e){ console.warn('saving style settings failed:', e.message); }
-    close(); toast('Map style settings saved');
+    close(); toast('导图样式设置已保存');
   };
   m.querySelector('.vf-go').onclick=()=>{
     let parsed;
@@ -6477,9 +6475,9 @@ function showLookConfigForm(){
       </div>
       <div class="vf-err" hidden></div>
       <div class="vf-actions">
-        <button class="vf-unref">Reset to defaults</button>
-        <button class="vf-cancel">Cancel</button>
-        <button class="vf-go primary">Apply</button>
+        <button class="vf-unref">恢复默认</button>
+        <button class="vf-cancel">取消</button>
+        <button class="vf-go primary">应用</button>
       </div>
   `);
   const ta=m.querySelector('.vf-json'), err=m.querySelector('.vf-err');
@@ -6492,7 +6490,7 @@ function showLookConfigForm(){
     map.lookConfig = { ...(map.lookConfig || {}), ...section };
     pushHistory(); render(); autoLayout();
     try{ scheduleSave(); }catch(e){ console.warn('saving look settings failed:', e.message); }
-    close(); toast('Look settings saved');
+    close(); toast('外观设置已保存');
   };
   m.querySelector('.vf-go').onclick=()=>{
     let parsed;
@@ -6523,9 +6521,9 @@ function showThemeConfigForm(){
       </div>
       <div class="vf-err" hidden></div>
       <div class="vf-actions">
-        <button class="vf-unref">Reset to defaults</button>
-        <button class="vf-cancel">Cancel</button>
-        <button class="vf-go primary">Apply</button>
+        <button class="vf-unref">恢复默认</button>
+        <button class="vf-cancel">取消</button>
+        <button class="vf-go primary">应用</button>
       </div>
   `);
   const ta=m.querySelector('.vf-json'), err=m.querySelector('.vf-err');
@@ -6557,7 +6555,7 @@ function showThemeConfigForm(){
     pushHistory(); render(); autoLayout();
     try{ scheduleSave(); }catch(e){ console.warn('saving theme settings failed:', e.message); }
     previewed = false;   // the render above already settled it, close() need not repeat it
-    close(); toast('Colour theme settings saved');
+    close(); toast('配色主题设置已保存');
   };
   m.querySelector('.vf-go').onclick=()=>{
     let parsed;
@@ -6572,23 +6570,23 @@ function showCitationForm(id){
   const n=map.nodes[id]; if(!n) return;
   const c = (n.citation && typeof n.citation==='object') ? n.citation : {};
   const {m, dismissOn}=openVarForm(`
-      <h2>Reference / citation</h2>
-      <p class="vf-sub">Fill the fields, or paste a full citation into "Authors". The node will show the formatted reference and be included in <b>Export → References</b>.</p>
+      <h2>参考文献 / 引用</h2>
+      <p class="vf-sub">填写字段，或将完整引文粘贴到“作者”。节点将显示格式化的参考文献，并包含在 <b>导出 → 参考文献</b>.</p>
       <div class="vf-doi-lookup">
-        <input class="vf-doi-in" placeholder="Paste a DOI to autofill (e.g. 10.1109/TIM.2026.3659640)">
-        <button class="vf-doi-go">Fetch</button>
+        <input class="vf-doi-in" placeholder="粘贴 DOI 自动填写（例如 10.1109/TIM.2026.3659640）">
+        <button class="vf-doi-go">获取</button>
       </div>
       <div class="vf-fields">
-        <label class="vf-row"><span class="vf-name">Authors</span><textarea class="vf-input" data-f="authors" rows="1" placeholder="Smith, J. & Doe, A.">${escapeHtml(c.authors||'')}</textarea></label>
-        <label class="vf-row"><span class="vf-name">Title</span><textarea class="vf-input" data-f="title" rows="1" placeholder="A study of …">${escapeHtml(c.title||'')}</textarea></label>
-        <label class="vf-row"><span class="vf-name">Year</span><textarea class="vf-input" data-f="year" rows="1" placeholder="2026">${escapeHtml(c.year||'')}</textarea></label>
-        <label class="vf-row"><span class="vf-name">Source / venue</span><textarea class="vf-input" data-f="source" rows="1" placeholder="Journal / Conference">${escapeHtml(c.source||'')}</textarea></label>
-        <label class="vf-row"><span class="vf-name">DOI / URL</span><textarea class="vf-input" data-f="doi" rows="1" placeholder="10.1109/… or https://…">${escapeHtml(c.doi||'')}</textarea></label>
+        <label class="vf-row"><span class="vf-name">作者</span><textarea class="vf-input" data-f="authors" rows="1" placeholder="Smith, J. & Doe, A.">${escapeHtml(c.authors||'')}</textarea></label>
+        <label class="vf-row"><span class="vf-name">标题</span><textarea class="vf-input" data-f="title" rows="1" placeholder="关于…的研究">${escapeHtml(c.title||'')}</textarea></label>
+        <label class="vf-row"><span class="vf-name">年份</span><textarea class="vf-input" data-f="year" rows="1" placeholder="2026">${escapeHtml(c.year||'')}</textarea></label>
+        <label class="vf-row"><span class="vf-name">来源 / 发表渠道</span><textarea class="vf-input" data-f="source" rows="1" placeholder="期刊 / 会议">${escapeHtml(c.source||'')}</textarea></label>
+        <label class="vf-row"><span class="vf-name">DOI / 网址</span><textarea class="vf-input" data-f="doi" rows="1" placeholder="10.1109/… or https://…">${escapeHtml(c.doi||'')}</textarea></label>
       </div>
       <div class="vf-actions">
-        ${n.ref?'<button class="vf-unref">Remove reference</button>':''}
-        <button class="vf-cancel">Cancel</button>
-        <button class="vf-go primary">Save reference</button>
+        ${n.ref?'<button class="vf-unref">移除参考文献</button>':''}
+        <button class="vf-cancel">取消</button>
+        <button class="vf-go primary">保存参考文献</button>
       </div>
   `);
   m.querySelectorAll('.vf-input').forEach(ta=>{ const g=()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,120)+'px';}; ta.addEventListener('input',g); g(); });
@@ -6598,7 +6596,7 @@ function showCitationForm(id){
   if(READONLY){
     m.querySelectorAll('.vf-input').forEach(ta=>{ ta.readOnly=true; });
     m.querySelectorAll('.vf-doi-lookup,.vf-go,.vf-unref').forEach(el=>el.remove());
-    const cb=m.querySelector('.vf-cancel'); if(cb) cb.textContent='Close';
+    const cb=m.querySelector('.vf-cancel'); if(cb) cb.textContent='关闭';
     dismissOn(close);
     return;
   }
@@ -6607,7 +6605,7 @@ function showCitationForm(id){
   const setField=(f,val)=>{ const ta=m.querySelector(`.vf-input[data-f="${f}"]`); if(ta && val){ ta.value=val; ta.dispatchEvent(new Event('input')); } };
   const fetchDoi=async()=>{
     let doi=(doiIn.value||'').trim();
-    if(!doi){ toast('Paste a DOI first'); return; }
+    if(!doi){ toast('请先粘贴 DOI'); return; }
     doi=doi.replace(/^https?:\/\/(dx\.)?doi\.org\//i,'').replace(/^doi:/i,'').trim();
     doiGo.disabled=true; const old=doiGo.textContent; doiGo.textContent='…';
     try{
@@ -6623,8 +6621,8 @@ function showCitationForm(id){
       if(yr) setField('year',String(yr));
       if(source) setField('source',source);
       setField('doi', msg.DOI ? 'https://doi.org/'+msg.DOI : doi);
-      toast('Citation autofilled');
-    }catch(e){ toast('DOI lookup failed - check the DOI or fill manually'); }
+      toast('参考文献已自动填写');
+    }catch(e){ toast('DOI 查询失败，请检查 DOI 或手动填写'); }
     finally{ doiGo.disabled=false; doiGo.textContent=old; }
   };
   doiGo.onclick=fetchDoi;
@@ -6634,22 +6632,22 @@ function showCitationForm(id){
     n.citation=cit; n.ref=true;
     const formatted=formatCitation(cit);
     if(formatted) n.text=formatted;
-    pushHistory(); render(); close(); toast('Reference saved');
+    pushHistory(); render(); close(); toast('参考文献已保存');
   };
-  m.querySelector('.vf-unref')?.addEventListener('click',()=>{ delete n.ref; delete n.citation; pushHistory(); render(); close(); toast('Reference removed'); });
+  m.querySelector('.vf-unref')?.addEventListener('click',()=>{ delete n.ref; delete n.citation; pushHistory(); render(); close(); toast('参考文献已移除'); });
   dismissOn(close);
 }
 // Collect every reference node and copy a formatted list to the clipboard.
 function exportReferences(){
   if(!map) return;
   const refs=Object.values(map.nodes).filter(n=>n.ref).map(n=>formatCitation(n.citation)||nodeTextPlain(n.text));
-  if(!refs.length){ toast('No reference nodes yet - mark a node with 📖'); return; }
+  if(!refs.length){ toast('暂无参考文献节点，请使用 📖 标记节点'); return; }
   refs.sort((a,b)=>a.localeCompare(b));
   const text='References\n\n'+refs.map((r,i)=>`[${i+1}] ${r}`).join('\n')+'\n';
   if(navigator.clipboard?.writeText){
     navigator.clipboard.writeText(text).then(()=>toast(`${refs.length} references copied`),
-      ()=>{ download(new Blob([text],{type:'text/plain'}),(map.title||'references')+'.txt'); toast('Downloaded references'); });
-  } else { download(new Blob([text],{type:'text/plain'}),(map.title||'references')+'.txt'); toast('Downloaded references'); }
+      ()=>{ download(new Blob([text],{type:'text/plain'}),(map.title||'references')+'.txt'); toast('参考文献已下载'); });
+  } else { download(new Blob([text],{type:'text/plain'}),(map.title||'references')+'.txt'); toast('参考文献已下载'); }
 }
 
 /* ============================================================
@@ -6720,14 +6718,14 @@ function fitImageAttachment(img){
   return null;
 }
 function readImageFile(file,id){
-  if(!file.type.startsWith('image/')){ toast('Not an image file'); return; }
+  if(!file.type.startsWith('image/')){ toast('不是有效的图片文件'); return; }
   const target=map;   // the image belongs to the node on THIS map, even if loading takes a while
   const reader=new FileReader();
   reader.onload=()=>{
     const img=new Image();
     img.onload=()=>{
       // Down-scale to a sane max so the data-URL stays small (esp. for cloud/GitHub storage)
-      if(map!==target || !map.nodes[id]){ toast('The map changed before the image finished loading - attach it again'); return; }
+      if(map!==target || !map.nodes[id]){ toast('图片加载完成前已切换导图，请重新插入'); return; }
       let data=null;
       try{ data=fitImageAttachment(img); }
       catch(e){
@@ -6736,7 +6734,7 @@ function readImageFile(file,id){
         console.warn('image re-encode failed, keeping the original file:', e);
         data = (typeof reader.result==='string' && reader.result.length<=MAX_IMAGE_CHARS) ? reader.result : null;
       }
-      if(!data){ toast('This image is too large to attach - try a smaller or simpler one'); return; }
+      if(!data){ toast('图片过大，请使用更小的图片'); return; }
       map.nodes[id].image=data;
       // autoLayout(), not just render(): the node grows to fit the image, and
       // its neighbours' positions were computed for the old, smaller size -
@@ -6745,7 +6743,7 @@ function readImageFile(file,id){
       const kb=Math.round(data.length/1024);
       toast(`Image attached (~${kb} KB)`+(kb>500 && MODE==='cloud'?' - large images slow cloud sync':''));
     };
-    img.onerror=()=>toast('Could not read image');
+    img.onerror=()=>toast('无法读取图片');
     img.src=reader.result;
   };
   reader.readAsDataURL(file);
@@ -6821,10 +6819,10 @@ if(stage){
     e.preventDefault();
     setFileDropTarget(null);
     const id = nodeIdAtPoint(e.clientX, e.clientY);
-    if(!id){ toast('Drop an image onto a topic card to attach it'); return; }
+    if(!id){ toast('将图片拖到主题卡片上即可插入'); return; }
     const file = firstImageFile(e.dataTransfer);
-    if(!file){ toast('Only image files can be attached'); return; }
-    if(e.dataTransfer.files && e.dataTransfer.files.length > 1) toast('Attaching the first image only');
+    if(!file){ toast('只能插入图片文件'); return; }
+    if(e.dataTransfer.files && e.dataTransfer.files.length > 1) toast('仅插入第一张图片');
     // Same commit-first reasoning as the paste handler below.
     const editingEl = document.querySelector('.node.editing');
     if(editingEl){
@@ -6853,7 +6851,7 @@ window.addEventListener('paste', e => {
   // first means the attach lands on a settled node instead.
   const editingEl = document.querySelector('.node.editing');
   const targetId = (editingEl && editingEl.dataset.id) || sel;
-  if(!targetId || !map || !map.nodes[targetId]){ toast('Select a topic first, then paste the image'); return; }
+  if(!targetId || !map || !map.nodes[targetId]){ toast('请先选择主题，再粘贴图片'); return; }
   e.preventDefault();                      // only now, once we know we are handling it
   if(editingEl){
     const te = editingEl.querySelector('.node-text') || editingEl;
@@ -6927,7 +6925,7 @@ function runGlobalSearch(query){
   const seq=++_globalSearchSeq;
   _globalSearchT=setTimeout(async ()=>{
     const panel=ensureGlobalResults();
-    panel.innerHTML='<div class="gs-status">Searching all maps…</div>';
+    panel.innerHTML='<div class="gs-status">正在搜索所有导图…</div>';
     const results=await searchAllMaps(q);
     if(seq!==_globalSearchSeq) return;   // a newer search superseded this one
     renderGlobalResults(results, q);
@@ -6957,7 +6955,7 @@ function renderGlobalResults(results, q){
   panel.innerHTML=`<div class="gs-head">${results.length} match${results.length===1?'':'es'} across ${Object.keys(byMap).length} map${Object.keys(byMap).length===1?'':'s'}</div>`+
     Object.entries(byMap).map(([mid,g])=>`
       <div class="gs-group">
-        <div class="gs-map">${escapeHtml(g.title)}${mid===(map&&map.id)?' <span class="gs-cur">(current)</span>':''}</div>
+        <div class="gs-map">${escapeHtml(g.title)}${mid===(map&&map.id)?' <span class="gs-cur">（当前）</span>':''}</div>
         ${g.items.slice(0,8).map(it=>`
           <button class="gs-item" data-map="${escapeHtml(mid)}" data-node="${escapeHtml(it.nodeId)}">
             ${escapeHtml(it.snippet).replace(re,'<mark>$1</mark>')}
@@ -7212,7 +7210,7 @@ function startEdit(id, seed){
         renameActiveListRow();
         // keep the tab label live too (mirrors the #mapTitle input handler)
         if(_tabActive>=0 && _tabs[_tabActive]) _tabs[_tabActive].title=titleText;
-        const _tabLbl=document.querySelector('#tabRow .tab.active .tab-title'); if(_tabLbl) _tabLbl.textContent=titleText||'Untitled';
+        const _tabLbl=document.querySelector('#tabRow .tab.active .tab-title'); if(_tabLbl) _tabLbl.textContent=titleText||'未命名';
       }
       pushHistory();
     }
@@ -7398,33 +7396,33 @@ function positionNodeBar(){
   const bar=document.createElement('div'); bar.className='nodebar'; bar.id='nodebar';
   bar.innerHTML=`
     <div class="nb-group">
-      <button data-a="child" title="Add child (Tab)">＋</button>
-      ${!isRoot?'<button data-a="sibling" title="Add sibling (Enter)">⤵</button>':''}
-      ${hasKids?`<button data-a="collapse" title="Collapse/expand (Space)">${map.nodes[sel].collapsed?'⊕':'⊖'}</button>`:''}
-      <button data-a="edit" title="Edit (F2)">✎</button>
-      <button data-a="notes" class="${(n.notes||'').trim()?'on':''}" title="${(n.notes||'').trim()?'Edit notes':'Add notes'}">📝</button>
-      <button data-a="task" class="${n.task?'on':''}" title="Task state (todo / doing / done)">☑</button>
-      <button data-a="marker" class="${n.marker?'on':''}" title="${n.marker?'Change marker':'Add a marker'}">${escapeHtml(n.marker||'\u2B50')}</button>
-      <button data-a="cite" class="${n.ref?'on':''}" title="Reference / citation">📖</button>
-      <button data-a="image" class="${n.image?'on':''}" title="Attach image">🖼</button>
-      <button data-a="label" class="${n.label?'on':''}" title="Branch label (text above the connecting line)">🏷</button>
-      ${!isRoot?'<button data-a="del" title="Delete (Del)">🗑</button>':''}
+      <button data-a="child" title="添加子主题 (Tab)">＋</button>
+      ${!isRoot?'<button data-a="sibling" title="添加同级主题 (Enter)">⤵</button>':''}
+      ${hasKids?`<button data-a="collapse" title="折叠/展开 (空格)">${map.nodes[sel].collapsed?'⊕':'⊖'}</button>`:''}
+      <button data-a="edit" title="编辑 (F2)">✎</button>
+      <button data-a="notes" class="${(n.notes||'').trim()?'on':''}" title="${(n.notes||'').trim()?'编辑备注':'添加备注'}">📝</button>
+      <button data-a="task" class="${n.task?'on':''}" title="任务状态（待办 / 进行中 / 已完成）">☑</button>
+      <button data-a="marker" class="${n.marker?'on':''}" title="${n.marker?'更改标记':'添加标记'}">${escapeHtml(n.marker||'\u2B50')}</button>
+      <button data-a="cite" class="${n.ref?'on':''}" title="参考文献 / 引用">📖</button>
+      <button data-a="image" class="${n.image?'on':''}" title="插入图片">🖼</button>
+      <button data-a="label" class="${n.label?'on':''}" title="分支标签（连接线上方的文字）">🏷</button>
+      ${!isRoot?'<button data-a="del" title="删除 (Del)">🗑</button>':''}
     </div>
     <div class="nb-div"></div>
     <div class="nb-group">
-      <button data-a="size" class="fmt-btn size-btn" title="Font size"><span>${escapeHtml(String(fs))}</span><span class="caret">▾</span></button>
-      <button data-a="bold" class="${n.bold?'on':''}" title="Bold"><b>B</b></button>
-      <button data-a="italic" class="${n.italic?'on':''}" title="Italic"><i>I</i></button>
-      <button data-a="strike" class="${n.strike?'on':''}" title="Strikethrough"><s>S</s></button>
-      <button data-a="underline" class="${n.underline?'on':''}" title="Underline"><u>U</u></button>
-      <button data-a="ul" class="${n.listType==='ul'?'on':''}" title="Bullet list (use Shift+Enter for new items)">•≡</button>
-      <button data-a="ol" class="${n.listType==='ol'?'on':''}" title="Numbered list (use Shift+Enter for new items)">1≡</button>
-      <button data-a="align" class="fmt-btn align-btn" title="Text alignment"><span class="align-icon align-${escapeHtml(n.align||'center')}">≡</span><span class="caret">▾</span></button>
-      <button data-a="textColor" class="fmt-btn color-btn" title="Text color"><span class="A-mark" style="border-bottom:3px solid ${escapeHtml(tc)}">A</span><span class="caret">▾</span></button>
-      <button data-a="highlight" class="fmt-btn color-btn" title="Highlight"><span class="A-mark" style="background:${escapeHtml(hl)};padding:0 2px;border-radius:2px">A</span><span class="caret">▾</span></button>
+      <button data-a="size" class="fmt-btn size-btn" title="字号"><span>${escapeHtml(String(fs))}</span><span class="caret">▾</span></button>
+      <button data-a="bold" class="${n.bold?'on':''}" title="加粗"><b>B</b></button>
+      <button data-a="italic" class="${n.italic?'on':''}" title="斜体"><i>I</i></button>
+      <button data-a="strike" class="${n.strike?'on':''}" title="删除线"><s>S</s></button>
+      <button data-a="underline" class="${n.underline?'on':''}" title="下划线"><u>U</u></button>
+      <button data-a="ul" class="${n.listType==='ul'?'on':''}" title="无序列表 (Shift+Enter 新增项目)">•≡</button>
+      <button data-a="ol" class="${n.listType==='ol'?'on':''}" title="有序列表 (Shift+Enter 新增项目)">1≡</button>
+      <button data-a="align" class="fmt-btn align-btn" title="文字对齐"><span class="align-icon align-${escapeHtml(n.align||'center')}">≡</span><span class="caret">▾</span></button>
+      <button data-a="textColor" class="fmt-btn color-btn" title="文字颜色"><span class="A-mark" style="border-bottom:3px solid ${escapeHtml(tc)}">A</span><span class="caret">▾</span></button>
+      <button data-a="highlight" class="fmt-btn color-btn" title="高亮"><span class="A-mark" style="background:${escapeHtml(hl)};padding:0 2px;border-radius:2px">A</span><span class="caret">▾</span></button>
     </div>
     <div class="nb-div"></div>
-    <span class="swatches" title="Card color">${(isRoot?PALETTE:NODE_COLORS).map(c=>`<span class="sw" data-c="${c}" style="background:${c};${c==='#ffffff'?'border-color:var(--line)':''}"></span>`).join('')}<span class="sw sw-clear" data-c="" title="No card colour (prompt style)">∅</span></span>`;
+    <span class="swatches" title="卡片颜色">${(isRoot?PALETTE:NODE_COLORS).map(c=>`<span class="sw" data-c="${c}" style="background:${c};${c==='#ffffff'?'border-color:var(--line)':''}"></span>`).join('')}<span class="sw sw-clear" data-c="" title="无卡片颜色（提示词样式）">∅</span></span>`;
   viewport.appendChild(bar);
   // Position after appending so we can measure the bar's real on-screen size
   // and clamp it to stay fully inside the visible canvas, however close to
@@ -7492,13 +7490,13 @@ function positionNodeBar(){
       else if(a==='cite') showCitationForm(sel);
       else if(a==='image'){
         if(map.nodes[sel].image){
-          if(confirm('Remove the attached image? (OK removes · Cancel lets you pick a new one)')){ delete map.nodes[sel].image; pushHistory(); render(); }
+          if(confirm('删除已插入的图片？（确定删除 · 取消可选择新图片）')){ delete map.nodes[sel].image; pushHistory(); render(); }
           else attachImageToNode(sel);
         } else attachImageToNode(sel);
       }
       else if(a==='label'){
         const cur=map.nodes[sel].label||'';
-        const val=prompt('Branch label (text above the connecting line):',cur);
+        const val=prompt('分支标签（连接线上方的文字）：',cur);
         if(val!==null){ map.nodes[sel].label=val.trim()||undefined; pushHistory(); render(); }
       }
       else if(a==='size') showPicker(b,'size',fs,v=>{ map.nodes[sel].fontSize=v; pushHistory(); render(); });
@@ -8215,7 +8213,7 @@ $('#allMapsToggle')?.addEventListener('click', ()=>{
   const w=$('#searchWrap');
   w.classList.toggle('all-mode', globalSearchMode);
   $('#allMapsToggle').classList.toggle('on', globalSearchMode);
-  $('#search').placeholder = globalSearchMode ? 'Search ALL maps…' : 'Find in nodes…';
+  $('#search').placeholder = globalSearchMode ? 'Search ALL maps…' : '搜索节点…';
   $('#search').focus();
   if(globalSearchMode){ runGlobalSearch($('#search').value); }
   else { hideGlobalResults(); doSearch($('#search').value); }
@@ -8380,7 +8378,7 @@ function doSearch(q){
     else el.classList.add('dim');
   });
   const cnt=$('#searchCount');
-  if(cnt) cnt.textContent = q ? (searchMatches.length ? `${searchMatches.length} found` : 'none') : '';
+  if(cnt) cnt.textContent = q ? (searchMatches.length ? `${searchMatches.length} 处匹配` : '无') : '';
 }
 function focusNextMatch(){
   if(!searchMatches.length) return;
@@ -8430,7 +8428,7 @@ function replaceAll(){
   let total=0, nodes=0;
   Object.keys(map.nodes).forEach(id=>{ const c=replaceInNode(id, find, repl); if(c){ total+=c; nodes++; } });
   if(total){ pushHistory(); render(); toast(`Replaced ${total} occurrence${total>1?'s':''} in ${nodes} node${nodes>1?'s':''}`); }
-  else toast('No matches to replace');
+  else toast('没有可替换的匹配项');
   doSearch(find);
 }
 // Centre the viewport on a node (used by find-next)
@@ -8705,10 +8703,10 @@ function openRowMenu(btn, m){
   if(typeof closeAllMenus==='function') closeAllMenus();
   closeRowMenu();
   const pop=document.createElement('div'); pop.className='row-pop'; pop._for=m.id;
-  pop.innerHTML='<button type="button" data-a="pin"><span class="rp-ic">\uD83D\uDCCC</span>'+(m.pinned?'Unpin':'Pin')+'</button>'+
-                '<button type="button" data-a="dup"><span class="rp-ic">\u2398</span>Duplicate</button>'+
-                (foldersSupported() && moveTargets('map', m.id).length ? '<button type="button" data-a="move"><span class="rp-ic">\u21AA</span>Move to\u2026</button>' : '')+
-                '<button type="button" data-a="del" class="danger"><span class="rp-ic">\uD83D\uDDD1</span>Delete</button>';
+  pop.innerHTML='<button type="button" data-a="pin"><span class="rp-ic">\uD83D\uDCCC</span>'+(m.pinned?'取消固定':'固定')+'</button>'+
+                '<button type="button" data-a="dup"><span class="rp-ic">⎘</span>复制</button>'+
+                (foldersSupported() && moveTargets('map', m.id).length ? '<button type="button" data-a="move"><span class="rp-ic">↪</span>移动到…</button>' : '')+
+                '<button type="button" data-a="del" class="danger"><span class="rp-ic">🗑</span>删除</button>';
   // Portal to body with fixed positioning - escapes overflow clipping of .side-scroll
   // (like Notion/VS Code context menus) and stays above .side-foot.
   pop.style.visibility='hidden'; pop.style.left='-9999px'; pop.style.top='-9999px';
@@ -8719,12 +8717,12 @@ function openRowMenu(btn, m){
   const mv=pop.querySelector('[data-a="move"]');
   if(mv) mv.onclick=ev=>{ ev.stopPropagation(); openMovePop(btn, 'map', m.id); };
   pop.querySelector('[data-a="del"]').onclick=async ev=>{ ev.stopPropagation(); closeRowMenu();
-    if(!confirm('Delete "'+(m.title||'Untitled')+'"?')) return;
+    if(!confirm('删除“'+(m.title||'未命名')+'”？')) return;
     // The store keeps the map listed until the forge has agreed, so a failure
     // here leaves everything as it was - and must be said, not implied away.
     try{ await deleteMapEverywhere(m.id); }
-    catch(e){ toast('Could not delete the map: '+((e && e.message) || e)); return; }
-    refreshList(); toast('Map deleted');
+    catch(e){ toast('无法删除导图：'+((e && e.message) || e)); return; }
+    refreshList(); toast('导图已删除');
   };
   armRowPop(pop, btn);
 }
@@ -8768,7 +8766,7 @@ async function sideLoadFolders(){
 // state) around the map-item row that already had the look. Folders put their
 // children in an ol-sub group, which is what a collapse hides.
 function sideRowHtml(n){
-  const menu='<button class="row-menu" type="button" title="More" aria-haspopup="true" aria-label="More actions">\u22ee</button>';
+  const menu='<button class="row-menu" type="button" title="更多" aria-haspopup="true" aria-label="更多操作">⋮</button>';
   if(n.kind==='folder'){
     const twist='<span class="ol-twist'+(n.hasKids?'':' ol-leaf')+'" aria-hidden="true">\u25BE</span>';
     const exp=n.hasKids?' aria-expanded="'+(n.expanded?'true':'false')+'"':'';
@@ -8792,7 +8790,7 @@ function sideRowHtml(n){
 }
 function sideTreeHtml(view){
   if(!view.length) return '';
-  return '<ul class="ol-tree side-tree" role="tree" aria-label="Your maps">'+view.map(sideRowHtml).join('')+'</ul>';
+  return '<ul class="ol-tree side-tree" role="tree" aria-label="我的导图">'+view.map(sideRowHtml).join('')+'</ul>';
 }
 // The row that had focus, so a rebuild does not throw the keyboard user back to
 // the top of the list.
@@ -8896,8 +8894,8 @@ function sideKeydown(e){
 // store that has no folders (a host store), so the menu degrades to one item
 // rather than offering something that cannot work.
 function createMenuItems(){
-  const items=[{ action:'map', label:'New mind map' }];
-  if(foldersSupported()) items.push({ action:'folder', label:'New folder' });
+  const items=[{ action:'map', label:'新建思维导图' }];
+  if(foldersSupported()) items.push({ action:'folder', label:'新建文件夹' });
   return items;
 }
 // The sidebar ＋ opens this, not a direct action: one entry with two things to
@@ -9087,12 +9085,12 @@ async function createFolder(parentId){
   // A new subfolder inside a folded folder would be invisible.
   if(parentId){ const folds=sideFolds(); folds.delete(parentId); sideFoldsSave(folds); }
   await refreshSideTree();
-  toast('Folder created');
+  toast('文件夹已创建');
 }
 async function renameFolder(id){
   const entry=_foldersCache.find(f=>f.id===id && !f.deletedAt);
   if(!entry) return;
-  const name=(prompt('Folder name', entry.name)||'').trim();
+  const name=(prompt('文件夹名称', entry.name)||'').trim();
   if(!name || name===entry.name) return;
   // The name alone: this tab's copy of the row may be stale, and sending its
   // parent too would undo a move made elsewhere (folderPatched()).
@@ -9104,7 +9102,7 @@ async function renameFolder(id){
 // copy this tab holds, or, when the save fails, on none (setMapField()).
 async function moveMapTo(id, folderId){
   try{ await setMapField(id, 'folderId', ()=>folderId || null); }
-  catch(e){ console.warn('Could not move the map:', e && e.message); toast('Could not move the map: '+sideMsg(e)); return; }
+  catch(e){ console.warn('Could not move the map:', e && e.message); toast('无法移动导图：'+sideMsg(e)); return; }
   refreshList();
   toast(folderId ? 'Map moved' : 'Map moved to the top level');
 }
@@ -9117,7 +9115,7 @@ async function moveFolderTo(id, parentId){
   catch(e){ toast('Could not move the folder: '+sideMsg(e)); return; }
   if(parentId){ const folds=sideFolds(); folds.delete(parentId); sideFoldsSave(folds); }
   await refreshSideTree();
-  toast('Folder moved');
+  toast('文件夹已移动');
 }
 // The folder a move is allowed to land in, as one flat indented list: the tree
 // order, minus where it already is and minus anything folderMoveError refuses
@@ -9170,11 +9168,11 @@ function openFolderMenu(btn, id){
   if(!entry) return;
   const maps=_sideMapCounts.get(id) || 0;
   const pop=document.createElement('div'); pop.className='row-pop'; pop._for='folder:'+id;
-  pop.innerHTML='<button type="button" data-a="newmap"><span class="rp-ic">\uD83D\uDDFA</span>New mind map in this folder</button>'
-    +'<button type="button" data-a="rename"><span class="rp-ic">\u270E</span>Rename</button>'
-    +'<button type="button" data-a="new"><span class="rp-ic">\uFF0B</span>New subfolder</button>'
-    +(moveTargets('folder', id).length ? '<button type="button" data-a="move"><span class="rp-ic">\u21AA</span>Move to\u2026</button>' : '')
-    +'<button type="button" data-a="del" class="danger"><span class="rp-ic">\uD83D\uDDD1</span>Delete folder</button>'
+  pop.innerHTML='<button type="button" data-a="newmap"><span class="rp-ic">🗺</span>在此文件夹新建导图</button>'
+    +'<button type="button" data-a="rename"><span class="rp-ic">✎</span>重命名</button>'
+    +'<button type="button" data-a="new"><span class="rp-ic">＋</span>新建子文件夹</button>'
+    +(moveTargets('folder', id).length ? '<button type="button" data-a="move"><span class="rp-ic">↪</span>移动到…</button>' : '')
+    +'<button type="button" data-a="del" class="danger"><span class="rp-ic">🗑</span>删除文件夹</button>'
     +(maps ? '<button type="button" data-a="delmaps" class="danger"><span class="rp-ic">\uD83D\uDDD1</span>Delete folder and its '+maps+' map'+(maps===1?'':'s')+'</button>' : '');
   pop.style.visibility='hidden'; pop.style.left='-9999px'; pop.style.top='-9999px';
   document.body.appendChild(pop);
@@ -9332,18 +9330,18 @@ function drawSideShared(host){
     _seen.add(room);
     _unified.push({ room, token:x.token, title:x.title, color:x.color, addedAt:x.addedAt, mine:false }); });
   if(!_unified.length) return;
-  const hdr=document.createElement('div'); hdr.className='map-group-label'; hdr.textContent='Shared maps';
+  const hdr=document.createElement('div'); hdr.className='map-group-label'; hdr.textContent='共享导图';
   host.appendChild(hdr);
   _unified.sort((a,b)=>(b.addedAt||0)-(a.addedAt||0)).forEach(sm=>{
     const activeShared=(map && map._cloudView===sm.room) || (map && map.id==='shared-'+sm.room);
     const el=document.createElement('div');
     el.className='map-item shared-row'+(activeShared?' active':'');
     const badge = sm.mine
-      ? '<span class="shared-badge" title="Shared by you">\uD83D\uDD17</span>'
+      ? '<span class="shared-badge" title="我分享的">🔗</span>'
       : '<span class="shared-badge" title="Shared with you'+(sm.token?' \u00b7 editable':' \u00b7 view only')+'">'+(sm.token?'\u270F\uFE0F':'\uD83D\uDC41')+'</span>';
     el.innerHTML='<span class="dot" style="background:'+escapeHtml(safeColor(sm.color)||'#e0613a')+'"></span>'+
       '<span class="nm">'+escapeHtml(sm.title||'Shared map')+'</span>'+badge+
-      '<button class="row-menu" title="More" aria-haspopup="true" aria-label="More actions">\u22ee</button>';
+      '<button class="row-menu" title="更多" aria-haspopup="true" aria-label="更多操作">⋮</button>';
     el.style.cursor='pointer';
     el.onclick=()=>{ if(!(map && map._cloudView===sm.room)) openSharedInPlace(sm.room, sm.token); };
     el.querySelector('.row-menu').onclick=ev=>{ ev.stopPropagation(); openSharedRowMenu(ev.currentTarget, sm); };
@@ -9393,7 +9391,7 @@ async function setMapField(id, key, valueFor){
 async function togglePin(id){
   let now;
   try{ now=await setMapField(id, 'pinned', m=>!m.pinned); }
-  catch(e){ console.warn('Could not update the pin:', e && e.message); toast('Could not update pin'); return; }
+  catch(e){ console.warn('Could not update the pin:', e && e.message); toast('无法更新固定状态'); return; }
   refreshList();
   toast(now ? 'Pinned to top' : 'Unpinned');
 }
@@ -9408,25 +9406,25 @@ function showNotesEditor(nodeId){
   const has=(n.notes||'').replace(/<[^>]*>/g,'').trim().length>0;
   popup.innerHTML=`
     <div class="np-toolbar">
-      <button data-c="bold"          title="Bold"><b>B</b></button>
-      <button data-c="italic"        title="Italic"><i>i</i></button>
-      <button data-c="strikeThrough" title="Strikethrough"><s>S</s></button>
+      <button data-c="bold"          title="加粗"><b>B</b></button>
+      <button data-c="italic"        title="斜体"><i>i</i></button>
+      <button data-c="strikeThrough" title="删除线"><s>S</s></button>
       <div class="np-div"></div>
-      <button data-c="h1"            title="Heading 1">H1</button>
-      <button data-c="h2"            title="Heading 2">H2</button>
+      <button data-c="h1"            title="一级标题">H1</button>
+      <button data-c="h2"            title="二级标题">H2</button>
       <div class="np-div"></div>
-      <button data-c="insertUnorderedList" title="Bullet list">•≡</button>
-      <button data-c="insertOrderedList"   title="Numbered list">1≡</button>
+      <button data-c="insertUnorderedList" title="无序列表">•≡</button>
+      <button data-c="insertOrderedList"   title="有序列表">1≡</button>
       <div class="np-div"></div>
-      <button data-c="createLink"  title="Insert link">🔗</button>
-      <button data-c="unlink"      title="Remove link">⊘🔗</button>
-      <button data-c="removeFormat" title="Clear formatting">⨯</button>
+      <button data-c="createLink"  title="插入链接">🔗</button>
+      <button data-c="unlink"      title="移除链接">⊘🔗</button>
+      <button data-c="removeFormat" title="清除格式">⨯</button>
     </div>
-    <div class="np-editor" contenteditable="true" data-placeholder="Type your notes - formatting via the toolbar, $x^2$ or $$...$$ for math."></div>
+    <div class="np-editor" contenteditable="true" data-placeholder="输入备注，使用工具栏设置格式；支持 $x^2$ 或 $$...$$ 数学公式。"></div>
     <div class="np-actions">
-      ${has?'<button class="np-clear">Remove</button>':''}
-      <button class="np-cancel">Cancel</button>
-      <button class="np-save primary">Save</button>
+      ${has?'<button class="np-clear">移除</button>':''}
+      <button class="np-cancel">取消</button>
+      <button class="np-save primary">保存</button>
     </div>`;
   const r=stage.getBoundingClientRect(), z=_uiZ();
   // r.left/width/top are raw px (scale with UI-level display size); style.left/top are
@@ -9454,7 +9452,7 @@ function showNotesEditor(nodeId){
     editor.contentEditable='false';
     popup.querySelector('.np-toolbar').style.display='none';
     popup.querySelectorAll('.np-save,.np-clear').forEach(b=>b.remove());
-    const cb=popup.querySelector('.np-cancel'); if(cb) cb.textContent='Close';
+    const cb=popup.querySelector('.np-cancel'); if(cb) cb.textContent='关闭';
   }
   const pr=popup.getBoundingClientRect();
   const vw=window.innerWidth/z, vh=window.innerHeight/z;
@@ -9494,7 +9492,7 @@ function showNotesEditor(nodeId){
       const c=btn.dataset.c;
       if(c==='h1'||c==='h2'){ execCmd('formatBlock', '<'+c+'>'); }
       else if(c==='createLink'){
-        const url=prompt('Enter URL (https://…):'); if(url) execCmd('createLink',url);
+        const url=prompt('输入网址 (https://…)：'); if(url) execCmd('createLink',url);
       }
       else { execCmd(c); }
       editor.focus();
@@ -9591,24 +9589,24 @@ async function duplicateMap(id){
   if(needSignIn()) return;
   let src = (map && map.id===id) ? map : null;
   if(!src){ try{ src = await Store.get(id); }catch(e){} }
-  if(!src){ toast('Could not duplicate'); return; }
+  if(!src){ toast('无法复制'); return; }
   // A copy is a new map: it must not inherit the original's share room or edit
   // token, or publishing it would overwrite the original's shared copy.
   const copy = stripRuntimeFields(JSON.parse(JSON.stringify(src)));
   copy.id = uid();
-  copy.title = (src.title||'Untitled') + ' (copy)';
+  copy.title = (src.title||'未命名') + '（副本）';
   copy.titleAuto = false;
   copy.updated = Date.now();
   await Store.save(copy);
   await loadMap(copy.id);
   refreshList();
-  toast('Map duplicated');
+  toast('导图已复制');
 }
 
 // ===== Save current map as a reusable template =====
 function saveAsTemplate(){
   if(!map){ return; }
-  const name = (prompt('Name this template:', map.title||'My template')||'').trim();
+  const name = (prompt('为此模板命名：', map.title||'My template')||'').trim();
   if(!name) return;
   const idToK = {}; let i=0;
   Object.keys(map.nodes).forEach(nid=>{ idToK[nid] = (nid===map.rootId) ? 'root' : ('n'+(i++)); });
@@ -9621,9 +9619,9 @@ function saveAsTemplate(){
   const tpl = { id:'user_'+uid(), name, desc:'Your saved template', color: map.color||'#e0613a', group:'mine', icon:'⭐', nodes, _user:true };
   let store=[]; try{ store=JSON.parse(localStorage.getItem('mindspark:userTemplates')||'[]'); }catch(e){}
   store.push(tpl);
-  try{ localStorage.setItem('mindspark:userTemplates', JSON.stringify(store)); }catch(e){ toast('Could not save (storage full?)'); return; }
+  try{ localStorage.setItem('mindspark:userTemplates', JSON.stringify(store)); }catch(e){ toast('无法保存（存储空间可能已满）'); return; }
   loadUserTemplates();
-  toast('Saved to "My templates"');
+  toast('已保存到“我的模板”');
 }
 // The saved templates as stored - the one reader for that key.
 function userTemplateList(){
@@ -9633,7 +9631,7 @@ function userTemplateList(){
 function deleteUserTemplate(tid){
   const store = userTemplateList().filter(t=>t.id!==tid);
   try{ localStorage.setItem('mindspark:userTemplates', JSON.stringify(store)); }
-  catch(e){ console.warn('could not update saved templates:', e.message); toast('Could not update saved templates - storage is blocked or full'); return; }
+  catch(e){ console.warn('could not update saved templates:', e.message); toast('无法更新模板，本地存储被阻止或已满'); return; }
   delete TEMPLATES[tid];
   if(!store.length){
     const idx=TEMPLATE_CATEGORIES.findIndex(c=>c.id==='mine');
@@ -9648,7 +9646,7 @@ function loadUserTemplates(){
   store.forEach(t=>{ TEMPLATES[t.id]=t; });
   const hasCat = TEMPLATE_CATEGORIES.some(c=>c.id==='mine');
   if(store.length && !hasCat){
-    TEMPLATE_CATEGORIES.push({ id:'mine', label:'My templates', icon:'⭐', color:'#c98a1a' });
+    TEMPLATE_CATEGORIES.push({ id:'mine', label:'我的模板', icon:'⭐', color:'#c98a1a' });
   } else if(!store.length && hasCat){
     const idx=TEMPLATE_CATEGORIES.findIndex(c=>c.id==='mine');
     if(idx>=0) TEMPLATE_CATEGORIES.splice(idx,1);
@@ -9684,10 +9682,10 @@ function showTemplatesMenu(){
   // ----- root view: blank + category list -----
   const renderRoot = () => {
     pop.innerHTML = `
-      <div class="tpl-head">Start from a template</div>
+      <div class="tpl-head">从模板创建</div>
       <button class="tpl-item" data-act="blank">
         <span class="tpl-ic" style="background:#e0613a">✕</span>
-        <span><b>Blank map</b><i>Just a root node</i></span>
+        <span><b>空白导图</b><i>仅含中心主题</i></span>
       </button>
       <div class="tpl-divider"></div>
       ${TEMPLATE_CATEGORIES.map(c=>{
@@ -9708,13 +9706,13 @@ function showTemplatesMenu(){
     const cat = TEMPLATE_CATEGORIES.find(c=>c.id===catId);
     const entries = Object.entries(TEMPLATES).filter(([,t])=>(t.group||'prompt')===catId);
     pop.innerHTML = `
-      <button class="tpl-back" data-act="back">‹ All categories</button>
+      <button class="tpl-back" data-act="back">‹ 全部分类</button>
       <div class="tpl-head" style="padding-top:2px">${escapeHtml(cat.label)}</div>
       ${entries.map(([id,t])=>`
         <button class="tpl-item" data-id="${id}">
           <span class="tpl-ic" style="background:${escapeHtml(safeColor(t.color)||"#8a8175")}">${escapeHtml(t.icon || "?")}</span>
           <span><b>${escapeHtml(t.name)}</b><i>${escapeHtml(t.desc)}</i></span>
-          ${t._user?`<span class="tpl-del" data-del="${id}" title="Delete template">×</span>`:''}
+          ${t._user?`<span class="tpl-del" data-del="${id}" title="删除模板">×</span>`:''}
         </button>`).join('')}`;
     pop.querySelector('[data-act="back"]').onclick = renderRoot;
     pop.querySelectorAll('.tpl-item[data-id]').forEach(b => b.onclick = (e) => {
@@ -9740,7 +9738,7 @@ function showTemplatesMenu(){
 // and jumping; refreshList() already shows the open map's own folder from memory.
 function newBlankMap(folderId){
   const id=uid(); const rid=uid();
-  const rootText='Central Idea';
+  const rootText='中心主题';
   const m={id,title:rootText,titleAuto:true,color:PALETTE[Math.floor(Math.random()*PALETTE.length)],rootId:rid,
     nodes:{[rid]:{id:rid,text:rootText,parent:null,x:0,y:0,side:'root',color:'#fff'}}};
   // Only a folder id is a folder: createMap wired straight to a click handler
@@ -9783,17 +9781,17 @@ function isSafeMapId(id){
 // used to win, so the map on screen was not the one last clicked.
 let _loadSeq = 0;
 async function loadMap(id){
-  if(!isSafeMapId(id)){ toast('Map not found'); return false; }
+  if(!isSafeMapId(id)){ toast('未找到导图'); return false; }
   if(!leaveLiveForSwitch()) return;
   const seq=++_loadSeq;
   endHistoryPreview(false);
   exitSharedMode();            // if we were viewing a shared map, leave it cleanly
   let m=null;
-  try{ m=await Store.get(id); }catch(e){ if(seq!==_loadSeq) return true; if(window.MINDSPARK_HOST) throw e; toast('Could not load map'); return false; }
+  try{ m=await Store.get(id); }catch(e){ if(seq!==_loadSeq) return true; if(window.MINDSPARK_HOST) throw e; toast('无法加载导图'); return false; }
   // A later loadMap() owns the screen now. True, not false: a caller that falls
   // back to another map on false (boot) must not override the user's click.
   if(seq!==_loadSeq) return true;
-  if(!m){ toast('Map not found'); return false; }
+  if(!m){ toast('未找到导图'); return false; }
   // Legacy migration: old maps may still store `comment` - promote it to `notes`
   for(const n of Object.values(m.nodes||{})){
     if(n.comment && !n.notes){
@@ -9830,7 +9828,7 @@ $('#mapTitle').addEventListener('input',e=>{
   map.title=e.target.value;
   map.titleAuto=false;          // user took control - stop mirroring the root text
   if(_tabActive>=0 && _tabs[_tabActive]) _tabs[_tabActive].title=e.target.value;   // keep the tab label live
-  const tt=document.querySelector('#tabRow .tab.active .tab-title'); if(tt) tt.textContent=e.target.value||'Untitled';
+  const tt=document.querySelector('#tabRow .tab.active .tab-title'); if(tt) tt.textContent=e.target.value||'未命名';
   scheduleSave(); renameActiveListRow();
 });
 // The title box calls this on every keystroke. refreshList() rebuilds the whole
@@ -9841,7 +9839,7 @@ $('#mapTitle').addEventListener('input',e=>{
 function renameActiveListRow(){
   if(!map || map._cloudView) return;
   const nm=document.querySelector('#mapList .map-item.active:not(.shared-row) .nm');
-  if(nm) nm.textContent=map.title||'Untitled';
+  if(nm) nm.textContent=map.title||'未命名';
   else refreshList();
 }
 
@@ -9854,7 +9852,7 @@ function scheduleSave(){
   if(map._cloudEdit){ scheduleCloudSave(); return; }   // shared cloud map saves back to the Durable Object
   const target = map;          // bind THIS map: switching maps before the timer
   _pendingSaveMap = target;    // fires must NOT redirect the write onto another map
-  $('#savePill').classList.add('saving'); $('#saveText').textContent='Saving…';
+  $('#savePill').classList.add('saving'); $('#saveText').textContent='保存中…';
   clearTimeout(saveTimer);
   // Cloud mode talks to a forge API - debounce longer to stay well under GitHub's 5000 req/h
   const delay = (MODE==='cloud') ? 1500 : 600;
@@ -9900,7 +9898,7 @@ async function _runSave(target){
     await flight;
     st.fails=0; _saveFailed.delete(target);
     if(_pendingSaveMap===target) _pendingSaveMap=null;
-    if(!st.again){ $('#savePill').classList.remove('saving'); $('#saveText').textContent='Saved'; }
+    if(!st.again){ $('#savePill').classList.remove('saving'); $('#saveText').textContent='已保存'; }
   }catch(e){
     _saveFailed.add(target);
     $('#savePill').classList.remove('saving');
@@ -9908,15 +9906,15 @@ async function _runSave(target){
       // A conflict is not a hiccup: the map was changed elsewhere and a retry
       // would overwrite that. The store has adopted the server's version, so
       // the user's NEXT save goes through - and they have been told it will.
-      $('#saveText').textContent='Conflict';
+      $('#saveText').textContent='同步冲突';
       toast(e.message);
     } else if(e && e.tooLarge){
       // Retrying cannot help: the same bytes will be refused again. The edit
       // stays held (and guarded on unload) until the map is made smaller.
-      $('#saveText').textContent='Too large to save';
+      $('#saveText').textContent='文件过大，无法保存';
       toast(e.message);
     } else {
-      $('#saveText').textContent = st.fails ? 'Not saved - retrying' : 'Retrying…';
+      $('#saveText').textContent = st.fails ? '未保存 - 正在重试' : '正在重试…';
       // Said once per run of failures, not on every edit made while offline.
       // Cloud mode copied the map to local storage before the network write, so
       // the edit isn't lost there - unless that copy failed too (storage full).
@@ -10021,35 +10019,35 @@ function exportMenu(){
   const pop=document.createElement('div');
   pop.className='export-pop';
   const _collabItems = collabAvailable() ? `
-    <button data-a="collab"><span class="ex-ic">👥</span><span><b>Collaborate live</b><i>Real-time editing - share an invite link</i></span></button>
-    <button data-a="cloudshare"><span class="ex-ic">☁</span><span><b>Cloud share (editable)</b><i>Publish + copy an edit link collaborators can save to</i></span></button>` : '';
+    <button data-a="collab"><span class="ex-ic">👥</span><span><b>实时协作</b><i>实时编辑 - 分享邀请链接</i></span></button>
+    <button data-a="cloudshare"><span class="ex-ic">☁</span><span><b>云端分享（可编辑）</b><i>发布并复制可编辑链接</i></span></button>` : '';
   // Live collab is capability-based (the room id IS the access) and works on any
   // forge; only this one needs an identity the backend has actually minted.
   const _accessItem = accessControlAvailable() ? `
-    <button data-a="manageaccess"><span class="ex-ic">🔐</span><span><b>Manage access</b><i>Named collaborators &amp; link permissions</i></span></button>` : '';
+    <button data-a="manageaccess"><span class="ex-ic">🔐</span><span><b>管理访问权限</b><i>指定协作者及链接权限</i></span></button>` : '';
   pop.innerHTML=`
-    <div class="ex-grp">Share &amp; collaborate</div>
-    <button data-a="share"><span class="ex-ic">🔗</span><span><b>Copy share link</b><i>Read-only view, no account needed</i></span></button>${_collabItems}${_accessItem}
-    <div class="ex-grp">Tools</div>
-    <button data-a="history"><span class="ex-ic">🕘</span><span><b>Version history</b><i>Browse & restore past versions</i></span></button>
-    <button data-a="present"><span class="ex-ic">▶</span><span><b>Presentation mode</b><i>Step through the map one topic at a time</i></span></button>
-    <button data-a="buildprompt"><span class="ex-ic">✨</span><span><b>Compile subtree → prompt</b><i>Assemble the selected branch into a prompt</i></span></button>
-    <div class="ex-grp">Export</div>
-    <button data-a="png"   ><span class="ex-ic">🖼</span><span><b>PNG image</b><i>Themed export, honors map style</i></span></button>
-    <button data-a="html"  ><span class="ex-ic">🌐</span><span><b>Interactive HTML</b><i>Standalone file, pan and zoom, no app needed</i></span></button>
-    <button data-a="print" ><span class="ex-ic">🖨</span><span><b>Print map</b><i>No background - print or save as PDF</i></span></button>
-    <button data-a="prompt"><span class="ex-ic">⚡</span><span><b>Export as prompt</b><i>Fill variables, then copy clean text</i></span></button>
-    <button data-a="mdrich"><span class="ex-ic">📝</span><span><b>Markdown</b><i>Formatting, tasks, tables, code</i></span></button>
-    <button data-a="copy"  ><span class="ex-ic">⎘</span><span><b>Copy as text (clipboard)</b><i>Plain outline, no download</i></span></button>
-    <button data-a="word"  ><span class="ex-ic">📄</span><span><b>Word document (.doc)</b><i>Opens in Word, Google Docs, LibreOffice</i></span></button>
-    <button data-a="mermaid"><span class="ex-ic">🧜</span><span><b>Mermaid diagram</b><i>Renders in GitHub, Notion, Obsidian</i></span></button>
-    <button data-a="refs"><span class="ex-ic">📖</span><span><b>References list</b><i>All citation nodes, formatted</i></span></button>
-    <div class="ex-grp">Manage</div>
-    <button data-a="duplicate"><span class="ex-ic">⎘</span><span><b>Duplicate this map</b><i>Make an editable copy</i></span></button>
-    <button data-a="astemplate"><span class="ex-ic">⭐</span><span><b>Save as template</b><i>Reuse this structure for new maps</i></span></button>
-    <button data-a="json"  ><span class="ex-ic">{}</span><span><b>JSON file</b><i>Full backup, re-importable</i></span></button>
-    <div class="ex-grp">Import</div>
-    <button data-a="import"><span class="ex-ic">↑</span><span><b>Import file</b><i>JSON, OPML, or Markdown outline</i></span></button>`;
+    <div class="ex-grp">分享与协作</div>
+    <button data-a="share"><span class="ex-ic">🔗</span><span><b>复制分享链接</b><i>只读查看，无需账号</i></span></button>${_collabItems}${_accessItem}
+    <div class="ex-grp">工具</div>
+    <button data-a="history"><span class="ex-ic">🕘</span><span><b>版本历史</b><i>浏览并恢复历史版本</i></span></button>
+    <button data-a="present"><span class="ex-ic">▶</span><span><b>演示模式</b><i>逐个主题演示导图</i></span></button>
+    <button data-a="buildprompt"><span class="ex-ic">✨</span><span><b>将子树转换为提示词</b><i>将选定分支整理为提示词</i></span></button>
+    <div class="ex-grp">导出</div>
+    <button data-a="png"   ><span class="ex-ic">🖼</span><span><b>PNG 图片</b><i>保留导图主题样式</i></span></button>
+    <button data-a="html"  ><span class="ex-ic">🌐</span><span><b>交互式 HTML</b><i>独立文件，可平移缩放，无需应用</i></span></button>
+    <button data-a="print" ><span class="ex-ic">🖨</span><span><b>打印导图</b><i>无背景打印或另存为 PDF</i></span></button>
+    <button data-a="prompt"><span class="ex-ic">⚡</span><span><b>导出为提示词</b><i>填充变量后复制纯文本</i></span></button>
+    <button data-a="mdrich"><span class="ex-ic">📝</span><span><b>Markdown</b><i>保留格式、任务、表格和代码</i></span></button>
+    <button data-a="copy"  ><span class="ex-ic">⎘</span><span><b>复制为文本（剪贴板）</b><i>纯文本大纲，无需下载</i></span></button>
+    <button data-a="word"  ><span class="ex-ic">📄</span><span><b>Word 文档 (.doc)</b><i>可用 Word、Google Docs、LibreOffice 打开</i></span></button>
+    <button data-a="mermaid"><span class="ex-ic">🧜</span><span><b>Mermaid 图表</b><i>可在 GitHub、Notion、Obsidian 渲染</i></span></button>
+    <button data-a="refs"><span class="ex-ic">📖</span><span><b>参考文献列表</b><i>所有引用节点，格式化输出</i></span></button>
+    <div class="ex-grp">管理</div>
+    <button data-a="duplicate"><span class="ex-ic">⎘</span><span><b>复制当前导图</b><i>创建可编辑副本</i></span></button>
+    <button data-a="astemplate"><span class="ex-ic">⭐</span><span><b>另存为模板</b><i>在新导图中复用此结构</i></span></button>
+    <button data-a="json"  ><span class="ex-ic">{}</span><span><b>JSON 文件</b><i>完整备份，可重新导入</i></span></button>
+    <div class="ex-grp">导入</div>
+    <button data-a="import"><span class="ex-ic">↑</span><span><b>导入文件</b><i>JSON、OPML 或 Markdown 大纲</i></span></button>`;
   document.body.appendChild(pop);
   // Side-toolbar layout: fly out to the right of the vertical rail (VS Code / Figma
   // pattern) rather than dropping below the narrow 46px bar, which would be
@@ -10064,8 +10062,8 @@ function exportMenu(){
   pop.querySelectorAll('button').forEach(b=>b.onclick=()=>{
     const a=b.dataset.a; close();
     if(a==='share') copyShareLink();
-    if(a==='collab'){ if(collabAvailable()) Collab.startHost(); else toast('Live collaboration needs the hosted app'); }
-    if(a==='cloudshare'){ if(collabAvailable()) publishSharedMap(); else toast('Cloud share needs the hosted app'); }
+    if(a==='collab'){ if(collabAvailable()) Collab.startHost(); else toast('实时协作需要托管应用支持'); }
+    if(a==='cloudshare'){ if(collabAvailable()) publishSharedMap(); else toast('云端分享需要托管应用支持'); }
     if(a==='manageaccess'){
       if(accessControlAvailable()) openAccessPanel();
       else toast(collabAvailable() ? 'Managing access needs a GitHub sign-in' : 'Managing access needs the hosted app');
@@ -10105,13 +10103,13 @@ function relTime(ts){
   return new Date(ts).toLocaleDateString();
 }
 async function showVersionHistory(){
-  if(!map){ toast('Open a map first'); return; }
-  if(typeof Store.history !== 'function'){ toast('History not available'); return; }
+  if(!map){ toast('请先打开导图'); return; }
+  if(typeof Store.history !== 'function'){ toast('暂无历史版本'); return; }
   document.querySelectorAll('.hist-panel,.export-pop').forEach(p=>p.remove());
   const panel=document.createElement('div');
   panel.className='hist-panel';
-  panel.innerHTML=`<div class="hist-head"><b>Version history</b><button class="hist-x" title="Close">×</button></div>
-    <div class="hist-list"><div class="hist-status">Loading…</div></div>`;
+  panel.innerHTML=`<div class="hist-head"><b>版本历史</b><button class="hist-x" title="关闭">×</button></div>
+    <div class="hist-list"><div class="hist-status">加载中…</div></div>`;
   document.body.appendChild(panel);
   panel.addEventListener('mousedown',e=>e.stopPropagation());
   panel.querySelector('.hist-x').onclick=()=>{ cancelHistoryPreview(); panel.remove(); };
@@ -10120,16 +10118,16 @@ async function showVersionHistory(){
   let versions=[];
   try{ versions=await Store.history(mapId); }catch(e){ versions=[]; }
   if(!versions || !versions.length){
-    list.innerHTML=`<div class="hist-status">No earlier versions yet.<br><span class="hist-sub">Versions are recorded each time the map changes${MODE==='cloud'?' (your '+forgeName()+' commit history)':''}. Make an edit, then check back.</span></div>`;
+    list.innerHTML=`<div class="hist-status">暂无历史版本。<br><span class="hist-sub">Versions are recorded each time the map changes${MODE==='cloud'?' (your '+forgeName()+' commit history)':''}. Make an edit, then check back.</span></div>`;
     return;
   }
   list.innerHTML = versions.map((v,i)=>`
     <div class="hist-row" data-ref="${escapeHtml(String(v.ref!=null?v.ref:v.ts))}">
       <div class="hist-when"><b>${i===0?'Latest':relTime(v.ts)}</b><i>${new Date(v.ts).toLocaleString()}</i></div>
       <div class="hist-actions">
-        <button class="hist-prev">Preview</button>
-        <button class="hist-diff">Diff</button>
-        <button class="hist-restore${i===0?' disabled':''}"${i===0?' disabled':''}>Restore</button>
+        <button class="hist-prev">预览</button>
+        <button class="hist-diff">差异</button>
+        <button class="hist-restore${i===0?' disabled':''}"${i===0?' disabled':''}>恢复</button>
       </div>
     </div>`).join('');
   list.querySelectorAll('.hist-row').forEach(row=>{
@@ -10152,7 +10150,7 @@ function diffMaps(oldMap, newMap){
 }
 async function diffVersion(mapId, ref){
   const data=await Store.version(mapId, ref);
-  if(!data){ toast('Could not load that version'); return; }
+  if(!data){ toast('无法加载该版本'); return; }
   const past=normalizeLoadedMap(data);
   const current=_historyPreview ? _historyPreview.original : map;   // real current map
   showDiffPanel(diffMaps(past, current));
@@ -10168,15 +10166,15 @@ function showDiffPanel(d){
     ).join('')+`</div>`;
   const total=d.added.length+d.removed.length+d.changed.length;
   const panel=document.createElement('div'); panel.className='diff-panel';
-  panel.innerHTML=`<div class="diff-head"><b>Changes since this version</b><button class="diff-x" title="Close">\u00d7</button></div>`+
+  panel.innerHTML=`<div class="diff-head"><b>此版本以来的更改</b><button class="diff-x" title="关闭">×</button></div>`+
     (total ? sec('Added',d.added,'add')+sec('Removed',d.removed,'del')+sec('Edited',d.changed,'chg')
-           : `<div class="diff-empty">No differences - identical to the current map.</div>`);
+           : `<div class="diff-empty">无差异，与当前导图一致。</div>`);
   document.body.appendChild(panel);
   panel.querySelector('.diff-x').onclick=()=>panel.remove();
 }
 async function previewVersion(mapId, ref, row){
   const data=await Store.version(mapId, ref);
-  if(!data){ toast('Could not load that version'); return; }
+  if(!data){ toast('无法加载该版本'); return; }
   // The banner says "read-only", and now it is: an edit on the preview (a drag, a
   // collapse) used to autosave the OLD version over the map. READONLY blocks the
   // edits, scheduleSave() refuses the preview object, and endHistoryPreview()
@@ -10195,9 +10193,9 @@ function showPreviewBanner(mapId, ref){
   document.querySelectorAll('.hist-banner').forEach(b=>b.remove());
   const b=document.createElement('div');
   b.className='hist-banner';
-  b.innerHTML=`<span>👁 Previewing an earlier version (read-only)</span>
-    <button class="hb-restore">Restore this version</button>
-    <button class="hb-cancel">Back to current</button>`;
+  b.innerHTML=`<span>👁 正在预览历史版本（只读）</span>
+    <button class="hb-restore">恢复此版本</button>
+    <button class="hb-cancel">返回当前版本</button>`;
   document.body.appendChild(b);
   b.querySelector('.hb-restore').onclick=()=>restoreVersion(mapId, ref);
   b.querySelector('.hb-cancel').onclick=()=>{ cancelHistoryPreview(); };
@@ -10215,7 +10213,7 @@ function endHistoryPreview(restore){
 }
 async function restoreVersion(mapId, ref){
   const data=await Store.version(mapId, ref);
-  if(!data){ toast('Could not load that version'); return; }
+  if(!data){ toast('无法加载该版本'); return; }
   const cur=(_historyPreview && _historyPreview.original) || map;   // the map as it is now, never the preview
   endHistoryPreview(false);          // editing (and saving) are allowed again
   const restored=normalizeLoadedMap(data);
@@ -10231,7 +10229,7 @@ async function restoreVersion(mapId, ref){
   flushPendingSave();                // write it now, through the one save runner (errors are reported there)
   document.querySelectorAll('.hist-banner,.hist-panel').forEach(p=>p.remove());
   refreshList();
-  toast('Version restored');
+  toast('版本已恢复');
 }
 // Normalize a loaded/decoded map object to the current shape (defensive defaults).
 function normalizeLoadedMap(m){
@@ -10544,13 +10542,13 @@ const LLM_BUILTIN = [
     // default rather than sent, the same way RETIRED_THEMES migrates theme ids.
     retiredModel:/^claude-(?:instant|2|3)\b/ },
   { id:'openai',     label:'OpenAI',                   shape:'openai',    url:'https://api.openai.com/v1/chat/completions',  defaultModel:'gpt-4o-mini' },
-  { id:'openrouter', label:'OpenRouter (free models)', shape:'openai',    url:'https://openrouter.ai/api/v1/chat/completions', defaultModel:'google/gemma-3-27b-it:free',
+  { id:'openrouter', label:'OpenRouter（免费模型）', shape:'openai',    url:'https://openrouter.ai/api/v1/chat/completions', defaultModel:'google/gemma-3-27b-it:free',
     extraHeaders:()=>({'HTTP-Referer':location.origin,'X-Title':'MindSpark'}) },
-  { id:'groq',       label:'Groq (fast, free)',        shape:'openai',    url:'https://api.groq.com/openai/v1/chat/completions', defaultModel:'llama-3.3-70b-versatile' },
+  { id:'groq',       label:'Groq（快速、免费）',        shape:'openai',    url:'https://api.groq.com/openai/v1/chat/completions', defaultModel:'llama-3.3-70b-versatile' },
   // Chrome's own model (Gemini Nano), run on this device through the Prompt
   // API: no key, no account, and the branch never leaves the machine. Listed
   // only in a browser that has the API (desktop Chrome 148+).
-  { id:'chrome',     label:'Chrome built-in (on this device)', shape:'chrome', url:'', defaultModel:'gemini-nano', needsKey:false, onDevice:true,
+  { id:'chrome',     label:'Chrome 内置模型（本设备）', shape:'chrome', url:'', defaultModel:'gemini-nano', needsKey:false, onDevice:true,
     available:()=>typeof LanguageModel!=='undefined', run:(prompt, onStatus)=>runChromeBuiltin(prompt, onStatus) },
 ];
 // The languages Chrome's on-device model takes and answers in. The page's own
@@ -10637,11 +10635,11 @@ function llmProviders(){
 // The five shipped task presets. Data, not markup, so user-saved presets render
 // through exactly the same path (see bpRenderChips).
 const BP_TASKS = [
-  {label:'Summarize', task:'Summarize the following branch into key points:'},
-  {label:'Expand',    task:'Expand the following branch with detailed sub-points and examples:'},
-  {label:'Rewrite',   task:'Rewrite the following branch for clarity and conciseness:'},
-  {label:'Outline',   task:'Convert the following branch into a structured outline with headings:'},
-  {label:'Review',    task:'Review the following branch and suggest improvements:'},
+  {label:'总结', task:'Summarize the following branch into key points:'},
+  {label:'扩展',    task:'Expand the following branch with detailed sub-points and examples:'},
+  {label:'改写',   task:'Rewrite the following branch for clarity and conciseness:'},
+  {label:'大纲',   task:'Convert the following branch into a structured outline with headings:'},
+  {label:'审阅',    task:'Review the following branch and suggest improvements:'},
 ];
 const BP_PROMPTS_KEY = 'mindspark:llm:prompts';
 // Written by an earlier build that remembered where the panel had been dragged.
@@ -10687,7 +10685,7 @@ function bpSavePrompts(list){
   catch(e){ console.warn('could not save presets:', e.message); return false; }
 }
 function showBuildPrompt(nodeId){
-  if(!map){ toast('Open a map first'); return; }
+  if(!map){ toast('请先打开导图'); return; }
   nodeId = nodeId && map.nodes[nodeId] ? nodeId : map.rootId;
   document.querySelectorAll('.bp-panel,.export-pop').forEach(p=>p.remove());
   const branch=withChildIndex(()=>assemblePrompt(nodeId));
@@ -10703,35 +10701,35 @@ function showBuildPrompt(nodeId){
   panel.tabIndex=-1;                  // focusable, so Escape reaches the handler below
   panel.dataset.mapId=map.id;         // render() closes the panel if this map goes away
   panel.setAttribute('role','dialog');
-  panel.setAttribute('aria-label','Build prompt');
+  panel.setAttribute('aria-label','构建提示词');
   // Non-modal on purpose: the canvas stays usable and select() keeps the panel in
   // step. So no focus trap, but focus does go back where it came from on close.
   const _prevFocus = document.activeElement;
   panel.innerHTML=`
-    <div class="bp-head"><b>Build prompt from "${escapeHtml(nodeTextPlain(map.nodes[nodeId].text||'').slice(0,40)||'branch')}"</b><button class="bp-x" title="Close">×</button></div>
-    <textarea class="bp-text" spellcheck="false" aria-label="Prompt body, built from the selected branch">${escapeHtml(branch)}</textarea>
+    <div class="bp-head"><b>Build prompt from "${escapeHtml(nodeTextPlain(map.nodes[nodeId].text||'').slice(0,40)||'branch')}"</b><button class="bp-x" title="关闭">×</button></div>
+    <textarea class="bp-text" spellcheck="false" aria-label="由选定分支生成的提示词正文">${escapeHtml(branch)}</textarea>
     <div class="bp-task-wrap">
-      <div class="bp-task-label">Task instruction</div>
-      <div class="bp-task-chips" role="group" aria-label="Task presets"></div>
-      <textarea class="bp-instruction" spellcheck="false" rows="2" aria-label="Task instruction">${escapeHtml(defaultTask)}</textarea>
+      <div class="bp-task-label">任务指令</div>
+      <div class="bp-task-chips" role="group" aria-label="任务预设"></div>
+      <textarea class="bp-instruction" spellcheck="false" rows="2" aria-label="任务指令">${escapeHtml(defaultTask)}</textarea>
     </div>
     <div class="bp-meta"><span class="bp-tok">~${tok} tokens</span></div>
     <div class="bp-row">
-      <button class="bp-copy primary">Copy prompt</button>
-      <button class="bp-toggle">Run with API ▾</button>
+      <button class="bp-copy primary">复制提示词</button>
+      <button class="bp-toggle">通过 API 运行 ▾</button>
     </div>
     <div class="bp-run" style="display:none">
       <div class="bp-run-row">
-        <select class="bp-provider" aria-label="LLM provider">
+        <select class="bp-provider" aria-label="大模型服务商">
           ${Object.entries(PROVS).map(([k,v])=>`<option value="${escapeHtml(k)}"${k===provider?' selected':''}>${escapeHtml(v.label)}</option>`).join('')}
         </select>
-        <input class="bp-model" placeholder="model" aria-label="Model name" value="${escapeHtml(model)}">
+        <input class="bp-model" placeholder="模型" aria-label="模型名称" value="${escapeHtml(model)}">
       </div>
-      <input class="bp-key" type="password" placeholder="API key (stored only in this browser)" aria-label="API key" value="${escapeHtml(localStorage.getItem('mindspark:llm:key:'+provider)||'')}">
-      <div class="bp-warn">⚠ Your key is stored in this browser's localStorage and sent directly to the provider. Use a scoped key; don't use this on a shared machine.</div>
+      <input class="bp-key" type="password" placeholder="API 密钥（仅保存在当前浏览器）" aria-label="API 密钥" value="${escapeHtml(localStorage.getItem('mindspark:llm:key:'+provider)||'')}">
+      <div class="bp-warn">⚠ 密钥保存在当前浏览器的 localStorage，并直接发送至服务商。请使用最小权限密钥，不要在共享设备上使用。</div>
       <div class="bp-run-row">
-        <button class="bp-send primary">Send →</button>
-        <button class="bp-forget" title="Remove this provider's key from this browser">Forget key</button>
+        <button class="bp-send primary">发送 →</button>
+        <button class="bp-forget" title="Remove this provider's key from this browser">清除密钥</button>
       </div>
       <div class="bp-result" style="display:none"></div>
     </div>`;
@@ -10772,28 +10770,28 @@ function showBuildPrompt(nodeId){
       wrap.appendChild(addChip(p.label, p.task));
       const del=document.createElement('button');
       del.className='bp-chip-del'; del.type='button';
-      del.textContent='\u00d7'; del.title='Delete this preset';
+      del.textContent='\u00d7'; del.title='删除此预设';
       del.setAttribute('aria-label','Delete preset');
-      del.onclick=()=>{ bpSavePrompts(bpLoadPrompts().filter(x=>x.task!==p.task)); bpRenderChips(); toast('Preset deleted'); };
+      del.onclick=()=>{ bpSavePrompts(bpLoadPrompts().filter(x=>x.task!==p.task)); bpRenderChips(); toast('预设已删除'); };
       wrap.appendChild(del);
       chipRow.appendChild(wrap);
     });
     const save=document.createElement('button');
-    save.className='bp-save'; save.type='button'; save.textContent='+ Save';
-    save.title='Save the instruction below as a preset';
+    save.className='bp-save'; save.type='button'; save.textContent='＋ 保存';
+    save.title='将下方指令保存为预设';
     save.onclick=()=>{
       const t=instr.value.trim();
-      if(!t){ toast('Nothing to save'); return; }
-      if(BP_TASKS.some(b=>b.task===t)){ toast('That is already a built-in preset'); return; }
+      if(!t){ toast('没有可保存的内容'); return; }
+      if(BP_TASKS.some(b=>b.task===t)){ toast('该指令已是内置预设'); return; }
       const list=bpLoadPrompts();
-      if(list.some(x=>x.task===t)){ toast('Preset already saved'); return; }
+      if(list.some(x=>x.task===t)){ toast('预设已存在'); return; }
       if(list.length>=BP_PRESET_LIMIT){ toast(BP_PRESET_LIMIT+' presets is the limit - delete one first'); return; }
       // The chip needs a short name; the first few words are the usual answer,
       // and a preset can be renamed from Preferences later.
       const suggested=t.replace(/[:.]+$/,'').split(/\s+/).slice(0,4).join(' ').slice(0,40);
       const label=window.prompt ? window.prompt('Name for this preset', suggested) : suggested;
       if(label===null) return;
-      list.push({ label:(label||suggested).trim(), task:t }); bpSavePrompts(list); bpRenderChips(); toast('Preset saved');
+      list.push({ label:(label||suggested).trim(), task:t }); bpSavePrompts(list); bpRenderChips(); toast('预设已保存');
     };
     chipRow.appendChild(save);
     markActiveChip();
@@ -10847,7 +10845,7 @@ function showBuildPrompt(nodeId){
   // a stored position reopens at coordinates chosen for a different window size,
   // and a stored height stops the panel growing when the API section expands.
   try{ localStorage.removeItem(BP_GEOM_KEY); }catch(e){}
-  $$('.bp-copy').onclick=()=>{ const full=instr.value.trim()+'\n\n'+ta.value; navigator.clipboard?.writeText(full).then(()=>toast('Prompt copied'),()=>toast('Copy failed')); };
+  $$('.bp-copy').onclick=()=>{ const full=instr.value.trim()+'\n\n'+ta.value; navigator.clipboard?.writeText(full).then(()=>toast('提示词已复制'),()=>toast('复制失败')); };
   // Opening the API section drops any height the user set with the resize
   // handle: the panel is otherwise stuck at that size and the new rows land in
   // a scrolling strip. Width is kept. The CSS max-height (see .bp-expanded)
@@ -10858,13 +10856,13 @@ function showBuildPrompt(nodeId){
   const provSel=$$('.bp-provider'), modelIn=$$('.bp-model'), keyIn=$$('.bp-key');
   // A provider that needs no key (a local server) says so in the box instead
   // of asking for one; the field stays editable for servers that want one anyway.
-  const keyHint=()=>{ const cfg=llmProviders()[provSel.value]; keyIn.placeholder=(cfg && !cfg.needsKey) ? 'No key needed for this provider (optional)' : 'API key (stored only in this browser)';
+  const keyHint=()=>{ const cfg=llmProviders()[provSel.value]; keyIn.placeholder=(cfg && !cfg.needsKey) ? 'No key needed for this provider (optional)' : 'API 密钥（仅保存在当前浏览器）';
     // The on-device model has no key to store or forget, and only one model.
     const local=!!(cfg && cfg.onDevice);
     keyIn.hidden=local; $$('.bp-forget').hidden=local; modelIn.readOnly=local;
     const w=$$('.bp-run .bp-warn'); if(w) w.textContent = local
       ? 'Runs on this device with Chrome’s built-in model. Nothing is sent anywhere; the first run downloads the model.'
-      : "⚠ Your key is stored in this browser's localStorage and sent directly to the provider. Use a scoped key; don't use this on a shared machine."; };
+      : "⚠ 密钥保存在当前浏览器的 localStorage，并直接发送至服务商。请使用最小权限密钥，不要在共享设备上使用。"; };
   provSel.onchange=()=>{ const pv=provSel.value;
     modelIn.value=llmModelFor(pv);
     keyIn.value=localStorage.getItem('mindspark:llm:key:'+pv)||''; keyHint(); };
@@ -10876,10 +10874,10 @@ function showBuildPrompt(nodeId){
     toast('Key for '+((llmProviders()[pv]||{}).label||pv)+' removed from this browser'); };
   $$('.bp-send').onclick=async()=>{
     const cfg=llmProviders()[provSel.value];
-    if(!cfg){ toast('That provider is no longer configured'); return; }
+    if(!cfg){ toast('该服务商已移除'); return; }
     const pv=cfg.id, key=keyIn.value.trim(), mdl=modelIn.value.trim()||cfg.defaultModel;
-    if(cfg.needsKey && !key){ toast('Enter an API key'); return; }
-    if(!mdl){ toast('Enter a model name'); return; }
+    if(cfg.needsKey && !key){ toast('请输入 API 密钥'); return; }
+    if(!mdl){ toast('请输入模型名称'); return; }
     // The same check self-hosted forges get: connect-src is an allowlist, and a
     // custom provider's origin has to be on it or the browser refuses the request
     // with an unhelpful "Failed to fetch". Say what to add instead.
@@ -10898,7 +10896,7 @@ function showBuildPrompt(nodeId){
       if(key) localStorage.setItem('mindspark:llm:key:'+pv,key); else localStorage.removeItem('mindspark:llm:key:'+pv);
     }catch(e){ console.warn('LLM settings not remembered (storage blocked or full):', e.message); }
     const full=instr.value.trim()+'\n\n'+ta.value;
-    const res=$$('.bp-result'); res.style.display='block'; res.textContent='Running…';
+    const res=$$('.bp-result'); res.style.display='block'; res.textContent='运行中…';
     const send=$$('.bp-send'); send.disabled=true;
     try{
       let data=null, text;
@@ -10912,7 +10910,7 @@ function showBuildPrompt(nodeId){
       }
       res.innerHTML='';
       const refusal=(data && cfg.refused) ? cfg.refused(data) : null;
-      if(refusal && !text){ res.appendChild(llmRefusalNote(refusal)); toast('The model declined this request'); return; }
+      if(refusal && !text){ res.appendChild(llmRefusalNote(refusal)); toast('模型拒绝了此请求'); return; }
       if(refusal) res.appendChild(llmRefusalNote(refusal));
       const answer=text||'(empty response)';
       const pre=document.createElement('div'); pre.className='bp-answer'; pre.textContent=answer;
@@ -10920,12 +10918,12 @@ function showBuildPrompt(nodeId){
         const cut=document.createElement('div'); cut.className='bp-warn';
         cut.textContent='\u26A0 The answer hit the '+LLM_MAX_TOKENS+'-token output limit and was cut off. Ask for a shorter answer, or run it on a smaller branch.';
         res.appendChild(cut);
-        toast('Answer was cut off at the output limit');
+        toast('回答已达到输出上限，内容被截断');
       }
       const acts=document.createElement('div'); acts.className='bp-answer-acts';
-      const cp=document.createElement('button'); cp.textContent='Copy answer';
-      cp.onclick=()=>navigator.clipboard?.writeText(answer).then(()=>toast('Answer copied'));
-      const add=document.createElement('button'); add.className='primary'; add.textContent='Add as child nodes';
+      const cp=document.createElement('button'); cp.textContent='复制回答';
+      cp.onclick=()=>navigator.clipboard?.writeText(answer).then(()=>toast('回答已复制'));
+      const add=document.createElement('button'); add.className='primary'; add.textContent='添加为子主题';
       add.onclick=()=>{ const n=addResponseAsNodes(nodeId, answer); closePanel(); toast(n ? 'Added '+n+' topic'+(n===1?'':'s')+' to the map' : 'Nothing to add'); };
       acts.appendChild(cp); acts.appendChild(add);
       res.appendChild(pre); res.appendChild(acts);
@@ -10995,7 +10993,7 @@ function llmRefusalNote(refusal){
    ============================================================ */
 let _pres = null;   // {order, idx, collapsed} while presenting
 function startPresentation(){
-  if(!map || !map.nodes[map.rootId]){ toast('Open a map first'); return; }
+  if(!map || !map.nodes[map.rootId]){ toast('请先打开导图'); return; }
   document.querySelectorAll('.export-pop').forEach(p=>p.remove());
   // Expand everything so the whole map is walkable; remember what to restore.
   const wasCollapsed = Object.keys(map.nodes).filter(id=>map.nodes[id].collapsed);
@@ -11009,11 +11007,11 @@ function startPresentation(){
   autoLayout();
   const bar=document.createElement('div');
   bar.className='pres-bar';
-  bar.innerHTML=`<button class="pres-prev" title="Previous (←)">◀</button>
+  bar.innerHTML=`<button class="pres-prev" title="上一步 (←)">◀</button>
     <span class="pres-count"></span>
     <span class="pres-title"></span>
-    <button class="pres-next" title="Next (→ / Space)">▶</button>
-    <button class="pres-exit" title="Exit (Esc)">✕</button>`;
+    <button class="pres-next" title="下一步 (→ / 空格)">▶</button>
+    <button class="pres-exit" title="退出 (Esc)">✕</button>`;
   document.body.appendChild(bar);
   bar.addEventListener('mousedown',e=>e.stopPropagation());
   bar.querySelector('.pres-prev').onclick=()=>presStep(-1);
@@ -11062,7 +11060,7 @@ function endPresentation(){
 
 function exportJSON(){
   const blob=new Blob([JSON.stringify(stripRuntimeFields(map),null,2)],{type:'application/json'});   // no edit token, share room or session state in a file
-  download(blob,(map.title||'mindmap')+'.json'); toast('JSON exported');
+  download(blob,(map.title||'mindmap')+'.json'); toast('JSON 已导出');
 }
 function importJSON(){ importFile(); }   // back-compat alias
 // ---- GitMind (.gmind) import ----------------------------------------------
@@ -11476,7 +11474,7 @@ function parseFrontmatterFields(raw){
 }
 function frontmatterFieldsToHtml(fields){
   const esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  let h = '<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody>';
+  let h = '<table><thead><tr><th>字段</th><th>值</th></tr></thead><tbody>';
   fields.forEach(f=>{ h += '<tr><td>'+esc(f.key)+'</td><td>'+esc(f.value)+'</td></tr>'; });
   h += '</tbody></table>';
   return h;
@@ -12343,12 +12341,12 @@ function exportMermaid(){
   const fenced = '```mermaid\n' + code + '\n```\n';
   if(navigator.clipboard?.writeText){
     navigator.clipboard.writeText(fenced).then(
-      () => toast('Mermaid diagram copied'),
-      () => { download(new Blob([fenced],{type:'text/plain'}), (map.title||'mindmap')+'.mmd.md'); toast('Clipboard blocked - downloaded instead'); }
+      () => toast('Mermaid 图表已复制'),
+      () => { download(new Blob([fenced],{type:'text/plain'}), (map.title||'mindmap')+'.mmd.md'); toast('剪贴板不可用，已改为下载文件'); }
     );
   } else {
     download(new Blob([fenced],{type:'text/plain'}), (map.title||'mindmap')+'.mmd.md');
-    toast('Mermaid diagram downloaded');
+    toast('Mermaid 图表已下载');
   }
 }
 
@@ -12619,8 +12617,8 @@ function showVariableForm(varNames, defaults, mapId, done){
   m.innerHTML = `
     <div class="vf-backdrop"></div>
     <div class="vf-card">
-      <button class="vf-close" aria-label="Close">×</button>
-      <h2>Fill variables</h2>
+      <button class="vf-close" aria-label="关闭">×</button>
+      <h2>填充变量</h2>
       <p class="vf-sub">Found ${varNames.length} placeholder${varNames.length===1?'':'s'} - fill them before exporting the prompt.</p>
       <div class="vf-fields">
         ${varNames.map(name => `
@@ -12630,9 +12628,9 @@ function showVariableForm(varNames, defaults, mapId, done){
           </label>`).join('')}
       </div>
       <div class="vf-actions">
-        <button class="vf-skip">Skip / use raw</button>
-        <button class="vf-cancel">Cancel</button>
-        <button class="vf-go primary">Export</button>
+        <button class="vf-skip">跳过 / 使用原文</button>
+        <button class="vf-cancel">取消</button>
+        <button class="vf-go primary">导出</button>
       </div>
     </div>`;
   document.body.appendChild(m);
@@ -12674,11 +12672,11 @@ function exportAsPrompt(){
     if(navigator.clipboard?.writeText){
       navigator.clipboard.writeText(text).then(
         () => toast(`Prompt copied (${text.length} chars)`),
-        () => { download(new Blob([text],{type:'text/plain'}), (map.title||'prompt')+'.txt'); toast('Clipboard blocked - downloaded instead'); }
+        () => { download(new Blob([text],{type:'text/plain'}), (map.title||'prompt')+'.txt'); toast('剪贴板不可用，已改为下载文件'); }
       );
     } else {
       download(new Blob([text],{type:'text/plain'}), (map.title||'prompt')+'.txt');
-      toast('Prompt downloaded');
+      toast('提示词已下载');
     }
   };
   if(vars.length === 0){
@@ -12697,7 +12695,7 @@ function exportAsPrompt(){
   const allCovered = vars.every(v => (map.vars||{})[v] != null && String((map.vars||{})[v]).trim() !== '');
   if(allCovered){
     finish(defaults);
-    toast('Used saved map variables');
+    toast('已使用保存的导图变量');
     return;
   }
   showVariableForm(vars, defaults, map.id, (values) => {
@@ -12719,10 +12717,10 @@ function showMapVariables(){
     m.innerHTML = `
       <div class="vf-backdrop"></div>
       <div class="vf-card">
-        <button class="vf-close" aria-label="Close">×</button>
-        <h2>Map variables</h2>
-        <p class="vf-sub">No placeholders found yet. Use <code>{{name}}</code> or <code>$\{name}</code> anywhere in your node text, then set their default values here so every prompt export fills them automatically.</p>
-        <div class="vf-actions"><button class="vf-cancel">Close</button></div>
+        <button class="vf-close" aria-label="关闭">×</button>
+        <h2>导图变量</h2>
+        <p class="vf-sub">尚未找到占位符，请使用 <code>{{name}}</code> or <code>\${name}</code> 在节点文本中添加占位符，然后在此设置默认值，导出提示词时将自动填充。</p>
+        <div class="vf-actions"><button class="vf-cancel">关闭</button></div>
       </div>`;
     document.body.appendChild(m);
     m.addEventListener('mousedown', e => e.stopPropagation());
@@ -12735,8 +12733,8 @@ function showMapVariables(){
   m.innerHTML = `
     <div class="vf-backdrop"></div>
     <div class="vf-card">
-      <button class="vf-close" aria-label="Close">×</button>
-      <h2>Map variables</h2>
+      <button class="vf-close" aria-label="关闭">×</button>
+      <h2>导图变量</h2>
       <p class="vf-sub">Set default values for the ${vars.length} placeholder${vars.length===1?'':'s'} in this map. Prompt exports will reuse these without asking - leave one blank to be prompted at export time.</p>
       <div class="vf-fields">
         ${vars.map(name => `
@@ -12746,9 +12744,9 @@ function showMapVariables(){
           </label>`).join('')}
       </div>
       <div class="vf-actions">
-        <button class="vf-clear">Clear all</button>
-        <button class="vf-cancel">Cancel</button>
-        <button class="vf-go primary">Save defaults</button>
+        <button class="vf-clear">全部清除</button>
+        <button class="vf-cancel">取消</button>
+        <button class="vf-go primary">保存默认值</button>
       </div>
     </div>`;
   document.body.appendChild(m);
@@ -12765,7 +12763,7 @@ function showMapVariables(){
     map.vars = out;
     pushHistory(); scheduleSave();
     close();
-    toast('Map variables saved');
+    toast('导图变量已保存');
   };
   m.querySelector('.vf-clear').onclick = () => { m.querySelectorAll('.vf-input').forEach(ta=>{ta.value='';ta.dispatchEvent(new Event('input'));}); };
   m.querySelector('.vf-cancel').onclick = close;
@@ -12788,11 +12786,11 @@ function exportMarkdown(toClipboard, rich){
     if(navigator.clipboard?.writeText){
       navigator.clipboard.writeText(md).then(
         ()=>toast('Copied to clipboard'+scope),
-        ()=>{ download(new Blob([md],{type:'text/markdown'}),(map.title||'mindmap')+'.md'); toast('Clipboard blocked - downloaded instead'); }
+        ()=>{ download(new Blob([md],{type:'text/markdown'}),(map.title||'mindmap')+'.md'); toast('剪贴板不可用，已改为下载文件'); }
       );
     } else {
       download(new Blob([md],{type:'text/markdown'}),(map.title||'mindmap')+'.md');
-      toast('Clipboard unavailable - downloaded');
+      toast('剪贴板不可用，已下载文件');
     }
   } else {
     const name = startId === map.rootId ? map.title : nodeTextPlain(map.nodes[startId]?.text);
@@ -12931,7 +12929,7 @@ function buildStandaloneDocument(o){
     +'</head>\n<body class="standalone-viewer">\n'
     +'<div class="sv-top"><span class="sv-title">'+escapeHtml(title)+'</span></div>\n'
     +(opts.stageHtml||'')+'\n'
-    +'<div class="sv-bar"><button type="button" id="svFit">Fit</button><span>Drag to pan · Scroll or pinch to zoom</span></div>\n'
+    +'<div class="sv-bar"><button type="button" id="svFit">适配</button><span>拖动平移 · 滚轮或双指缩放</span></div>\n'
     +'<script>'+guard(opts.viewerJs,'script')+'</script>\n'
     +'</body>\n</html>';
 }
@@ -13010,7 +13008,7 @@ async function waitForExportImages(rootEl){
   await Promise.all([fonts, ...waits]);
 }
 async function exportStandaloneHTML(){
-  if(!map){ toast('Open a map first'); return; }
+  if(!map){ toast('请先打开导图'); return; }
   const target=map;
   const wasEphemeral=!!target._ephemeral;
   // The export expands every branch, which is a real layout pass. `_ephemeral`
@@ -13038,8 +13036,8 @@ async function exportStandaloneHTML(){
       viewerJs: STANDALONE_VIEWER_JS
     });
     download(new Blob([doc],{type:'text/html'}), (target.title||'mindmap')+'.html');
-    toast('Interactive HTML exported');
-  }catch(e){ console.error(e); toast('Could not export this map as HTML'); }
+    toast('交互式 HTML 已导出');
+  }catch(e){ console.error(e); toast('无法将此导图导出为 HTML'); }
   finally{
     if(changed){
       for(const id in target.nodes) if(before[id]) target.nodes[id].collapsed=true;
@@ -13153,7 +13151,7 @@ function exportDoc(){
   const filename = (map.title||'mindmap')+'.doc';
   const blob = new Blob(['\ufeff', html], {type:'application/msword'});
   download(blob, filename);
-  toast('Word document exported');
+  toast('Word 文档已导出');
 }
 // --- Canvas math rendering (for PNG export) --------------------------------
 // A small layout engine that draws the MathML subset produced by latexToMathML
@@ -14337,14 +14335,14 @@ async function exportPNG(opts){
   try{
     cv.toBlob(b=>{
       // A canvas past the browser's limits encodes to nothing rather than throwing.
-      if(!b){ toast('This map is too large to export as a PNG on this device'); return; }
+      if(!b){ toast('导图过大，无法在本设备导出为 PNG'); return; }
       if(opts.print){ printMapImage(b, W>H); return; }
-      download(b,(map.title||'mindmap')+'.png'); toast('PNG exported');
+      download(b,(map.title||'mindmap')+'.png'); toast('PNG 已导出');
     });
   }catch(e){
     // Only reachable if the canvas got tainted despite the CORS guard above.
     console.warn('PNG export failed:', e.message);
-    toast('Could not export the PNG');
+    toast('无法导出 PNG');
   }
 }
 
@@ -14365,7 +14363,7 @@ function printMapImage(blob, landscape){
     img.onerror=()=>{ undo(); reject(new Error('the map image did not load')); };
     root.appendChild(img);
     img.src=url;
-  })).catch(()=>toast('Could not prepare the map for printing'));
+  })).catch(()=>toast('无法准备打印导图'));
 }
 
 // Print one container on its own through the browser's dialog, which also
@@ -14756,7 +14754,7 @@ $('#zoomSlider')?.addEventListener('input', e=>{ setZoom(parseInt(e.target.value
 function setOverviewCollapsed(collapsed){
   const ov=$('#overview'), t=$('#overviewToggle'); if(!ov) return;
   ov.classList.toggle('collapsed', !!collapsed);
-  if(t) t.title=collapsed?'Expand overview':'Collapse overview';
+  if(t) t.title=collapsed?'展开缩略图':'折叠缩略图';
   try{ localStorage.setItem('mindspark:overviewCollapsed', collapsed?'1':'0'); }catch(e){}
 }
 function isOverviewCollapsed(){ const ov=$('#overview'); return !!(ov && ov.classList.contains('collapsed')); }
@@ -15112,7 +15110,7 @@ function openColorPicker(anchor, initial, opts){
     <div class="cs-sv"><span class="cs-sv-sat"></span><span class="cs-sv-val"></span><i class="cs-dot"></i></div>
     <div class="cs-bar cs-hue"><i class="cs-dot"></i></div>
     <div class="cs-bar cs-alpha"><span class="cs-agrad"></span><i class="cs-dot"></i></div>
-    <input class="cs-text" spellcheck="false" aria-label="Colour value">`;
+    <input class="cs-text" spellcheck="false" aria-label="颜色值">`;
   document.body.appendChild(pop);
   // A modal that hides the map is the wrong shape for choosing a colour FOR the
   // map, so the dialog stops covering it while the picker is open: the backdrop
@@ -15302,7 +15300,7 @@ function attachColorSwatches(ta, onLive){
       // gets no square rather than one peeking out past the box.
       if(x < 0 || y < 0 || y + CS_SIZE > ta.clientHeight || x + CS_SIZE > ta.clientWidth) continue;
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'cs-swatch'; b.title = 'Pick a colour';
+      b.type = 'button'; b.className = 'cs-swatch'; b.title = '选择颜色';
       b.style.left = x+'px'; b.style.top = y+'px';
       const fill = document.createElement('span');
       fill.className = 'cs-fill';
@@ -15345,41 +15343,41 @@ function attachColorSwatches(ta, onLive){
 
 /* ---------- Themes ---------- */
 const THEMES = [
-  {id:'light',           name:'Light',           swatch:['#f4efe6','#ffffff','#e0613a']},
-  {id:'dark',            name:'Dark',            swatch:['#1e1e1e','#2d2d2d','#3794ff']},
-  {id:'light-owl',       name:'Light Owl',       swatch:['#fbfbfb','#ffffff','#2aa298']},
-  {id:'night-owl',       name:'Night Owl',       swatch:['#011627','#0b2942','#7e57c2']},
-  {id:'catppuccin-light', name:'Catppuccin<br>Light', swatch:['#eff1f5','#e6e9ef','#8839ef']},
-  {id:'catppuccin-dark',  name:'Catppuccin<br>Dark',  swatch:['#1e1e2e','#181825','#cba6f7']},
+  {id:'light',           name:'浅色',           swatch:['#f4efe6','#ffffff','#e0613a']},
+  {id:'dark',            name:'深色',            swatch:['#1e1e1e','#2d2d2d','#3794ff']},
+  {id:'light-owl',       name:'浅色猫头鹰',       swatch:['#fbfbfb','#ffffff','#2aa298']},
+  {id:'night-owl',       name:'夜间猫头鹰',       swatch:['#011627','#0b2942','#7e57c2']},
+  {id:'catppuccin-light', name:'Catppuccin<br>浅色', swatch:['#eff1f5','#e6e9ef','#8839ef']},
+  {id:'catppuccin-dark',  name:'Catppuccin<br>深色',  swatch:['#1e1e2e','#181825','#cba6f7']},
   {id:'rose-pine-dawn',  name:'Rosé Pine<br>Dawn',  swatch:['#faf4ed','#fffaf3','#907aa9']},
   {id:'rose-pine-moon',  name:'Rosé Pine<br>Moon',  swatch:['#232136','#393552','#c4a7e7']},
-  {id:'github-light',    name:'GitHub Light',    swatch:['#ffffff','#f6f8fa','#0969da']},
-{id:'github-dark',    name:'GitHub Dark',   swatch:['#0d1117','#161b22','#58a6ff']},
+  {id:'github-light',    name:'GitHub 浅色',    swatch:['#ffffff','#f6f8fa','#0969da']},
+{id:'github-dark',    name:'GitHub 深色',   swatch:['#0d1117','#161b22','#58a6ff']},
   {id:'solarized',       name:'Solarized',       swatch:['#fdf6e3','#eee8d5','#268bd2']},
-  {id:'scholar-parchment', name:'Scholar',       swatch:['#faf8f3','#f1ece1','#0a4d3c']},
-  {id:'paper-ink',       name:'Paper &<br>Ink',  swatch:['#fcfbf7','#f1efe9','#27364b']},
+  {id:'scholar-parchment', name:'学术',       swatch:['#faf8f3','#f1ece1','#0a4d3c']},
+  {id:'paper-ink',       name:'Paper &<br>墨绘',  swatch:['#fcfbf7','#f1efe9','#27364b']},
   {id:'mint-graphite',   name:'Mint<br>Graphite', swatch:['#f7fbf9','#e6f3ee','#0f9f75']},
   {id:'carbon-amber',     name:'Carbon &<br>Amber', swatch:['#121212','#1a1400','#ffb000']},
   {id:'cyber-quantum',    name:'Cyber<br>Quantum', swatch:['#0a101d','#10192c','#00f0ff']},
-  {id:'blueprint',        name:'Blueprint',        swatch:['#005596','#004478','#ffffff']},
+  {id:'blueprint',        name:'蓝图',        swatch:['#005596','#004478','#ffffff']},
   {id:'obsidian',         name:'Obsidian',         swatch:['#000000','#18181b','#ffffff']},
   {id:'swiss-crimson',    name:'Swiss<br>Crimson', swatch:['#f4f4f4','#e6e6e6','#d90429']},
   {id:'nordic-sage',      name:'Nordic<br>Sage',   swatch:['#f3f5f3','#e4eae6','#3b604d']},
   {id:'deep-ocean',       name:'Deep<br>Ocean',    swatch:['#06181d','#0d282e','#10b981']},
   {id:'google-material',  name:'Material<br>You',  swatch:['#1f1f1f','#2d2d2d','#a8c7fa']},
-  {id:'github-modern',    name:'GitHub<br>Modern', swatch:['#22272e','#2d333b','#539bf5']},
+  {id:'github-modern',    name:'GitHub<br>现代', swatch:['#22272e','#2d333b','#539bf5']},
   {id:'sakura-drift',     name:'Sakura<br>Drift',  swatch:['#fff9fa','#ffebf0','#ff758f']},
   {id:'aurora-frost',     name:'Aurora<br>Frost',  swatch:['#0b132b','#1c2541','#70e000']},
-  {id:'espresso',         name:'Espresso',         swatch:['#1a1412','#281e19','#d4a373']},
+  {id:'espresso',         name:'浓缩咖啡',         swatch:['#1a1412','#281e19','#d4a373']},
   {id:'arctic-glass',     name:'Arctic<br>Glass',  swatch:['#f4faff','#e9f5fb','#149bd7']},
   {id:'copper-lab',       name:'Copper<br>Lab',    swatch:['#1b1715','#29201c','#d97745']},
   {id:'forest-night',     name:'Forest<br>Night',  swatch:['#101b17','#172720','#63c174']},
-  {id:'cobalt',           name:'Cobalt',           swatch:['#0b1530','#121f42','#4f8cff']},
-  {id:'lavender-mist',    name:'Lavender',         swatch:['#faf8ff','#f0ebfa','#7956c8']},
+  {id:'cobalt',           name:'钴蓝',           swatch:['#0b1530','#121f42','#4f8cff']},
+  {id:'lavender-mist',    name:'薰衣草',         swatch:['#faf8ff','#f0ebfa','#7956c8']},
   {id:'ruby-night',       name:'Ruby<br>Night',    swatch:['#151314','#24191c','#f43f5e']},
-  {id:'sandstone',        name:'Sandstone',        swatch:['#fbf6ee','#f3e7d4','#b45309']},
+  {id:'sandstone',        name:'砂岩',        swatch:['#fbf6ee','#f3e7d4','#b45309']},
   {id:'electric-indigo',  name:'Electric<br>Indigo', swatch:['#0e0a22','#191238','#8b5cf6']},
-  {id:'teal-paper',       name:'Teal<br>Paper',    swatch:['#f7fcfb','#e6f2f0','#0f766e']},
+  {id:'teal-paper',       name:'Teal<br>纸张',    swatch:['#f7fcfb','#e6f2f0','#0f766e']},
   {id:'steel-orange',     name:'Steel &<br>Orange', swatch:['#171a1d','#23282d','#f97316']},
   {id:'cosmic-rose',      name:'Cosmic<br>Rose',   swatch:['#100c1b','#20142a','#f472b6']},
   {id:'plasma-crimson',   name:'Plasma<br>Crimson', swatch:['#12080c','#1f0e14','#ff2d55']},
@@ -15387,22 +15385,22 @@ const THEMES = [
   {id:'desert-oasis',     name:'Desert<br>Oasis',  swatch:['#fdf6e9','#f5e8d0','#d97706']},
   {id:'ice-crystal',      name:'Ice<br>Crystal',   swatch:['#f0f9ff','#e0f2fe','#0ea5e9']},
   {id:'ember-forge',      name:'Ember<br>Forge',   swatch:['#140e0a','#221610','#ef4444']},
-  {id:'violet-circuit',   name:'Violet<br>Circuit', swatch:['#0f0a1a','#1a1230','#a855f7']},
+  {id:'violet-circuit',   name:'Violet<br>电路', swatch:['#0f0a1a','#1a1230','#a855f7']},
   {id:'moss-stone',       name:'Moss &<br>Stone',  swatch:['#f4f6f0','#e8eedc','#4d7c0f']},
   {id:'twilight-amber',   name:'Twilight<br>Amber', swatch:['#16120c','#241e14','#fbbf24']},
   {id:'ocean-depth',      name:'Ocean<br>Depth',   swatch:['#06141c','#0c1e28','#22d3ee']},
   {id:'charcoal-gold',    name:'Charcoal<br>Gold', swatch:['#121212','#1c1c18','#eab308']},
-  {id:'soft-clay',        name:'Soft<br>Clay',     swatch:['#fbf6f2','#f5e8e0','#c2410c']},
+  {id:'soft-clay',        name:'Soft<br>黏土',     swatch:['#fbf6f2','#f5e8e0','#c2410c']},
   {id:'azure-horizon',    name:'Azure<br>Horizon', swatch:['#0a1420','#121e30','#3b82f6']},
   {id:'jade-temple',      name:'Jade<br>Temple',   swatch:['#0a1612','#12241c','#10b981']},
   {id:'magenta-pulse',    name:'Magenta<br>Pulse', swatch:['#140a16','#221022','#ec4899']},
-  {id:'graphite-terminal', name:'Graphite<br>Terminal', swatch:['#1a1a1a','#242424','#60a5fa']},
-  {id:'honeycomb',        name:'Honeycomb',        swatch:['#fffbeb','#fef3c7','#f59e0b']},
+  {id:'graphite-terminal', name:'Graphite<br>终端', swatch:['#1a1a1a','#242424','#60a5fa']},
+  {id:'honeycomb',        name:'蜂巢',        swatch:['#fffbeb','#fef3c7','#f59e0b']},
   {id:'frosted-pine',     name:'Frosted<br>Pine',  swatch:['#0c1610','#122018','#34d399']},
   {id:'quantum-violet',   name:'Quantum<br>Violet', swatch:['#0e0a18','#18122a','#8b5cf6']},
   {id:'copper-rust',      name:'Copper<br>Rust',   swatch:['#16120e','#241a12','#ea580c']},
   {id:'lunar-silver',     name:'Lunar<br>Silver',  swatch:['#0e1014','#181c22','#94a3b8']},
-  {id:'xmind-light',     name:'XMind<br>Light',  swatch:['#f5f5f5','#ffffff','#e86839']},
+  {id:'xmind-light',     name:'XMind<br>浅色',  swatch:['#f5f5f5','#ffffff','#e86839']},
   {id:'convocation',     name:'Convocation',     swatch:['#fbf7ee','#f3ebd8','#9a6d0b']}
 ];
 // Shown in their own dedicated panel section, not mixed into the regular
@@ -15415,41 +15413,41 @@ const THEMES = [
 // Names are written to complete "I am ___" (the section's own label) -
 // "I am in the Office" / "I am at Coffee Shop" / "I am back to School".
 const LOOKS = [
-  {id:'office',      name:'in the<br>Office',  font:'inherit'},
-  {id:'coffee-shop', name:'at Coffee<br>Shop', font:'"Nunito",sans-serif'},
-  {id:'handwritten', name:'back to<br>School', font:'"Caveat",cursive'},
-  {id:'lab',         name:'in the<br>Lab',     font:'"JetBrains Mono",monospace'},
-  {id:'scientist',   name:'the<br>Scientist',  font:'"Space Mono",monospace'},
-  {id:'architect',   name:'the<br>Architect',  font:'"Space Grotesk",sans-serif'},
-  {id:'psycho',      name:'a<br>Psycho',       font:'"Oswald",system-ui,sans-serif'},
-  {id:'forest',      name:'in the<br>Forest',   font:'"Fredoka",system-ui,sans-serif'},
-  {id:'beach',       name:'at the<br>Beach',    font:'"Oswald",system-ui,sans-serif'},
-  {id:'studio',      name:'in the<br>Studio',   font:'"Fraunces",serif'},
-  {id:'mountain',    name:'on the<br>Mountain',font:'"Roboto Condensed",system-ui,sans-serif'},
-  {id:'desert',      name:'in the<br>Desert',     font:'"Nunito",system-ui,sans-serif'},
+  {id:'office',      name:'办公<br>室',  font:'inherit'},
+  {id:'coffee-shop', name:'咖啡<br>馆', font:'"Nunito",sans-serif'},
+  {id:'handwritten', name:'校园<br>手写', font:'"Caveat",cursive'},
+  {id:'lab',         name:'实验<br>室',     font:'"JetBrains Mono",monospace'},
+  {id:'scientist',   name:'科学<br>家',  font:'"Space Mono",monospace'},
+  {id:'architect',   name:'建筑<br>师',  font:'"Space Grotesk",sans-serif'},
+  {id:'psycho',      name:'个性<br>风格',       font:'"Oswald",system-ui,sans-serif'},
+  {id:'forest',      name:'森林<br>风格',   font:'"Fredoka",system-ui,sans-serif'},
+  {id:'beach',       name:'海滩<br>风格',    font:'"Oswald",system-ui,sans-serif'},
+  {id:'studio',      name:'创意<br>工作室',   font:'"Fraunces",serif'},
+  {id:'mountain',    name:'山间<br>风格',font:'"Roboto Condensed",system-ui,sans-serif'},
+  {id:'desert',      name:'沙漠<br>风格',     font:'"Nunito",system-ui,sans-serif'},
   {id:'groot',       name:'Groot',         font:'"Fredoka",system-ui,sans-serif'},
-  {id:'sailboat',    name:'on a<br>Sailboat',     font:'"Quicksand",sans-serif'},
-  {id:'mathematician', name:'a Math<br>Expert', font:'"Cambria",Cambria,"Cambria Math",Georgia,serif'},
-  {id:'matrix',       name:'in the<br>Matrix',     font:'"Courier New",monospace'},
-  {id:'iitian',       name:'an<br>IITian',    font:'"Anek Latin",system-ui,sans-serif'},
-  {id:'research-scholar', name:'a Research<br>Scholar', font:'"Source Serif 4",Georgia,serif'},
+  {id:'sailboat',    name:'帆船<br>风格',     font:'"Quicksand",sans-serif'},
+  {id:'mathematician', name:'数学<br>专家', font:'"Cambria",Cambria,"Cambria Math",Georgia,serif'},
+  {id:'matrix',       name:'in the<br>矩阵',     font:'"Courier New",monospace'},
+  {id:'iitian',       name:'理工<br>风格',    font:'"Anek Latin",system-ui,sans-serif'},
+  {id:'research-scholar', name:'a Research<br>学术', font:'"Source Serif 4",Georgia,serif'},
 ];
 const MAP_STYLES = [
-  {id:'modern',  name:'Modern',  desc:'Soft cards, curved branches'},
-  {id:'classic', name:'Classic', desc:'Rectangles, right-angle branches'},
-  {id:'bubble',  name:'Bubble',  desc:'Pill cards, thick curves'},
-  {id:'sketch',  name:'Sketch',  desc:'Outlined cards, straight lines'},
-  {id:'dashed',  name:'Dashed',  desc:'Curved branches drawn as dashes'},
-  {id:'minimal', name:'Minimal', desc:'Flat hairline cards, slim branches'},
-  {id:'zigzag',  name:'Zigzag',  desc:'Squared cards, jagged branch lines'},
-  {id:'neon',    name:'Neon',    desc:'Glowing cards, luminous branches'},
-  {id:'circuit', name:'Circuit', desc:'Squared boards, dotted circuits with joint dots'},
-  {id:'blueprint', name:'Blueprint', desc:'Transparent wireframes, double-line drafts'},
-  {id:'clay', name:'Clay', desc:'Inflated clay, soft inset shadows'},
-  {id:'ink', name:'Ink', desc:'Bold comic, heavy ink borders, hard shadow'},
-  {id:'paper', name:'Paper', desc:'Legal pad, margin rule and punch holes'},
-  {id:'terminal', name:'Terminal', desc:'Prompt-style cards, accent underlines'},
-  {id:'organic', name:'Organic', desc:'Tony Buzan style: words on tapering, colour-coded branches'}
+  {id:'modern',  name:'现代',  desc:'柔和卡片、曲线分支'},
+  {id:'classic', name:'经典', desc:'矩形卡片、直角分支'},
+  {id:'bubble',  name:'气泡',  desc:'胶囊卡片、粗曲线'},
+  {id:'sketch',  name:'手绘',  desc:'轮廓卡片、直线分支'},
+  {id:'dashed',  name:'虚线',  desc:'虚线曲线分支'},
+  {id:'minimal', name:'极简', desc:'扁平细边卡片、纤细分支'},
+  {id:'zigzag',  name:'折线',  desc:'方形卡片、折线分支'},
+  {id:'neon',    name:'霓虹',    desc:'发光卡片、发光分支'},
+  {id:'circuit', name:'电路', desc:'方形板卡、点线电路'},
+  {id:'blueprint', name:'蓝图', desc:'透明线框、双线草图'},
+  {id:'clay', name:'黏土', desc:'立体黏土、柔和内阴影'},
+  {id:'ink', name:'墨绘', desc:'粗线漫画、墨色边框、硬阴影'},
+  {id:'paper', name:'纸张', desc:'便笺纸、页边线和装订孔'},
+  {id:'terminal', name:'终端', desc:'提示词卡片、强调下划线'},
+  {id:'organic', name:'有机分支', desc:'托尼·博赞风格：彩色渐细分支与文字'}
 ];
 // Per-style tunables, keyed by style id on the map as map.styleConfig - the
 // same pattern as layoutConfig. Defaults mirror what the CSS and the export
@@ -15959,20 +15957,20 @@ function layoutRunForMap(layout, layoutParams, layoutConfig){
 
 const LAYOUT_ENGINES = ['balanced','right','left','down','up','timeline','stair','radial','grid','matrix','treetable','fishbone'];
 const BUILTIN_LAYOUTS = [
-  {v:1, id:'balanced', name:'Balanced', desc:'Branches split left & right', engine:'balanced'},
-  {v:1, id:'right',    name:'Right',    desc:'All branches grow right',     engine:'right'},
-  {v:1, id:'left',     name:'Left',     desc:'All branches grow left',      engine:'left'},
-  {v:1, id:'down',     name:'Down',     desc:'Org-chart, top to bottom',    engine:'down'},
-  {v:1, id:'timeline', name:'Timeline', desc:'Sequence along an axis, sub-topics alternating',
+  {v:1, id:'balanced', name:'左右平衡', desc:'分支向左右展开', engine:'balanced'},
+  {v:1, id:'right',    name:'向右',    desc:'所有分支向右展开',     engine:'right'},
+  {v:1, id:'left',     name:'向左',     desc:'所有分支向左展开',      engine:'left'},
+  {v:1, id:'down',     name:'向下',     desc:'组织结构图，自上而下',    engine:'down'},
+  {v:1, id:'timeline', name:'时间线', desc:'沿轴排列，子主题交替展开',
         engine:'timeline'},
-  {v:1, id:'up',       name:'Up',       desc:'Inverted org, bottom to top', engine:'up'},
-  {v:1, id:'stair',    name:'Stairs',   desc:'Vertical steps descending', engine:'stair'},
-  {v:1, id:'radial',   name:'Radial',   desc:'Root at the centre, branches on rings', engine:'radial'},
-  {v:1, id:'grid',     name:'Grid',     desc:'Top-level topics as cards, sub-topics as outlines',
+  {v:1, id:'up',       name:'向上',       desc:'反向组织结构，自下而上', engine:'up'},
+  {v:1, id:'stair',    name:'阶梯',   desc:'逐级向下排列', engine:'stair'},
+  {v:1, id:'radial',   name:'放射状',   desc:'中心主题位于中央，分支环形排列', engine:'radial'},
+  {v:1, id:'grid',     name:'网格',     desc:'一级主题为卡片，子主题为大纲',
         engine:'grid'},
-  {v:1, id:'matrix',   name:'Matrix',   desc:'Columns and aligned rows, read like a table', engine:'matrix'},
-  {v:1, id:'treetable', name:'Tree table', desc:'Depth as columns, each block spans its subtree', engine:'treetable'},
-  {v:1, id:'fishbone', name:'Fishbone', desc:'Spine with angled ribs, for cause-and-effect', engine:'fishbone'},
+  {v:1, id:'matrix',   name:'矩阵',   desc:'列和行对齐，类似表格', engine:'matrix'},
+  {v:1, id:'treetable', name:'树状表格', desc:'层级作为列，每块跨越其子树', engine:'treetable'},
+  {v:1, id:'fishbone', name:'鱼骨图', desc:'主轴与斜向分支，用于因果分析', engine:'fishbone'},
 ];
 const CUSTOM_LAYOUTS_KEY = 'mindspark:layouts';
 
@@ -16138,7 +16136,7 @@ function showThemeImportForm(){
     vars: Object.fromEntries(CUSTOM_THEME_VARS.map(k=>[k, (k==='--node-bg' && cur) ? cur.vars[k] : live.getPropertyValue(k).trim()])),
   }, null, 2));
   const {m, dismissOn}=openVarForm(`
-      <h2>Add a theme</h2>
+      <h2>添加主题</h2>
       <div class="vf-hint">A theme is a palette of ${CUSTOM_THEME_VARS.length} colour
         variables, exactly the format of the files in the themes/ folder. Paste
         one in to try it, or click the square beside any colour to pick a new
@@ -16155,11 +16153,11 @@ function showThemeImportForm(){
             ${buildSwatchHTML(t)}<span class="lib-name">${t.name}</span>
           </button>`).join('')}
       </div>
-      ${cur ? `<div class="vf-hint" style="margin-top:10px">Imported theme</div>
-        <div class="li-list"><span class="li-chip">${escapeHtml(cur.name)}<button data-del="1" title="Remove">\u00d7</button></span></div>` : ''}
+      ${cur ? `<div class="vf-hint" style="margin-top:10px">导入的主题</div>
+        <div class="li-list"><span class="li-chip">${escapeHtml(cur.name)}<button data-del="1" title="移除">×</button></span></div>` : ''}
       <div class="vf-actions">
-        <button class="vf-cancel">Cancel</button>
-        <button class="vf-go primary">Import</button>
+        <button class="vf-cancel">取消</button>
+        <button class="vf-go primary">导入</button>
       </div>
   `);
   // Also stop clicks bubbling: the Import button reopens the theme panel, and
@@ -16212,7 +16210,7 @@ function showThemeImportForm(){
     // was just removed back onto :root.
     previewed = false;
     if(document.documentElement.getAttribute('data-theme')==='custom') applyTheme('light');
-    close(); toast('Theme removed');
+    close(); toast('主题已移除');
     try{ $('#themeBtn').click(); }catch(_){}
   };
   dismissOn(close);
@@ -16258,8 +16256,8 @@ function importLibraryTheme(id){
   if(!t) return;
   const vars=themePalette(id, CUSTOM_THEME_VARS);
   const theme=validateCustomTheme({ v:1, id, name:t.name.replace(/<br\s*\/?>/gi,' ').trim(), vars });
-  if(!theme){ toast('Could not import that theme'); return; }
-  if(!saveCustomTheme(theme)){ toast('Could not save - this browser\u2019s storage may be full.'); return; }
+  if(!theme){ toast('无法导入该主题'); return; }
+  if(!saveCustomTheme(theme)){ toast('无法保存，浏览器存储可能已满。'); return; }
   document.querySelectorAll('.var-form').forEach(p=>p.remove());
   toast(`Theme \u201c${theme.name}\u201d imported`);
   applyCustomTheme();
@@ -16785,15 +16783,15 @@ window.addEventListener('ms-fonts-ready', ()=>{
 // switch is class + reparenting: the same DOM nodes are moved between their
 // modern and classic containers, so every listener stays wired.
 const UI_LAYOUTS = [
-  {id:'classic', name:'Classic<br>floating'},
-  {id:'modern',  name:'Modern<br>bars'},
-  {id:'rail',    name:'Side<br>toolbar'},
-  {id:'zen',     name:'Zen<br>write'},
-  {id:'dock',    name:'Bottom<br>dock'},
-  {id:'split',   name:'Split<br>editor'},
-  {id:'minimal', name:'Minimal<br>clean'},
-  {id:'mirror',  name:'Mirror<br>floating'},
-  {id:'outline', name:'Outline<br>dock'}
+  {id:'classic', name:'经典悬浮'},
+  {id:'modern',  name:'现代工具栏'},
+  {id:'rail',    name:'侧边工具栏'},
+  {id:'zen',     name:'专注写作'},
+  {id:'dock',    name:'底部工具栏'},
+  {id:'split',   name:'分栏编辑'},
+  {id:'minimal', name:'简洁布局'},
+  {id:'mirror',  name:'镜像悬浮'},
+  {id:'outline', name:'大纲面板'}
 ];
 // ===== Outline dock - a live tree panel mirroring the map hierarchy =====
 // Only exists in the ui-outline layout; the ▤ button toggles it (body class
@@ -16815,8 +16813,8 @@ function ensureOutlinePane(){
   if(pane) return pane;
   pane=document.createElement('div');
   pane.id='outlinePane';
-  pane.innerHTML=`<div class="ol-head"><span>Outline</span>
-      <button type="button" class="ol-close" title="Hide outline">✕</button></div>
+  pane.innerHTML=`<div class="ol-head"><span>大纲</span>
+      <button type="button" class="ol-close" title="隐藏大纲">✕</button></div>
     <div class="ol-body"></div>`;
   pane.querySelector('.ol-close').onclick=()=>document.body.classList.remove('outline-open');
   pane.addEventListener('click',e=>{
@@ -16939,7 +16937,7 @@ function renderOutline(){
     const hidden=hiddenSet();
     const buf=[];
     const walk=(ids, sub)=>{
-      buf.push(sub?'<ul class="ol-sub" role="group">':'<ul class="ol-tree" role="tree" aria-label="Outline">');
+      buf.push(sub?'<ul class="ol-sub" role="group">':'<ul class="ol-tree" role="tree" aria-label="大纲">');
       for(const id of ids){
         if(hidden.has(id)) continue;
         const n=map.nodes[id];
@@ -17040,9 +17038,9 @@ function renderTabs(){
   _tabs.forEach((t,i)=>{
     const b=document.createElement('button');
     b.className='tab'+(i===_tabActive?' active':'');
-    b.title=t.title||'Untitled';
-    b.innerHTML=`<span class="tab-title"></span>${_tabs.length>1?`<span class="tab-close" title="Close">✕</span>`:''}`;
-    b.querySelector('.tab-title').textContent=t.title||'Untitled';
+    b.title=t.title||'未命名';
+    b.innerHTML=`<span class="tab-title"></span>${_tabs.length>1?`<span class="tab-close" title="关闭">✕</span>`:''}`;
+    b.querySelector('.tab-title').textContent=t.title||'未命名';
     b.addEventListener('click',()=>_activateTab(i));
     const cx=b.querySelector('.tab-close');
     if(cx) cx.addEventListener('click',e=>{ e.stopPropagation(); closeTab(i); });
@@ -17056,7 +17054,7 @@ function openMapInTab(m){
     // loadMap() just fetched this map; the tab holds whatever it had when it was
     // opened. Swap in the fresh copy - unless a save of the tab's own copy is still
     // on the wire, in which case that copy is the newer one.
-    if(ex!==_tabActive && !_saveRunning(_tabs[ex].map)){ _tabs[ex].map=JSON.parse(JSON.stringify(m)); _tabs[ex].title=m.title||'Untitled'; }
+    if(ex!==_tabActive && !_saveRunning(_tabs[ex].map)){ _tabs[ex].map=JSON.parse(JSON.stringify(m)); _tabs[ex].title=m.title||'未命名'; }
     _activateTab(ex); return;
   }
   _tabs.push({key, title:m.title||'Untitled', map: JSON.parse(JSON.stringify(m))});
@@ -17232,7 +17230,7 @@ function applyUiLayout(id){
     brand.insertBefore(newMap, toggleSide);      // back into the brand row
     newMap.textContent='＋';
     topbar.insertBefore(titleEdit, topbar.firstChild);
-    $('#addChild').textContent='＋ Topic';
+    $('#addChild').textContent='＋ 主题';
     document.querySelector('.new-map-row')?.remove();
     topbar.querySelectorAll('.tb-orphan').forEach(g=>g.remove());
     document.getElementById('zenPin')?.remove();   // pin toggle is zen-only
@@ -17258,7 +17256,7 @@ function applyUiLayout(id){
     const grp=sideToggleGroup(topbar, toggleSide);
     grp.after(titleEdit);                            // title sits beside the ☰ group, as upstream
     [$('#userPill'),$('#tokenTotal'),$('#savePill')].forEach(p=>{ if(p) topbar.appendChild(p); });
-    $('#addChild').textContent='＋ Topic';
+    $('#addChild').textContent='＋ 主题';
     // The collapse chevron is hidden in classic, so never start collapsed there.
     overview.classList.remove('collapsed');
     // Sidebar shell (as upstream): brand keeps only the mark + title; the
@@ -17269,10 +17267,10 @@ function applyUiLayout(id){
       nmRow=document.createElement('div'); nmRow.className='new-map-row';
       side.insertBefore(nmRow, document.querySelector('.side-tabs'));
       nmRow.appendChild(newMap);
-      newMap.textContent='＋ New mind map';   // wide label, as upstream
+      newMap.textContent='＋ 新建思维导图';   // wide label, as upstream
       const caret=document.createElement('button'); caret.type='button';
       caret.className='new-map-caret'; caret.id='newMapMenu';
-      caret.title='Start from a template'; caret.textContent='\u25be';
+      caret.title='从模板创建'; caret.textContent='\u25be';
       caret.addEventListener('click',(e)=>{
         e.stopPropagation();
         showTemplatesMenu();
@@ -17312,7 +17310,7 @@ function applyUiLayout(id){
     stage.appendChild(zoomRow);
     stage.appendChild(hint);
     stage.appendChild($('#savePill'));
-    $('#addChild').textContent='＋ Topic';       // horizontal strip keeps the label
+    $('#addChild').textContent='＋ 主题';       // horizontal strip keeps the label
     const grp=sideToggleGroup(topbar, toggleSide);
     grp.after(titleEdit);                        // title beside the ☰ group, as classic
     [$('#userPill'),$('#tokenTotal')].forEach(p=>{ if(p) topbar.appendChild(p); });
@@ -17321,7 +17319,7 @@ function applyUiLayout(id){
     let pin=document.getElementById('zenPin');
     if(!pin){
       pin=document.createElement('button'); pin.type='button'; pin.id='zenPin';
-      pin.className='tb'; pin.title='Pin toolbar (always visible)';
+      pin.className='tb'; pin.title='固定工具栏（始终显示）';
       pin.textContent='\uD83D\uDCCC';   // 📌 round pushpin
       pin.addEventListener('click',()=>setZenPinned(!document.body.classList.contains('zen-pinned')));
     }
@@ -17329,7 +17327,7 @@ function applyUiLayout(id){
     const _pinned=document.body.classList.contains('zen-pinned');
     pin.classList.toggle('on',_pinned);
     pin.textContent='\uD83D\uDCCC';   // 📌 pinned and unpinned - .on distinguishes
-    pin.title=_pinned?'Unpin toolbar':'Pin toolbar (always visible)';
+    pin.title=_pinned?'Unpin toolbar':'固定工具栏（始终显示）';
     overview.classList.remove('collapsed');
     const nmRow=document.querySelector('.new-map-row');
     if(nmRow){ nmRow.remove(); brand.appendChild(newMap); newMap.textContent='＋'; }
@@ -17401,7 +17399,7 @@ function ensureMinimalMenu(){
   if(!btn){
     btn=document.createElement('button');
     btn.type='button'; btn.id='minimalMenuBtn'; btn.className='minimal-menu-btn';
-    btn.title='Menu';
+    btn.title='菜单';
     btn.innerHTML='<svg viewBox="0 0 64 64"><defs><radialGradient id="minMenuGrad" cx="30%" cy="25%"><stop offset="0%" stop-color="#ff8a5b"/><stop offset="100%" stop-color="#e0613a"/></radialGradient></defs><rect x="4" y="4" width="56" height="56" rx="14" fill="url(#minMenuGrad)"/><path d="M32 14 L36.5 27.5 L50 32 L36.5 36.5 L32 50 L27.5 36.5 L14 32 L27.5 27.5 Z" fill="#fff" opacity=".95"/></svg>';
   }
   topbar.insertBefore(btn, topbar.firstChild);   // logo stays beside the map title (restoreShell re-inserts the title first)
@@ -17414,9 +17412,9 @@ function ensureMinimalMenu(){
   const BOT_SVG='<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M11 2h2v3h4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h4zM7 7a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zm2 3a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm6 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM1 10h2v4H1zm20 0h2v4h-2z"/></svg>';
   const BUG_SVG='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 2a8 8 0 1 1-8 8 8 8 0 0 1 8-8zm-1 4h2v6h-2zm0 8h2v2h-2z"/></svg>';
   menu.innerHTML=
-    '<button type="button" class="mm-item mm-has-sub" data-sub="minimalMapsSub"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3L3 5.5V21l6-2.5 6 2.5 6-2.5V3l-6 2.5L9 3zm0 2.2l6 2.4v11.2l-6-2.4V5.2z"/></svg></span><span class="mm-lbl">Maps</span><span class="mm-caret">▸</span></button>'+
-    '<button type="button" class="mm-item mm-has-sub" data-sub="minimalTplSub"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg></span><span class="mm-lbl">Templates</span><span class="mm-caret">▸</span></button>'+
-    '<button type="button" class="mm-item mm-has-sub" data-sub="minimalGhSub"><span class="mm-ic">'+GH_SVG+'</span><span class="mm-lbl">Open source</span><span class="mm-caret">▸</span></button>';
+    '<button type="button" class="mm-item mm-has-sub" data-sub="minimalMapsSub"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3L3 5.5V21l6-2.5 6 2.5 6-2.5V3l-6 2.5L9 3zm0 2.2l6 2.4v11.2l-6-2.4V5.2z"/></svg></span><span class="mm-lbl">导图</span><span class="mm-caret">▸</span></button>'+
+    '<button type="button" class="mm-item mm-has-sub" data-sub="minimalTplSub"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z"/></svg></span><span class="mm-lbl">模板</span><span class="mm-caret">▸</span></button>'+
+    '<button type="button" class="mm-item mm-has-sub" data-sub="minimalGhSub"><span class="mm-ic">'+GH_SVG+'</span><span class="mm-lbl">开源</span><span class="mm-caret">▸</span></button>';
   document.body.appendChild(menu);
   // Cascade panels live on <body> - NOT inside the animated menu - so their
   // fixed positioning stays relative to the viewport (a transformed ancestor
@@ -17542,14 +17540,14 @@ function minimalSubPlacement(rect, subW, subH, vw, vh, menuLeft, menuRight){
       el.innerHTML='<span class="mm-ic"><span class="dot" style="background:'+escapeHtml(safeColor(item.color)||'#e0613a')+'"></span></span><span class="mm-lbl">'+escapeHtml(item.title||'Untitled')+'</span>'+(item.pinned?'<span class="mm-pin">📌</span>':'');
       panel.appendChild(el);
     };
-    if(!idx.length) panel.innerHTML='<div class="mm-empty">No maps yet</div>';
+    if(!idx.length) panel.innerHTML='<div class="mm-empty">暂无导图</div>';
     else idx.forEach(m=>add({...m, active: map && m.id===map.id}));
     const _byMe=_sharedByMeStore(), _withMe=_sharedStore();
     const _seen=new Set(); const _unified=[];
     _byMe.forEach(x=>{ const room=x.room||x.id; if(!room||_seen.has(room)) return; _seen.add(room); _unified.push({room,token:x.token,title:x.title,color:x.color}); });
     _withMe.forEach(x=>{ const room=x.id; if(!room||_seen.has(room)) return; _seen.add(room); _unified.push({room,token:x.token,title:x.title,color:x.color}); });
     if(_unified.length){
-      const hdr=document.createElement('div'); hdr.className='map-group-label'; hdr.textContent='Shared maps';
+      const hdr=document.createElement('div'); hdr.className='map-group-label'; hdr.textContent='共享导图';
       panel.appendChild(hdr);
       _unified.sort((a,b)=>(b.addedAt||0)-(a.addedAt||0)).forEach(sm=>add({...sm, room:sm.room, token:sm.token, title:sm.title||'Shared map'}));
     }
@@ -17568,14 +17566,14 @@ function minimalSubPlacement(rect, subW, subH, vw, vh, menuLeft, menuRight){
       el.innerHTML='<span class="mm-ic" style="color:'+escapeHtml(c.color||'')+'">'+escapeHtml(c.icon||'✦')+'</span><span class="mm-lbl">'+escapeHtml(c.label)+'</span><span class="mm-caret">▸</span>';
       panel.appendChild(el);
     }
-    if(!any) panel.innerHTML='<div class="mm-empty">No templates</div>';
+    if(!any) panel.innerHTML='<div class="mm-empty">暂无模板</div>';
   };
   const renderTplCat=panel=>{
     const c=TEMPLATE_CATEGORIES.find(c=>c.id===panel.dataset.cat)||{label:'Templates',color:'#8c5da7'};
     panel.innerHTML='';
     const hdr=document.createElement('div'); hdr.className='map-group-label'; hdr.textContent=c.label; panel.appendChild(hdr);
     const entries=Object.entries(TEMPLATES).filter(([,t])=>(t.group||'prompt')===c.id);
-    if(!entries.length){ panel.innerHTML='<div class="mm-empty">No templates</div>'; return; }
+    if(!entries.length){ panel.innerHTML='<div class="mm-empty">暂无模板</div>'; return; }
     entries.forEach(([id,t])=>{
       const el=document.createElement('button');
       el.type='button'; el.className='mm-item'; el.dataset.tpl=id;
@@ -17587,8 +17585,8 @@ function minimalSubPlacement(rect, subW, subH, vw, vh, menuLeft, menuRight){
   const ghSub=makeSub('minimalGhSub',
     '<a class="mm-item" data-ref="ghRepoLink"><span class="mm-ic">'+GH_SVG+'</span><span class="mm-lbl">GitHub</span></a>'+
     '<a class="mm-item" data-ref="gptLink"><span class="mm-ic">'+BOT_SVG+'</span><span class="mm-lbl">MindSpark for ChatGPT</span></a>'+
-    '<a class="mm-item" data-ref="memoryStudioLink"><span class="mm-ic">'+BRAIN_SVG+'</span><span class="mm-lbl">Mapped it? Now memorize it</span></a>'+
-    '<a class="mm-item" data-ref="ghIssueLink"><span class="mm-ic">'+BUG_SVG+'</span><span class="mm-lbl">Report bug</span></a>');
+    '<a class="mm-item" data-ref="memoryStudioLink"><span class="mm-ic">'+BRAIN_SVG+'</span><span class="mm-lbl">制作导图后，试试记忆练习</span></a>'+
+    '<a class="mm-item" data-ref="ghIssueLink"><span class="mm-ic">'+BUG_SVG+'</span><span class="mm-lbl">反馈问题</span></a>');
   ghSub.addEventListener('click',e=>{
     const it=e.target.closest('.mm-item'); if(!it) return;
     const l=document.getElementById(it.dataset.ref);
@@ -18070,8 +18068,8 @@ $('#themeBtn').onclick=(e)=>{
   themePanel.className='theme-panel theme-panel-large';
   themePanel.innerHTML = `
     <div class="tp-section">
-      <div class="tp-label">Colour theme
-        <button class="tp-cog" data-cog="theme" title="Colour theme settings (JSON)">\u2699</button>
+      <div class="tp-label">配色主题
+        <button class="tp-cog" data-cog="theme" title="配色主题设置 (JSON)">⚙</button>
       </div>
       <div class="tp-grid tp-scroll-row tp-scroll-2rows">
         ${themeTilesOrdered.map(tile=>
@@ -18081,8 +18079,8 @@ $('#themeBtn').onclick=(e)=>{
           </button>`
           : tile.add ? `
           <button class="theme-opt add-theme-opt" data-cat="addtheme"
-            title="Add a theme from the themes/ folder">
-            <span class="add-theme-icon">+</span><span class="theme-name">Add theme</span>
+            title="从 themes/ 目录添加主题">
+            <span class="add-theme-icon">+</span><span class="theme-name">添加主题</span>
           </button>`
           : tile.spacer ? `<span aria-hidden="true"></span>`
           : `
@@ -18092,8 +18090,8 @@ $('#themeBtn').onclick=(e)=>{
       </div>
     </div>
     <div class="tp-section tp-section-special">
-      <div class="tp-label">I am
-        <button class="tp-cog" data-cog="look" title="Look settings (JSON)">\u2699</button>
+      <div class="tp-label">界面风格
+        <button class="tp-cog" data-cog="look" title="外观设置 (JSON)">⚙</button>
       </div>
       <div class="tp-grid tp-scroll-row">
         ${LOOKS.map(l=>`
@@ -18103,8 +18101,8 @@ $('#themeBtn').onclick=(e)=>{
       </div>
     </div>
     <div class="tp-section">
-      <div class="tp-label">Map style
-        <button class="tp-cog" data-cog="style" title="Map style settings (JSON)">\u2699</button>
+      <div class="tp-label">导图样式
+        <button class="tp-cog" data-cog="style" title="导图样式设置 (JSON)">⚙</button>
       </div>
       <div class="tp-grid tp-scroll-row">
         ${MAP_STYLES.map(s=>`
@@ -18114,8 +18112,8 @@ $('#themeBtn').onclick=(e)=>{
       </div>
     </div>
     <div class="tp-section">
-      <div class="tp-label">Map layout
-        <button class="tp-cog" data-cog="layout" title="Map layout settings (JSON)">\u2699</button>
+      <div class="tp-label">导图布局
+        <button class="tp-cog" data-cog="layout" title="导图布局设置 (JSON)">⚙</button>
       </div>
       <div class="tp-grid tp-scroll-row">
         ${allLayouts().map(l=>`
@@ -18125,7 +18123,7 @@ $('#themeBtn').onclick=(e)=>{
       </div>
     </div>
     <div class="tp-section">
-      <div class="tp-label">App layout <span class="tp-hint">shell of bars, sidebar & status bar</span></div>
+      <div class="tp-label">应用布局 <span class="tp-hint">工具栏、侧边栏与状态栏布局</span></div>
       <div class="tp-grid tp-scroll-row">
         ${UI_LAYOUTS.map(l=>`
           <button class="theme-opt${l.id===curUi?' active':''}" data-cat="ui" data-id="${l.id}">
@@ -18134,9 +18132,9 @@ $('#themeBtn').onclick=(e)=>{
       </div>
     </div>
     <div class="tp-section">
-      <div class="tp-label">Display size <span class="tp-hint">scales the whole interface</span></div>
+      <div class="tp-label">界面大小 <span class="tp-hint">缩放整个界面</span></div>
       <div class="tp-scale">
-        <button class="scale-opt${isUiScaleAuto()?' active':''}" data-scale="auto">Auto</button>
+        <button class="scale-opt${isUiScaleAuto()?' active':''}" data-scale="auto">自动</button>
         ${[80,90,100,110,125].map(p=>`
           <button class="scale-opt${(!isUiScaleAuto() && p===Math.round(getUiScale()*100))?' active':''}" data-scale="${p}">${p}%</button>`).join('')}
       </div>
@@ -18323,24 +18321,24 @@ function showDonateModal(){
   m.innerHTML = `
     <div class="donate-backdrop"></div>
     <div class="donate-card">
-      <button class="donate-close" aria-label="Close">×</button>
+      <button class="donate-close" aria-label="关闭">×</button>
       <div class="donate-head">
         <div class="donate-icon">♥</div>
-        <h2>Support MindSpark</h2>
-        <p>MindSpark is free and open source. If it's useful to you, a small contribution helps keep it that way.</p>
+        <h2>支持 MindSpark</h2>
+        <p>MindSpark 免费开源。如果它对你有帮助，欢迎支持项目发展。</p>
       </div>
       ${configured ? `
         <div class="donate-amounts">
-          <div class="donate-label">Pick an amount</div>
+          <div class="donate-label">选择金额</div>
           <div class="donate-amount-row">
             ${DONATE_AMOUNTS.map(a=>`<button class="donate-amt" data-amt="${a}">$${a}</button>`).join('')}
             <div class="donate-custom">
-              <span>$</span><input type="number" id="donateCustomAmt" min="1" placeholder="other" />
+              <span>$</span><input type="number" id="donateCustomAmt" min="1" placeholder="其他" />
             </div>
           </div>
         </div>
         <div class="donate-providers">
-          <div class="donate-label">Donate via</div>
+          <div class="donate-label">捐赠方式</div>
           ${providers.map(p=>`
             <button class="donate-provider" data-k="${p.k}" style="--p-color:${p.color};--p-ink:${inkOn(p.color)}">
               <span class="dp-icon">${p.icon}</span>
@@ -18350,12 +18348,12 @@ function showDonateModal(){
         </div>
       ` : `
         <div class="donate-empty">
-          <p><b>Donations aren't configured yet.</b></p>
-          <p class="small">If you're the host of this MindSpark instance, open <code>public/app.js</code>, scroll to <code>DONATE_CONFIG</code>, and add your Buy Me a Coffee / Ko-fi / PayPal / UPI links. The button will go live the next time you redeploy.</p>
+          <p><b>尚未配置捐赠。</b></p>
+          <p class="small">若你是此 MindSpark 实例的维护者，请打开 <code>public/app.js</code>，找到 <code>DONATE_CONFIG</code>，添加你的捐赠链接。重新部署后生效。</p>
         </div>
       `}
       <div class="donate-foot">
-        <a href="#" id="shareLink">↗ Share MindSpark</a>
+        <a href="#" id="shareLink">↗ 分享 MindSpark</a>
       </div>
     </div>`;
   document.body.appendChild(m);
@@ -18391,7 +18389,7 @@ function showDonateModal(){
     e.preventDefault();
     const url = location.origin + location.pathname;
     if(navigator.share) navigator.share({title:'MindSpark', text:'A free, open mind-mapping app', url}).catch(()=>{});
-    else { navigator.clipboard?.writeText(url); toast('Link copied'); }
+    else { navigator.clipboard?.writeText(url); toast('链接已复制'); }
   });
   document.addEventListener('keydown', function esc(e){
     if(isComposingKey(e)) return;
@@ -18410,11 +18408,11 @@ function toggleFocusMode(){
       exit = document.createElement('button');
       exit.id = 'focusExit'; exit.className = 'focus-exit';
       exit.innerHTML = '⛶ Exit focus';
-      exit.title = 'Exit focus mode (Esc)';
+      exit.title = '退出专注模式 (Esc)';
       exit.onclick = toggleFocusMode;
       document.body.appendChild(exit);
     }
-    toast('Focus mode - Esc to exit');
+    toast('专注模式 - 按 Esc 退出');
   } else {
     exit?.remove();
   }
@@ -18460,16 +18458,16 @@ function enterDeck(){
   bar.innerHTML=`<span class="deck-title"></span>
     <span class="deck-pos"></span>
     <span class="deck-nav">
-      <button type="button" id="deckPrev" title="Previous (←)">◀</button>
-      <button type="button" id="deckNext" title="Next (→)">▶</button>
-      <button type="button" id="deckExit" title="Exit (Esc)">✕</button>
+      <button type="button" id="deckPrev" title="上一步 (←)">◀</button>
+      <button type="button" id="deckNext" title="下一步 (→)">▶</button>
+      <button type="button" id="deckExit" title="退出 (Esc)">✕</button>
     </span>`;
   bar.querySelector('#deckPrev').onclick=()=>deckStep(-1);
   bar.querySelector('#deckNext').onclick=()=>deckStep(1);
   bar.querySelector('#deckExit').onclick=exitDeck;
   document.body.appendChild(bar);
   deckGo(0);
-  toast('Presentation - ← → to move, Esc to exit');
+  toast('演示模式 - ← → 切换，Esc 退出');
 }
 function exitDeck(){
   if(!_deck) return;
@@ -18534,7 +18532,7 @@ function setZenPinned(on){
   document.body.classList.toggle('zen-pinned', !!on);
   try{ localStorage.setItem('mindspark:zenPinned', on?'1':'0'); }catch(e){}
   const pin=document.getElementById('zenPin');
-  if(pin){ pin.classList.toggle('on', !!on); pin.title=on?'Unpin toolbar':'Pin toolbar (always visible)'; }
+  if(pin){ pin.classList.toggle('on', !!on); pin.title=on?'取消固定工具栏':'固定工具栏（始终显示）'; }
 }
 // ===== Preferences - everything this browser remembers, in one place =====
 // Per-browser state was reachable only from wherever it was set: look and
@@ -18562,47 +18560,47 @@ function setZenPinned(on){
 // A row matches one exact `key`, every key under a `prefix`, or a `re`.
 const PREFS = [
   // Appearance - the choices the palette panel and the chrome remember
-  { key:'mindspark:theme',             kind:'pref',      section:'Appearance', label:'Colour theme',      show:v=>v||'light (default)' },
-  { key:'mindspark:look',              kind:'pref',      section:'Appearance', label:'"I am" look',       show:v=>v||'office (default)' },
-  { key:'mindspark:uiLayout',          kind:'pref',      section:'Appearance', label:'Interface layout',  show:v=>v||'modern (default)' },
-  { key:'mindspark:uiScale',           kind:'pref',      section:'Appearance', label:'Interface scale',   show:v=>v ? Math.round(parseFloat(v)*100)+'%' : 'auto' },
-  { key:'mindspark:sideW',             kind:'pref',      section:'Appearance', label:'Sidebar width',     show:v=>v||'default' },
-  { key:'mindspark:overviewCollapsed', kind:'pref',      section:'Appearance', label:'Minimap',           show:v=>v==='1' ? 'collapsed' : 'open' },
-  { key:'mindspark:zenPinned',         kind:'pref',      section:'Appearance', label:'Zen toolbar',       show:v=>v==='1' ? 'pinned' : 'auto-hide' },
-  { key:'mindspark:tabs',              kind:'pref',      section:'Appearance', label:'Tabbed workspace',  show:v=>v==='1' ? 'on' : 'off' },
-  { key:'mindspark:folderFolds',       kind:'pref',      section:'Appearance', label:'Folded folders',    show:v=>{ try{ const a=JSON.parse(v); return Array.isArray(a)&&a.length ? a.length+' folded' : '(none)'; }catch(e){ return '(unreadable)'; } } },
-  { key:'mindspark:linkFavicons',      kind:'pref',      section:'Appearance', label:'Link favicons',     show:v=>v==='1' ? 'on' : 'off (default)' },
-  { key:'mindspark:prefs:folds',       kind:'pref',      section:'Appearance', label:'Preferences card folds', show:v=>{ try{ return Object.entries(JSON.parse(v)).map(([k,o])=>k+(o?' open':' closed')).join(', '); }catch(e){ return '(unreadable)'; } } },
-  { key:'mindspark:sidebarContent',    kind:'pref',      section:'Appearance', label:'Sidebar content',  show:v=>{ if(v==='none') return 'off'; if(v==='quote') return 'Quote only'; if(v==='word') return 'Word only'; return 'Random (default)'; } },
+  { key:'mindspark:theme',             kind:'pref',      section:'外观', label:'配色主题',      show:v=>v||'light (default)' },
+  { key:'mindspark:look',              kind:'pref',      section:'外观', label:'界面风格',       show:v=>v||'office (default)' },
+  { key:'mindspark:uiLayout',          kind:'pref',      section:'外观', label:'界面布局',  show:v=>v||'modern (default)' },
+  { key:'mindspark:uiScale',           kind:'pref',      section:'外观', label:'界面缩放',   show:v=>v ? Math.round(parseFloat(v)*100)+'%' : 'auto' },
+  { key:'mindspark:sideW',             kind:'pref',      section:'外观', label:'侧边栏宽度',     show:v=>v||'default' },
+  { key:'mindspark:overviewCollapsed', kind:'pref',      section:'外观', label:'缩略图',           show:v=>v==='1' ? 'collapsed' : 'open' },
+  { key:'mindspark:zenPinned',         kind:'pref',      section:'外观', label:'极简工具栏',       show:v=>v==='1' ? 'pinned' : 'auto-hide' },
+  { key:'mindspark:tabs',              kind:'pref',      section:'外观', label:'多标签工作区',  show:v=>v==='1' ? 'on' : 'off' },
+  { key:'mindspark:folderFolds',       kind:'pref',      section:'外观', label:'折叠的文件夹',    show:v=>{ try{ const a=JSON.parse(v); return Array.isArray(a)&&a.length ? a.length+' folded' : '(none)'; }catch(e){ return '(unreadable)'; } } },
+  { key:'mindspark:linkFavicons',      kind:'pref',      section:'外观', label:'链接网站图标',     show:v=>v==='1' ? 'on' : 'off (default)' },
+  { key:'mindspark:prefs:folds',       kind:'pref',      section:'外观', label:'偏好设置折叠状态', show:v=>{ try{ return Object.entries(JSON.parse(v)).map(([k,o])=>k+(o?' open':' closed')).join(', '); }catch(e){ return '(unreadable)'; } } },
+  { key:'mindspark:sidebarContent',    kind:'pref',      section:'外观', label:'侧边栏内容',  show:v=>{ if(v==='none') return 'off'; if(v==='quote') return '仅名言'; if(v==='word') return '仅单词'; return 'Random (default)'; } },
   // Account - where maps are saved, and the credentials that get there
-  { key:'mindspark:forge',             kind:'session',   section:'Account',    label:'Git host',          show:v=>v||'(not signed in)' },
-  { key:'mindspark:forge:instance',    kind:'session',   section:'Account',    label:'Instance',          show:v=>v||'' },
-  { key:'mindspark:forge:repo',        kind:'session',   section:'Account',    label:'Repository',        show:v=>v||'' },
-  { re:/^mindspark:[a-z]+:token$/,     kind:'secret',    section:'Account',    label:'Sign-in token' },
-  { re:/^mindspark:[a-z]+:refresh$/,   kind:'secret',    section:'Account',    label:'Refresh token' },
-  { re:/^mindspark:[a-z]+:clients$/,   kind:'pref',      section:'Account',    label:'OAuth client ids',  show:v=>{ try{ return Object.keys(JSON.parse(v)).length+' instance(s)'; }catch(e){ return '(unreadable)'; } } },
+  { key:'mindspark:forge',             kind:'session',   section:'账号',    label:'Git 托管平台',          show:v=>v||'（未登录）' },
+  { key:'mindspark:forge:instance',    kind:'session',   section:'账号',    label:'实例',          show:v=>v||'' },
+  { key:'mindspark:forge:repo',        kind:'session',   section:'账号',    label:'仓库',        show:v=>v||'' },
+  { re:/^mindspark:[a-z]+:token$/,     kind:'secret',    section:'账号',    label:'登录令牌' },
+  { re:/^mindspark:[a-z]+:refresh$/,   kind:'secret',    section:'账号',    label:'刷新令牌' },
+  { re:/^mindspark:[a-z]+:clients$/,   kind:'pref',      section:'账号',    label:'OAuth 客户端 ID',  show:v=>{ try{ return Object.keys(JSON.parse(v)).length+' instance(s)'; }catch(e){ return '(unreadable)'; } } },
   // AI - "Run with API" in the Build Prompt panel
-  { key:'mindspark:llm:provider',      kind:'pref',      section:'AI',         label:'Provider',          show:v=>v||'anthropic (default)' },
-  { prefix:'mindspark:llm:model:',     kind:'pref',      section:'AI',         label:'Model',             show:(v,k)=>k.slice('mindspark:llm:model:'.length)+': '+v },
-  { prefix:'mindspark:llm:key:',       kind:'secret',    section:'AI',         label:'API key' },
-  { key:'mindspark:llm:task',          kind:'pref',      section:'AI',         label:'Last task',         show:v=>v ? (v.length>60 ? v.slice(0,60)+'…' : v) : '' },
-  { key:'mindspark:llm:prompts',       kind:'content',   section:'AI',         label:'Saved task presets', show:v=>{ try{ return bpNormalizePrompts(JSON.parse(v)).map(p=>p.label).join(', '); }catch(e){ return '(unreadable)'; } } },
-  { key:'mindspark:llm:providers',     kind:'content',   section:'AI',         label:'Custom providers',   show:v=>{ try{ return JSON.parse(v).map(p=>p.label).join(', '); }catch(e){ return '(unreadable)'; } } },
+  { key:'mindspark:llm:provider',      kind:'pref',      section:'AI',         label:'服务商',          show:v=>v||'anthropic (default)' },
+  { prefix:'mindspark:llm:model:',     kind:'pref',      section:'AI',         label:'模型',             show:(v,k)=>k.slice('mindspark:llm:model:'.length)+': '+v },
+  { prefix:'mindspark:llm:key:',       kind:'secret',    section:'AI',         label:'API 密钥' },
+  { key:'mindspark:llm:task',          kind:'pref',      section:'AI',         label:'上次任务',         show:v=>v ? (v.length>60 ? v.slice(0,60)+'…' : v) : '' },
+  { key:'mindspark:llm:prompts',       kind:'content',   section:'AI',         label:'已保存任务预设', show:v=>{ try{ return bpNormalizePrompts(JSON.parse(v)).map(p=>p.label).join(', '); }catch(e){ return '(unreadable)'; } } },
+  { key:'mindspark:llm:providers',     kind:'content',   section:'AI',         label:'自定义服务商',   show:v=>{ try{ return JSON.parse(v).map(p=>p.label).join(', '); }catch(e){ return '(unreadable)'; } } },
   // Sharing
-  { key:'mindspark:sharedMaps',        kind:'pref',      section:'Sharing',    label:'Shared with me',    show:v=>{ try{ return JSON.parse(v).length+' link(s)'; }catch(e){ return '(unreadable)'; } } },
-  { key:'mindspark:sharedByMe',        kind:'pref',      section:'Sharing',    label:'Shared by me',      show:v=>{ try{ return JSON.parse(v).length+' map(s)'; }catch(e){ return '(unreadable)'; } } },
+  { key:'mindspark:sharedMaps',        kind:'pref',      section:'分享',    label:'与我共享的',    show:v=>{ try{ return JSON.parse(v).length+' link(s)'; }catch(e){ return '(unreadable)'; } } },
+  { key:'mindspark:sharedByMe',        kind:'pref',      section:'分享',    label:'我分享的',      show:v=>{ try{ return JSON.parse(v).length+' map(s)'; }catch(e){ return '(unreadable)'; } } },
   // My content
-  { key:'mindspark:custom-theme',      kind:'content',   section:'My content', label:'Custom theme',      show:v=>{ try{ return JSON.parse(v).name; }catch(e){ return '(unreadable)'; } } },
-  { key:'mindspark:layouts',           kind:'content',   section:'My content', label:'Custom layouts',    show:v=>{ try{ return JSON.parse(v).map(l=>l.name).join(', '); }catch(e){ return '(unreadable)'; } } },
-  { key:'mindspark:userTemplates',     kind:'content',   section:'My content', label:'Saved templates',   show:v=>{ try{ return JSON.parse(v).map(t=>t.name).join(', '); }catch(e){ return '(unreadable)'; } } },
+  { key:'mindspark:custom-theme',      kind:'content',   section:'我的内容', label:'自定义主题',      show:v=>{ try{ return JSON.parse(v).name; }catch(e){ return '(unreadable)'; } } },
+  { key:'mindspark:layouts',           kind:'content',   section:'我的内容', label:'自定义布局',    show:v=>{ try{ return JSON.parse(v).map(l=>l.name).join(', '); }catch(e){ return '(unreadable)'; } } },
+  { key:'mindspark:userTemplates',     kind:'content',   section:'我的内容', label:'已保存模板',   show:v=>{ try{ return JSON.parse(v).map(t=>t.name).join(', '); }catch(e){ return '(unreadable)'; } } },
   // Caches - never edited, only counted; "Clear everything" removes them
-  { prefix:'mindspark:backup:',        kind:'cache',     section:'Storage',    label:'Local map backups' },
-  { key:'mindspark:backupMeta',        kind:'cache',     section:'Storage',    label:'Local map backup ages' },
-  { prefix:'mindspark:view:',          kind:'cache',     section:'Storage',    label:'Remembered camera positions' },
-  { prefix:'mindspark:vars:',          kind:'cache',     section:'Storage',    label:'Prompt variable values' },
-  { prefix:'mindspark:gh-stars:',      kind:'cache',     section:'Storage',    label:'GitHub star counts' },
-  { key:'mindspark:demoSeeded',        kind:'cache',     section:'Storage',    label:'Demo map seeded' },
-  { key:'mindspark:bp:geom',           kind:'cache',     section:'Storage',    label:'Build Prompt panel position' },
+  { prefix:'mindspark:backup:',        kind:'cache',     section:'本地存储',    label:'导图本地备份' },
+  { key:'mindspark:backupMeta',        kind:'cache',     section:'本地存储',    label:'导图备份时间' },
+  { prefix:'mindspark:view:',          kind:'cache',     section:'本地存储',    label:'已记忆视图位置' },
+  { prefix:'mindspark:vars:',          kind:'cache',     section:'本地存储',    label:'提示词变量值' },
+  { prefix:'mindspark:gh-stars:',      kind:'cache',     section:'本地存储',    label:'GitHub 星标数' },
+  { key:'mindspark:demoSeeded',        kind:'cache',     section:'本地存储',    label:'已初始化示例导图' },
+  { key:'mindspark:bp:geom',           kind:'cache',     section:'本地存储',    label:'提示词面板位置' },
   // Transient - a nonce between opening a popup and its return
   { key:'mindspark:oauth:state',       kind:'transient' },
   { key:'mindspark:forge:oauthstate',  kind:'transient' },
@@ -18701,15 +18699,14 @@ function removePrefs(kinds){
 }
 function showPreferences(){
   const {m, dismissOn}=openVarForm(`
-      <h2>Preferences</h2>
-      <p class="vf-sub">Everything MindSpark remembers in this browser. Your maps are not here - they live in
-        your repository (or the local server) and are never touched by anything on this card.</p>
+      <h2>偏好设置</h2>
+      <p class="vf-sub">此处管理 MindSpark 在当前浏览器中保存的信息。导图存储在你的仓库（或本地服务器）中，本页面的操作不会修改仓库内的导图。</p>
       <div class="pf-body"></div>
       <div class="vf-actions pf-actions">
-        <button class="vf-clear pf-reset" title="Forget your choices - theme, look, layout, scale, AI provider - but keep your sign-in, your content and local backups">Reset preferences</button>
-        <button class="pf-import">Import…</button>
-        <button class="pf-export">Export</button>
-        <button class="vf-cancel primary">Done</button>
+        <button class="vf-clear pf-reset" title="重置主题、外观、布局、缩放和 AI 服务商，但保留登录状态、内容及本地备份">重置偏好设置</button>
+        <button class="pf-import">导入…</button>
+        <button class="pf-export">导出</button>
+        <button class="vf-cancel primary">完成</button>
       </div>
   `);
   const body=m.querySelector('.pf-body');
@@ -18773,143 +18770,143 @@ function showPreferences(){
     // Storage first: the one thing nothing else in the app shows.
     const all=[]; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && k.startsWith('mindspark:')) all.push([k, localStorage.getItem(k)||'']); } }catch(e){}
     const used=prefsBytes(all);
-    const st=section('storage','Storage');
+    const st=section('storage','本地存储');
     const meter=el('div','pf-meter'); const bar=el('div','pf-meter-bar'); bar.style.width=Math.min(100, 100*used/PREFS_QUOTA).toFixed(1)+'%';
     if(used>PREFS_QUOTA*0.8){ bar.classList.add('warn'); forced.add('storage'); }
     meter.appendChild(bar); st.appendChild(meter);
-    row(st, 'Used', prefsFormatBytes(used)+' of about '+prefsFormatBytes(PREFS_QUOTA)+' ('+all.length+' entries)');
+    row(st, '已用容量', prefsFormatBytes(used)+' / 约 '+prefsFormatBytes(PREFS_QUOTA)+' ('+all.length+' 项)');
     const backups=prefsEntries(prefsRowFor('mindspark:backup:x'));
     digest('storage', prefsFormatBytes(used)+' used \u00b7 '+backups.length+' backup'+(backups.length===1?'':'s'));
-    row(st, 'Local map backups', backups.length+' map(s), '+prefsFormatBytes(prefsBytes(backups)),
-      backups.length ? button('Clear backups', 'Backups are copies of maps already saved to your repository, kept for offline reads. Safe to clear.', ()=>{
+    row(st, '导图本地备份', backups.length+' 张导图，'+prefsFormatBytes(prefsBytes(backups)),
+      backups.length ? button('清理备份', '备份是已保存至仓库的导图副本，用于离线读取。确认同步后可清理。', ()=>{
         if(!confirm('Clear '+backups.length+' local backup(s)? Your maps stay in your repository.')) return;
         for(const [k] of backups){ try{ localStorage.removeItem(k); }catch(e){} }
-        render(); toast('Local backups cleared');
+        render(); toast('本地备份已清理');
       }) : null);
     // Account
-    const ac=section('account','Account');
-    if(MODE==='server'){ row(ac, 'Storage', 'local server (SQLite) - no sign-in'); digest('account', 'local server'); }
+    const ac=section('account','账号');
+    if(MODE==='server'){ row(ac, '本地存储', '本地服务器 (SQLite) - 无需登录'); digest('account', 'local server'); }
     else {
       const user=(typeof CloudStore!=='undefined' && CloudStore.user) ? (CloudStore.user.login||CloudStore.user.username||'') : '';
-      digest('account', user ? user+' on '+forgeName() : 'not signed in');
+      digest('account', user ? user+' · '+forgeName() : '未登录');
       if(typeof CloudStore!=='undefined' && CloudStore.sessionExpired) forced.add('account');
       const forge=localStorage.getItem('mindspark:forge')||'';
-      row(ac, 'Signed in as', user ? user+' on '+forgeName() : '(not signed in)',
-        user ? button('Sign out', null, ()=>{ if(confirm('Sign out of MindSpark? Your maps stay safely in your '+forgeName()+' repo.')){ CloudStore.logout(); location.reload(); } }) : null);
-      const inst=localStorage.getItem('mindspark:forge:instance'); if(inst) row(ac, 'Instance', inst);
+      row(ac, '当前账号', user ? user+' · '+forgeName() : '（未登录）',
+        user ? button('退出登录', null, ()=>{ if(confirm('退出 MindSpark 登录？导图仍保存在你的 '+forgeName()+' 仓库中。')){ CloudStore.logout(); location.reload(); } }) : null);
+      const inst=localStorage.getItem('mindspark:forge:instance'); if(inst) row(ac, '实例', inst);
       const repo=localStorage.getItem('mindspark:forge:repo');
-      if(forge) row(ac, 'Repository', repoLink() || (repo||DEFAULT_REPO));
+      if(forge) row(ac, '仓库', repoLink() || (repo||DEFAULT_REPO));
       const tok=prefsEntries(prefsRowFor('mindspark:x:token')).length, ref=prefsEntries(prefsRowFor('mindspark:x:refresh')).length;
-      row(ac, 'Credentials', tok ? 'sign-in token stored'+(ref ? ' (with refresh token)' : '') : 'none stored');
+      row(ac, '登录凭证', tok ? '已保存登录令牌'+(ref ? ' （含刷新令牌）' : '') : '未保存');
     }
     // AI
-    const ai=section('ai','AI (Run with API)');
+    const ai=section('ai','AI（通过 API 运行）');
     const prov=localStorage.getItem('mindspark:llm:provider')||'anthropic';
     let keysStored=0;
     for(const [id,cfg] of Object.entries(llmProviders())){
       let key=''; try{ key=localStorage.getItem('mindspark:llm:key:'+id)||''; }catch(e){}
       if(key) keysStored++;
       const acts=el('span','pf-acts');
-      if(key) acts.appendChild(button('Forget key', 'Remove this provider\u2019s API key from this browser', ()=>{ try{ localStorage.removeItem('mindspark:llm:key:'+id); }catch(e){} render(); toast('Key for '+cfg.label+' removed'); }));
-      if(cfg.custom) acts.appendChild(button('Remove', 'Remove this provider, its key and its remembered model', ()=>{
-        if(!confirm('Remove the provider "'+cfg.label+'"?')) return;
+      if(key) acts.appendChild(button('清除密钥', '从当前浏览器移除此服务商的 API 密钥', ()=>{ try{ localStorage.removeItem('mindspark:llm:key:'+id); }catch(e){} render(); toast('已清除 '+cfg.label+' 的密钥'); }));
+      if(cfg.custom) acts.appendChild(button('移除', '移除此服务商及其密钥和已记忆模型', ()=>{
+        if(!confirm('移除服务商“'+cfg.label+'”？')) return;
         saveLlmProviders(loadLlmProviders().filter(p=>p.id!==id));
         try{ localStorage.removeItem('mindspark:llm:key:'+id); localStorage.removeItem('mindspark:llm:model:'+id); if(localStorage.getItem('mindspark:llm:provider')===id) localStorage.removeItem('mindspark:llm:provider'); }catch(e){}
         render();
       }));
-      const status=(cfg.needsKey ? (key ? 'key stored' : 'no key') : (key ? 'key stored (optional)' : 'no key needed'))+' \u00b7 model: '+(llmModelFor(id)||'(none set)')+(cfg.custom ? ' \u00b7 '+cfg.url.replace(/^https?:\/\//,'').split('/')[0] : '');
-      row(ai, cfg.label+(id===prov?' (current)':''), status, acts.childNodes.length ? acts : null);
+      const status=(cfg.needsKey ? (key ? '已保存密钥' : '无密钥') : (key ? '已保存密钥（可选）' : '无需密钥'))+' · 模型：'+(llmModelFor(id)||'（未设置）')+(cfg.custom ? ' \u00b7 '+cfg.url.replace(/^https?:\/\//,'').split('/')[0] : '');
+      row(ai, cfg.label+(id===prov?' （当前）':''), status, acts.childNodes.length ? acts : null);
     }
     // Add a provider: label, URL, wire shape, default model, whether it wants a
     // key. The id is made from the label; the validator is the same one an
     // imported file goes through, so the form cannot store what a file could not.
     const addWrap=el('div','pf-addprov');
-    const addBtn=button('Add provider\u2026', 'Any OpenAI-compatible endpoint (Ollama, LM Studio, vLLM, Mistral, Together, a gateway) or an Anthropic-compatible one', ()=>{ addBtn.hidden=true; form.hidden=false; form.querySelector('input').focus(); });
+    const addBtn=button('添加服务商…', '支持 OpenAI 兼容或 Anthropic 兼容接口（Ollama、LM Studio、vLLM 等）', ()=>{ addBtn.hidden=true; form.hidden=false; form.querySelector('input').focus(); });
     const form=el('div','pf-addprov-form'); form.hidden=true;
     const field=(ph, type='text')=>{ const i=el('input'); i.type=type; i.placeholder=ph; i.className='pf-in'; i.setAttribute('aria-label', ph); return i; };
-    const fLabel=field('Name, e.g. Ollama (laptop)'), fUrl=field('Endpoint URL, e.g. http://localhost:11434/v1/chat/completions'), fModel=field('Default model, e.g. llama3.1');
+    const fLabel=field('名称，例如 Ollama（笔记本）'), fUrl=field('接口地址，例如 http://localhost:11434/v1/chat/completions'), fModel=field('默认模型，例如 llama3.1');
     const fShape=el('select','pf-select'); for(const [v,t] of [['openai','OpenAI-compatible (chat/completions)'],['anthropic','Anthropic-compatible (messages)']]){ const o=el('option',null,t); o.value=v; fShape.appendChild(o); }
     const fKey=el('label','pf-check'); const fKeyIn=el('input'); fKeyIn.type='checkbox'; fKeyIn.checked=true; fKey.appendChild(fKeyIn); fKey.appendChild(document.createTextNode(' Needs an API key'));
-    const fAdd=button('Add', null, ()=>{
-      const label=fLabel.value.trim(); if(!label){ toast('Give the provider a name'); fLabel.focus(); return; }
+    const fAdd=button('添加', null, ()=>{
+      const label=fLabel.value.trim(); if(!label){ toast('请输入服务商名称'); fLabel.focus(); return; }
       let id=label.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,28)||'provider';
       const taken=new Set(Object.keys(llmProviders())); let base=id, n=2; while(taken.has(id)) id=base+'-'+(n++);
       const list=loadLlmProviders().concat([{ id, label, url:fUrl.value.trim(), shape:fShape.value, defaultModel:fModel.value.trim(), needsKey:fKeyIn.checked }]);
-      if(validateLlmProviders(list).length!==list.length){ toast('Check the URL: https://, or http:// on localhost or a private network'); fUrl.focus(); return; }
-      if(!saveLlmProviders(list)){ toast('Could not save - storage is blocked or full'); return; }
-      if(!cspAllowsInstance(fUrl.value.trim())) toast('Added. Its origin also has to be allowed in this deployment\u2019s Content-Security-Policy before it can be called.');
+      if(validateLlmProviders(list).length!==list.length){ toast('请检查 URL：使用 https://，或本机/私有网络的 http://'); fUrl.focus(); return; }
+      if(!saveLlmProviders(list)){ toast('无法保存，存储被阻止或已满'); return; }
+      if(!cspAllowsInstance(fUrl.value.trim())) toast('已添加。调用前还需要将服务商源地址加入部署的内容安全策略（CSP）。');
       render();
     });
-    const fCancel=button('Cancel', null, ()=>{ form.hidden=true; addBtn.hidden=false; });
+    const fCancel=button('取消', null, ()=>{ form.hidden=true; addBtn.hidden=false; });
     for(const x of [fLabel, fUrl, fShape, fModel, fKey]) form.appendChild(x);
     const fActs=el('div','pf-acts'); fActs.appendChild(fAdd); fActs.appendChild(fCancel); form.appendChild(fActs);
     addWrap.appendChild(addBtn); addWrap.appendChild(form); ai.appendChild(addWrap);
     const presets=bpLoadPrompts();
-    digest('ai', (keysStored ? keysStored+' key'+(keysStored===1?'':'s')+' stored' : 'no keys stored')+' \u00b7 '+prov+(presets.length ? ' \u00b7 '+presets.length+' preset'+(presets.length===1?'':'s') : ''));
+    digest('ai', (keysStored ? keysStored+' key'+(keysStored===1?'':'s')+' stored' : '未保存密钥')+' \u00b7 '+prov+(presets.length ? ' \u00b7 '+presets.length+' preset'+(presets.length===1?'':'s') : ''));
     // Task presets: the built-in five are code and always there; the user's own
     // are listed here with a delete each and an add form, the same data the
     // "+ Save" button in Build Prompt writes.
-    const pr=row(ai, 'Task presets', presets.length ? '' : 'built-ins only (Summarize, Expand, Rewrite, Outline, Review)');
+    const pr=row(ai, '任务预设', presets.length ? '' : '仅内置（总结、扩展、改写、大纲、审阅）');
     for(const p of presets){
       const chip=el('span','pf-chip',p.label); chip.title=p.task;
-      const x=button('\u00d7', 'Delete this preset', ()=>{ bpSavePrompts(bpLoadPrompts().filter(q=>q.task!==p.task)); render(); });
+      const x=button('\u00d7', '删除此预设', ()=>{ bpSavePrompts(bpLoadPrompts().filter(q=>q.task!==p.task)); render(); });
       x.className='pf-chip-x'; chip.appendChild(x); pr.querySelector('.pf-value').appendChild(chip);
     }
     const addPre=el('div','pf-addprov');
-    const preBtn=button('Add preset\u2026', 'A named instruction that appears as a chip in Build Prompt', ()=>{ preBtn.hidden=true; preForm.hidden=false; preForm.querySelector('input').focus(); });
+    const preBtn=button('添加预设…', '在提示词构建器中显示的自定义指令', ()=>{ preBtn.hidden=true; preForm.hidden=false; preForm.querySelector('input').focus(); });
     const preForm=el('div','pf-addprov-form'); preForm.hidden=true;
-    const pLabel=el('input'); pLabel.type='text'; pLabel.className='pf-in'; pLabel.placeholder='Name, e.g. Translate'; pLabel.setAttribute('aria-label','Preset name');
-    const pTask=el('textarea'); pTask.className='pf-in'; pTask.rows=2; pTask.placeholder='Instruction, e.g. Translate the following branch into Hindi:'; pTask.setAttribute('aria-label','Preset instruction');
-    const pAdd=button('Add', null, ()=>{
+    const pLabel=el('input'); pLabel.type='text'; pLabel.className='pf-in'; pLabel.placeholder='名称，例如 翻译'; pLabel.setAttribute('aria-label','预设名称');
+    const pTask=el('textarea'); pTask.className='pf-in'; pTask.rows=2; pTask.placeholder='指令，例如：将以下分支翻译成中文：'; pTask.setAttribute('aria-label','预设指令');
+    const pAdd=button('添加', null, ()=>{
       const label=pLabel.value.trim(), task=pTask.value.trim();
-      if(!task){ toast('Enter the instruction'); pTask.focus(); return; }
+      if(!task){ toast('请输入指令'); pTask.focus(); return; }
       const list=bpLoadPrompts();
-      if(list.some(q=>q.task===task) || BP_TASKS.some(b=>b.task===task)){ toast('That instruction is already a preset'); return; }
+      if(list.some(q=>q.task===task) || BP_TASKS.some(b=>b.task===task)){ toast('该指令已存在于预设中'); return; }
       if(list.length>=BP_PRESET_LIMIT){ toast(BP_PRESET_LIMIT+' presets is the limit - delete one first'); return; }
-      if(!bpSavePrompts(list.concat([{ label, task }]))){ toast('Could not save - storage is blocked or full'); return; }
+      if(!bpSavePrompts(list.concat([{ label, task }]))){ toast('无法保存，存储被阻止或已满'); return; }
       render();
     });
-    const pCancel=button('Cancel', null, ()=>{ preForm.hidden=true; preBtn.hidden=false; });
+    const pCancel=button('取消', null, ()=>{ preForm.hidden=true; preBtn.hidden=false; });
     preForm.appendChild(pLabel); preForm.appendChild(pTask);
     const pActs=el('div','pf-acts'); pActs.appendChild(pAdd); pActs.appendChild(pCancel); preForm.appendChild(pActs);
     addPre.appendChild(preBtn); addPre.appendChild(preForm); ai.appendChild(addPre);
     // Sharing
     const shared=_sharedStore(), byMe=_sharedByMeStore();
     if(shared.length || byMe.length){
-      const sh=section('sharing','Sharing');
+      const sh=section('sharing','分享');
       digest('sharing', shared.length+' with me \u00b7 '+byMe.length+' by me');
-      row(sh, 'Shared with me', shared.length+' link(s)');
-      row(sh, 'Shared by me', byMe.length+' map(s)', button('Forget all', 'Forgets the links in this browser. The shared maps themselves are untouched.', ()=>{
-        if(!confirm('Forget every shared link in this browser? Anyone who has the links can still open them.')) return;
+      row(sh, '与我共享的', shared.length+' link(s)');
+      row(sh, '我分享的', byMe.length+' map(s)', button('全部清除', '清除当前浏览器保存的链接，不影响共享导图本身。', ()=>{
+        if(!confirm('清除当前浏览器的所有共享链接？持有链接的人仍可访问。')) return;
         _saveSharedStore([]); _saveSharedByMeStore([]); render(); try{ refreshList(); }catch(e){}
       }));
     }
     // My content
-    const ct=section('content','My content');
+    const ct=section('content','我的内容');
     const theme=loadCustomTheme();
-    row(ct, 'Custom theme', theme ? theme.name : 'none', theme ? button('Remove', null, ()=>{
-      if(!confirm('Remove the custom theme "'+theme.name+'"?')) return;
+    row(ct, '自定义主题', theme ? theme.name : '无', theme ? button('移除', null, ()=>{
+      if(!confirm('移除自定义主题“'+theme.name+'”？')) return;
       saveCustomTheme(null); if((document.documentElement.getAttribute('data-theme')||'')==='custom') applyTheme('light'); render();
     }) : null);
     const layouts=loadCustomLayouts();
-    const lr=row(ct, 'Custom layouts', layouts.length ? '' : 'none');
+    const lr=row(ct, '自定义布局', layouts.length ? '' : '无');
     for(const l of layouts){
       const chip=el('span','pf-chip',l.name);
-      const x=button('×', 'Delete this layout', ()=>{ saveCustomLayouts(loadCustomLayouts().filter(o=>o.id!==l.id)); render(); });
+      const x=button('×', '删除此布局', ()=>{ saveCustomLayouts(loadCustomLayouts().filter(o=>o.id!==l.id)); render(); });
       x.className='pf-chip-x'; chip.appendChild(x); lr.querySelector('.pf-value').appendChild(chip);
     }
     const tpls=userTemplateList();
     digest('content', (theme||layouts.length||tpls.length)
       ? [theme?'1 theme':'', layouts.length?layouts.length+' layout'+(layouts.length===1?'':'s'):'', tpls.length?tpls.length+' template'+(tpls.length===1?'':'s'):''].filter(Boolean).join(', ')
       : 'none');
-    const tr=row(ct, 'Saved templates', tpls.length ? '' : 'none');
+    const tr=row(ct, '已保存模板', tpls.length ? '' : '无');
     for(const t of tpls){
       const chip=el('span','pf-chip',t.name);
-      const x=button('×', 'Delete this template', ()=>{ deleteUserTemplate(t.id); render(); });
+      const x=button('×', '删除此模板', ()=>{ deleteUserTemplate(t.id); render(); });
       x.className='pf-chip-x'; chip.appendChild(x); tr.querySelector('.pf-value').appendChild(chip);
     }
     // Appearance - editable, through the same apply functions the panel uses
-    const ap=section('appearance','Appearance');
+    const ap=section('appearance','外观');
     const themeOpts=THEMES.map(t=>({id:t.id, name:plainName(t.name)}));
     const custom=loadCustomTheme(); if(custom) themeOpts.push({id:'custom', name:custom.name+' (custom)'});
     {
@@ -18917,9 +18914,9 @@ function showPreferences(){
       const nameOf=(list,id)=>{ const o=list.find(x=>x.id===id); return o ? plainName(o.name) : id; };
       digest('appearance', nameOf(themeOpts,tId)+' \u00b7 '+nameOf(LOOKS,lId)+' \u00b7 '+nameOf(UI_LAYOUTS,uId)+' \u00b7 '+Math.round(getUiScale()*100)+'%'+(isUiScaleAuto()?' auto':''));
     }
-    row(ap, 'Colour theme', select(themeOpts, (document.documentElement.getAttribute('data-theme')||'light'), applyTheme));
-    row(ap, '"I am" look', select(LOOKS.map(l=>({id:l.id, name:plainName(l.name)})), (document.documentElement.getAttribute('data-look')||'office'), applyLook));
-    row(ap, 'Interface layout', select(UI_LAYOUTS.map(l=>({id:l.id, name:plainName(l.name)})), (localStorage.getItem('mindspark:uiLayout')||'modern'), applyUiLayout));
+    row(ap, '配色主题', select(themeOpts, (document.documentElement.getAttribute('data-theme')||'light'), applyTheme));
+    row(ap, '界面风格', select(LOOKS.map(l=>({id:l.id, name:plainName(l.name)})), (document.documentElement.getAttribute('data-look')||'office'), applyLook));
+    row(ap, '界面布局', select(UI_LAYOUTS.map(l=>({id:l.id, name:plainName(l.name)})), (localStorage.getItem('mindspark:uiLayout')||'modern'), applyUiLayout));
     // Scale: a slider for a fixed value, or Auto (fits the window; the default).
     const sc=el('span','pf-scale');
     const rng=el('input'); rng.type='range'; rng.min='50'; rng.max='200'; rng.step='5'; rng.value=String(Math.round(getUiScale()*100));
@@ -18927,21 +18924,21 @@ function showPreferences(){
     rng.oninput=()=>{ pct.textContent=rng.value+'%'; };
     rng.onchange=()=>{ setUiScale(parseInt(rng.value,10)/100); render(); };
     sc.appendChild(rng); sc.appendChild(pct);
-    sc.appendChild(check('Auto', isUiScaleAuto(), on=>{ if(on) setUiScaleAuto(); else setUiScale(getUiScale()); }));
-    row(ap, 'Interface scale', sc);
-    row(ap, 'Sidebar width', localStorage.getItem('mindspark:sideW')||'default', localStorage.getItem('mindspark:sideW') ? button('Reset', 'Back to the default width on the next load', ()=>{ try{ localStorage.removeItem('mindspark:sideW'); }catch(e){} render(); }) : null);
-    row(ap, 'Minimap', check('Collapsed', isOverviewCollapsed(), setOverviewCollapsed));
-    row(ap, 'Zen toolbar', check('Pinned (always visible in the Zen layout)', document.body.classList.contains('zen-pinned'), setZenPinned));
-    row(ap, 'Tabbed workspace', check('On', tabsEnabled, setTabsEnabled));
-    row(ap, 'Link favicons', check('Show (fetched from icons.duckduckgo.com, which learns each link\u2019s host)', linkFaviconsEnabled(), setLinkFavicons));
-    const sidebarContent=select([{id:'random',name:'Random (quote or word)'}, {id:'quote',name:'Quote only'}, {id:'word',name:'Word only'}, {id:'none',name:'Don\'t show'}], (()=>{ try{ return localStorage.getItem('mindspark:sidebarContent')||'random'; }catch(e){ return 'random'; } })(), v=>{ try{ localStorage.setItem('mindspark:sidebarContent',v); }catch(e){} render(); const wrap=$('#qotd'); if(v==='none'){ if(wrap) wrap.hidden=true; } else { if(wrap){ wrap.hidden=false; loadQotd(); } } });
-    row(ap, 'Sidebar content', sidebarContent);
+    sc.appendChild(check('自动', isUiScaleAuto(), on=>{ if(on) setUiScaleAuto(); else setUiScale(getUiScale()); }));
+    row(ap, '界面缩放', sc);
+    row(ap, '侧边栏宽度', localStorage.getItem('mindspark:sideW')||'默认', localStorage.getItem('mindspark:sideW') ? button('重置', '下次加载时恢复默认宽度', ()=>{ try{ localStorage.removeItem('mindspark:sideW'); }catch(e){} render(); }) : null);
+    row(ap, '缩略图', check('已折叠', isOverviewCollapsed(), setOverviewCollapsed));
+    row(ap, '极简工具栏', check('固定（极简布局中始终显示）', document.body.classList.contains('zen-pinned'), setZenPinned));
+    row(ap, '多标签工作区', check('启用', tabsEnabled, setTabsEnabled));
+    row(ap, '链接网站图标', check('显示（从 icons.duckduckgo.com 获取，会向其提供链接的域名）', linkFaviconsEnabled(), setLinkFavicons));
+    const sidebarContent=select([{id:'random',name:'随机（名言或单词）'}, {id:'quote',name:'仅名言'}, {id:'word',name:'仅单词'}, {id:'none',name:'不显示'}], (()=>{ try{ return localStorage.getItem('mindspark:sidebarContent')||'random'; }catch(e){ return 'random'; } })(), v=>{ try{ localStorage.setItem('mindspark:sidebarContent',v); }catch(e){} render(); const wrap=$('#qotd'); if(v==='none'){ if(wrap) wrap.hidden=true; } else { if(wrap){ wrap.hidden=false; loadQotd(); } } });
+    row(ap, '侧边栏内容', sidebarContent);
     // The nuclear option, last and unstyled as primary.
-    const dz=section('everything','Everything');
-    digest('everything', 'start over');
-    row(dz, 'Forget all of it', 'sign-in, choices, content, backups - back to a first visit',
-      button('Clear everything', null, ()=>{
-        if(!confirm('Clear everything MindSpark stored in this browser and reload? You will be signed out. Nothing in your repository is affected.')) return;
+    const dz=section('everything','全部数据');
+    digest('everything', '重新开始');
+    row(dz, '清除所有本地信息', '登录、设置、内容、备份 - 恢复初次访问状态',
+      button('清除全部', null, ()=>{
+        if(!confirm('清除 MindSpark 在当前浏览器中的所有信息并重新加载？你将退出登录，仓库内的数据不受影响。')) return;
         for(const [k] of all){ try{ localStorage.removeItem(k); }catch(e){} }
         try{ sessionStorage.removeItem('mindspark:pendingImport'); }catch(e){}
         location.reload();
@@ -18950,13 +18947,13 @@ function showPreferences(){
   };
   render();
   m.querySelector('.pf-reset').onclick=()=>{
-    if(!confirm('Reset your preferences (theme, look, layout, scale, AI provider and model, sharing lists) and reload? Sign-in, saved content and backups are kept.')) return;
+    if(!confirm('重置偏好设置（主题、外观、布局、缩放、AI 服务商与模型、分享列表）并重新加载？登录状态、已保存内容及备份将保留。')) return;
     removePrefs(['pref']); location.reload();
   };
   m.querySelector('.pf-export').onclick=()=>{
     const data={ app:'mindspark', v:2, exported:new Date().toISOString(), prefs:prefsExportable() };   // v2: JSON-valued settings as real JSON
     download(new Blob([JSON.stringify(data, null, 2)],{type:'application/json'}), 'mindspark-preferences.json');
-    toast('Preferences exported (no credentials included)');
+    toast('偏好设置已导出（不含登录凭证）');
   };
   m.querySelector('.pf-import').onclick=()=>{
     const inp=document.createElement('input'); inp.type='file'; inp.accept='.json,application/json';
@@ -18964,8 +18961,8 @@ function showPreferences(){
       const f=inp.files[0]; if(!f) return;
       let parsed=null; try{ parsed=prefsImportable(JSON.parse(await f.text())); }catch(e){}
       const n=parsed ? Object.keys(parsed).length : 0;
-      if(!n){ toast('That file holds no MindSpark preferences'); return; }
-      if(!confirm('Apply '+n+' setting(s) from '+f.name+' and reload?')) return;
+      if(!n){ toast('此文件不含 MindSpark 偏好设置'); return; }
+      if(!confirm('应用 '+n+' setting(s) from '+f.name+' and reload?')) return;
       let failed=0;
       for(const [k,v] of Object.entries(parsed)){ try{ localStorage.setItem(k,v); }catch(e){ failed++; } }
       if(failed){ toast(failed+' setting(s) could not be saved - storage may be full'); return; }
@@ -18983,30 +18980,30 @@ function showKeyboardHelp(){
   const m = document.createElement('div');
   m.className = 'kb-help';
   const shortcuts = [
-    ['Building the map',[
-      ['Tab',            'Add a child node'],
-      ['Enter',          'Add a sibling node'],
-      ['F2 / double-click', 'Edit the selected node'],
-      ['Delete',         'Remove the selected node'],
-      ['Space',          'Collapse / expand'],
-      ['L',              'Cross-link to another node'],
-      ['drag',           'Move node (subtree follows)'],
-      ['drag onto node', 'Re-parent under that node'],
+    ['构建导图',[
+      ['Tab',            '添加子主题'],
+      ['Enter',          '添加同级主题'],
+      ['F2 / 双击', '编辑选中的节点'],
+      ['删除',         '删除选中的节点'],
+      ['Space',          '折叠 / 展开'],
+      ['L',              '连接到另一节点'],
+      ['拖动',           '移动节点（子树随动）'],
+      ['拖至节点上', '将其移动到该节点下'],
     ]],
-    ['Navigation',[
-      ['↑ ↓ ← →',        'Move selection between nodes'],
-      ['scroll',         'Zoom canvas (mouse) / two-finger pinch (touch)'],
-      ['drag canvas',    'Pan the map'],
+    ['导航',[
+      ['↑ ↓ ← →',        '在节点之间移动选择'],
+      ['滚轮',         '缩放画布（滚轮）/ 双指缩放（触屏）'],
+      ['拖动画布',    '平移导图'],
     ]],
-    ['Editing text',[
-      ['Ctrl/⌘ + B / I / U', 'Bold / italic / underline the selection'],
-      ['select + UL/OL btn', 'Make each selected line a bullet'],
-      ['Shift + Enter',  'Newline within the node text'],
-      ['Esc',            'Cancel an edit / close a popup'],
+    ['编辑文字',[
+      ['Ctrl/⌘ + B / I / U', '选中文字加粗 / 斜体 / 下划线'],
+      ['选中 + 列表按钮', '将每行选中文字转为列表项'],
+      ['Shift + Enter',  '节点内换行'],
+      ['Esc',            '取消编辑 / 关闭弹窗'],
     ]],
-    ['History',[
-      ['Ctrl/⌘ + Z',     'Undo'],
-      ['Ctrl/⌘ + Shift + Z',  'Redo'],
+    ['历史记录',[
+      ['Ctrl/⌘ + Z',     '撤销'],
+      ['Ctrl/⌘ + Shift + Z',  '重做'],
     ]]
   ];
   const renderTable = group => `
@@ -19015,10 +19012,10 @@ function showKeyboardHelp(){
   m.innerHTML = `
     <div class="kb-backdrop"></div>
     <div class="kb-card">
-      <button class="kb-close" aria-label="Close">×</button>
-      <h2>Keyboard shortcuts</h2>
+      <button class="kb-close" aria-label="关闭">×</button>
+      <h2>键盘快捷键</h2>
       <div class="kb-grid">${shortcuts.map(renderTable).join('')}</div>
-      <p class="kb-foot">Press <kbd>?</kbd> any time to open this list.</p>
+      <p class="kb-foot">按下 <kbd>?</kbd> 可随时打开此列表。</p>
     </div>`;
   document.body.appendChild(m);
   const close=()=>m.remove();
@@ -19106,17 +19103,17 @@ function showUpiQrView(modal){
   // Save the original innerHTML so we can restore it via the back button
   if(!card.dataset.originalHTML) card.dataset.originalHTML = card.innerHTML;
   card.innerHTML = `
-    <button class="donate-close" aria-label="Close">×</button>
-    <button class="donate-back" aria-label="Back">← Back</button>
+    <button class="donate-close" aria-label="关闭">×</button>
+    <button class="donate-back" aria-label="返回">← 返回</button>
     <div class="qr-view">
-      <h2>Scan to pay via UPI</h2>
-      <p class="qr-sub">Open any UPI app (Google Pay, PhonePe, Paytm, BHIM) and scan the code below.</p>
+      <h2>扫描 UPI 付款</h2>
+      <p class="qr-sub">使用 UPI 应用扫描下方二维码。</p>
       <div class="qr-frame">
         <img class="qr-image" src="${DONATE_CONFIG.upiQr}" alt="UPI QR code"/>
       </div>
       ${DONATE_CONFIG.upiNote ? `<div class="qr-note">${escapeHtml(DONATE_CONFIG.upiNote)}</div>` : ''}
-      ${DONATE_CONFIG.upi ? `<a class="qr-deeplink" href="${DONATE_CONFIG.upi}">Or tap to open in your UPI app →</a>` : ''}
-      <p class="qr-foot">Thank you for supporting MindSpark 💛</p>
+      ${DONATE_CONFIG.upi ? `<a class="qr-deeplink" href="${DONATE_CONFIG.upi}">或点击在 UPI 应用中打开 →</a>` : ''}
+      <p class="qr-foot">感谢你支持 MindSpark 💛</p>
     </div>`;
   card.querySelector('.donate-close').onclick = () => modal.remove();
   card.querySelector('.donate-back').onclick  = () => {
@@ -19228,7 +19225,7 @@ function showSharedPill(editable){
   // Someone with more access than the link gives (a named editor, say) gets it by signing in.
   pill.classList.toggle('signed-out', signedOut());
   const si=$('#sharedSignIn'); if(si) si.onclick=askSignIn;
-  const nm=$('#userName'); if(nm) nm.textContent = editable ? 'Shared map' : 'Shared \u00b7 read-only';
+  const nm=$('#userName'); if(nm) nm.textContent = editable ? '共享导图' : '共享 · 只读';
   pill.title = editable
     ? 'Editing a shared map - changes are visible to everyone with access'
     : 'Viewing a shared map - read-only';
@@ -19252,7 +19249,7 @@ function showUserPill(){
   } else useInitial();
   $('#userName').textContent = login;
   $('#userSignOut').onclick = ()=>{
-    if(confirm('Sign out of MindSpark? Your maps stay safely in your '+forgeName()+' repo.')){
+    if(confirm('退出 MindSpark 登录？导图仍保存在你的 '+forgeName()+' 仓库中。')){
       CloudStore.logout();
       location.reload();
     }
@@ -19433,7 +19430,7 @@ function startGithubLogin(){
     : (Date.now().toString(36)+Math.random().toString(36).slice(2));
   const err=$('#ghError');
   if(!CloudStore._setItemSafe('mindspark:oauth:state', rnd)){
-    if(err) err.textContent = 'Could not start sign-in - your browser\'s local storage is full. Try clearing site data for this page and trying again.';
+    if(err) err.textContent = '无法启动登录，浏览器本地存储已满。请确认同步后清理此站点数据再试。';
     return;
   }
   const redirect = GH_OAUTH.workerUrl.replace(/\/+$/,'') + '/callback';
@@ -19444,7 +19441,7 @@ function startGithubLogin(){
     + '&state='        + encodeURIComponent(rnd);
   const w=620,h=720, left=Math.max(0,(screen.width-w)/2), top=Math.max(0,(screen.height-h)/2);
   const pop = window.open(url, 'mindspark_github_oauth', `width=${w},height=${h},left=${left},top=${top}`);
-  if(!pop){ if(err) err.textContent = 'Popup blocked - allow popups for this site, or use a token below.'; return; }
+  if(!pop){ if(err) err.textContent = '弹窗被阻止，请允许本站弹窗，或使用下方令牌登录。'; return; }
   watchOauthPopup(pop, ()=>{ try{ return localStorage.getItem('mindspark:oauth:state')===rnd; }catch(e){ return false; } }, showOauthSilentFailure);
 }
 
@@ -19614,7 +19611,7 @@ window.addEventListener('message', async (ev)=>{
   localStorage.removeItem('mindspark:oauth:state');
   const err=$('#ghError');
   if(d.error || !d.token){ if(err) err.textContent='GitHub sign-in failed'+(d.error?(': '+d.error):'')+'.'; return; }
-  if(!expected || d.state !== expected){ if(err) err.textContent='Sign-in could not be verified - please try again.'; return; }
+  if(!expected || d.state !== expected){ if(err) err.textContent='无法验证登录，请重试。'; return; }
   try{ await completeCloudLogin(d.token); }
   catch(e){ if(err) err.textContent = e.message || String(e); }
 });
@@ -19624,8 +19621,8 @@ function showLoginOverlay(opts){
   ov.style.display='flex';
   const note=$('#loginShareNote');
   if(note){
-    if(opts && opts.shared){ note.textContent='This map was shared with you. Sign in to open it.'; note.style.display='block'; }
-    else if(opts && opts.expired){ note.textContent='Your session expired. Sign in again to keep working - your maps are safe in your repository.'; note.style.display='block'; }
+    if(opts && opts.shared){ note.textContent='此导图已与你共享，请登录后打开。'; note.style.display='block'; }
+    else if(opts && opts.expired){ note.textContent='会话已过期，请重新登录。导图仍安全保存在仓库中。'; note.style.display='block'; }
     else if(opts && opts.unreachable){ note.textContent='Couldn’t reach '+forgeName()+' just now, so your saved sign-in was kept. Check your connection and reload - or sign in again below.'; note.style.display='block'; }
     else { note.style.display='none'; }
   }
@@ -19668,14 +19665,14 @@ function showLoginOverlay(opts){
   // One sign-in path for every pane - only the inputs differ.
   const attempt=async(btn, errEl, tokenEl, forgeId, instanceEl)=>{
     const tok=(tokenEl.value||'').trim();
-    if(!tok){ errEl.textContent='Paste your token first.'; return; }
-    if(instanceEl && !(instanceEl.value||'').trim()){ errEl.textContent='Enter your instance URL first.'; return; }
-    errEl.textContent=''; btn.disabled=true; btn.textContent='Signing in…';
+    if(!tok){ errEl.textContent='请先粘贴访问令牌。'; return; }
+    if(instanceEl && !(instanceEl.value||'').trim()){ errEl.textContent='请先输入实例地址。'; return; }
+    errEl.textContent=''; btn.disabled=true; btn.textContent='正在登录…';
     try{
       await completeCloudLogin(tok, forgeId, instanceEl ? instanceEl.value : null);
     }catch(e){
       errEl.textContent = e.message || String(e);
-      btn.disabled=false; btn.textContent='Sign in';
+      btn.disabled=false; btn.textContent='登录';
     }
   };
   const doLogin=()=>attempt(sign, err, pat, 'github', null);
@@ -19848,21 +19845,21 @@ async function copyShareLink(){
     if(navigator.clipboard?.writeText){
       navigator.clipboard.writeText(url).then(finish, ()=>showShareFallback(url));
     } else showShareFallback(url);
-  }catch(e){ toast('Could not build share link'); }
+  }catch(e){ toast('无法创建分享链接'); }
 }
 function showShareFallback(url){
   document.querySelectorAll('.share-fallback').forEach(p=>p.remove());
   const m=document.createElement('div'); m.className='var-form share-fallback';
   m.innerHTML=`<div class="vf-backdrop"></div><div class="vf-card">
-    <button class="vf-close">×</button><h2>Read-only share link</h2>
-    <p class="vf-sub">Copy this link and send it to anyone - they can view (not edit) this map, no account needed.</p>
+    <button class="vf-close">×</button><h2>只读分享链接</h2>
+    <p class="vf-sub">复制此链接发送给他人，无需账号即可查看（不可编辑）导图。</p>
     <textarea class="vf-input" rows="4" readonly style="width:100%">${escapeHtml(url)}</textarea>
-    <div class="vf-actions"><button class="vf-go primary">Copy</button></div></div>`;
+    <div class="vf-actions"><button class="vf-go primary">复制</button></div></div>`;
   document.body.appendChild(m);
   m.addEventListener('mousedown',e=>e.stopPropagation());
   const ta=m.querySelector('textarea'); ta.focus(); ta.select();
   const close=()=>m.remove();
-  m.querySelector('.vf-go').onclick=()=>{ ta.select(); try{document.execCommand('copy'); toast('Copied');}catch(e){} close(); };
+  m.querySelector('.vf-go').onclick=()=>{ ta.select(); try{document.execCommand('copy'); toast('已复制');}catch(e){} close(); };
   m.querySelector('.vf-close').onclick=close;
   m.querySelector('.vf-backdrop').onclick=close;
 }
@@ -19904,9 +19901,9 @@ function showSharedBanner(){
   if($('#sharedBanner')) return;
   const b=document.createElement('div'); b.id='sharedBanner'; b.className='shared-banner';
   b.innerHTML=`<span class="sb-eye">👁</span>
-    <span class="sb-text">You're viewing a shared map - <b>read-only</b></span>
-    <button class="sb-copy" id="sbCopy">Make an editable copy</button>
-    <a class="sb-brand" href="${location.origin+location.pathname}" title="Open MindSpark">MindSpark</a>`;
+    <span class="sb-text">你正在查看共享导图 - <b>只读</b></span>
+    <button class="sb-copy" id="sbCopy">创建可编辑副本</button>
+    <a class="sb-brand" href="${location.origin+location.pathname}" title="打开 MindSpark">MindSpark</a>`;
   document.body.appendChild(b);
   _setBannerHeightVar(b);
   b.addEventListener('mousedown',e=>e.stopPropagation());
@@ -19921,16 +19918,16 @@ async function consumePendingImport(){
   try{ sessionStorage.removeItem('mindspark:pendingImport'); }catch(e){}
   let p; try{ p=JSON.parse(raw); }catch(e){ return false; }
   const id=uid();
-  map=sanitizeMapData({ id, title:(p.title||'Shared map')+' (copy)', titleAuto:false, color:p.color||'#e0613a',
+  map=sanitizeMapData({ id, title:(p.title||'Shared map')+'（副本）', titleAuto:false, color:p.color||'#e0613a',
         style:p.style, layout:p.layout, rootId:p.rootId, nodes:p.nodes||{},
         links:p.links||[], vars:p.vars||{}, updated:Date.now(),
         layoutParams:p.layoutParams, layoutConfig:p.layoutConfig, styleConfig:p.styleConfig, lookConfig:p.lookConfig, themeConfig:p.themeConfig });   // an editable copy keeps the map's settings - layoutParams included: without it a tree-table preset's spacing reverted to the default
   sel=map.rootId; history=[]; hpos=-1; pushHistory();
   $('#mapTitle').value=map.title;
   render(); fit();
-  if(typeof Store!=='undefined' && Store){ try{ await Store.save(map); }catch(e){ console.warn('saving the editable copy failed:', e.message); toast('Copy created, but saving failed - it is local only'); } }
+  if(typeof Store!=='undefined' && Store){ try{ await Store.save(map); }catch(e){ console.warn('saving the editable copy failed:', e.message); toast('已创建副本，但保存失败，目前仅在本地'); } }
   refreshList();
-  toast('Editable copy created');
+  toast('已创建可编辑副本');
   return true;
 }
 
@@ -19966,12 +19963,12 @@ const Collab = (function(){
     if(!layer){ layer=document.createElement('div'); layer.id='collabCursors'; document.body.appendChild(layer); }
     if(!pill){ pill=document.createElement('div'); pill.id='collabPill'; pill.style.display='none';
       pill.innerHTML='<span class="cp-dots"></span><span class="cp-txt"></span>'
-        +'<button class="cp-save" title="Save your own editable copy to your maps">Save a copy</button>'
-        +'<button class="cp-link" title="Copy invite link">🔗</button>'
-        +'<button class="cp-stop" title="Leave live session">✕</button>';
+        +'<button class="cp-save" title="将可编辑副本保存到我的导图">保存副本</button>'
+        +'<button class="cp-link" title="复制邀请链接">🔗</button>'
+        +'<button class="cp-stop" title="退出实时会话">✕</button>';
       document.body.appendChild(pill);
       pill.querySelector('.cp-stop').onclick=()=>stop(true);
-      pill.querySelector('.cp-link').onclick=()=>{ copyLink(); toast('Invite link copied'); };
+      pill.querySelector('.cp-link').onclick=()=>{ copyLink(); toast('邀请链接已复制'); };
       pill.querySelector('.cp-save').onclick=()=>saveCopy();
     }
   }
@@ -19982,7 +19979,7 @@ const Collab = (function(){
     const dots=pill.querySelector('.cp-dots'); dots.innerHTML='';
     const add=(c,t)=>{ const d=document.createElement('i'); d.className='cp-dot'; d.style.background=c; d.title=t; dots.appendChild(d); };
     add(me?me.color:'#999','You');
-    if(!active){ pill.querySelector('.cp-txt').textContent='Reconnecting…'; }
+    if(!active){ pill.querySelector('.cp-txt').textContent='重新连接中…'; }
     else {
       peers.forEach(p=>add(p.color, p.name||'Guest'));
       const n=peers.size+1;
@@ -19992,8 +19989,8 @@ const Collab = (function(){
   }
 
   function startHost(){
-    if(!map||!map.id){ toast('Open a map first'); return; }
-    if(room){ copyLink(); toast('Invite link copied'); return; }
+    if(!map||!map.id){ toast('请先打开导图'); return; }
+    if(room){ copyLink(); toast('邀请链接已复制'); return; }
     joiner=false; firstSnap=false; connect(map.id, true);
   }
   function join(roomId){ joiner=true; firstSnap=true; connect(roomId, false); }
@@ -20007,7 +20004,7 @@ const Collab = (function(){
     await ensureCollabIdentity();   // so wsUrl() can carry the identity (refreshed on every reopen); a no-op when nobody is signed in
     if(room!==r || ws) return;      // left, or already reopened, while that ran
     const url=wsUrl(r);
-    if(!url){ toast('Live editing isn’t configured'); room=null; return; }
+    if(!url){ toast('未配置实时编辑'); room=null; return; }
     let sock;
     try{ sock=new WebSocket(url); }catch(e){ dropped(); return; }
     ws=sock;
@@ -20020,10 +20017,10 @@ const Collab = (function(){
       clearTimers();
       pingTimer=setInterval(()=>send({t:'ping'}), 6000);   // heartbeat so peers know we’re alive
       reapTimer=setInterval(reapStale, 5000);              // drop cursors of peers gone silent (network drop)
-      if(again){ resync=true; toast('Live session reconnected'); }   // the welcome's snapshot is reconciled, then ours goes out
+      if(again){ resync=true; toast('实时会话已重新连接'); }   // the welcome's snapshot is reconciled, then ours goes out
       else {
         shadow=snap();
-        if(hostMode){ send({t:'snapshot', map:snap()}); copyLink(); toast('Live session started - link copied'); }
+        if(hostMode){ send({t:'snapshot', map:snap()}); copyLink(); toast('实时会话已启动，链接已复制'); }
       }
       bindCursor(); updatePill(); if(!looping) loop();
     };
@@ -20041,7 +20038,7 @@ const Collab = (function(){
     clearCursors(); peers.clear(); parts.clear();
     if(!room){ updatePill(); return; }
     if(!opened){                    // never got in: refused, or no network at all
-      room=null; updatePill(); toast('Could not connect to the live session'); return;
+      room=null; updatePill(); toast('无法连接实时会话'); return;
     }
     updatePill();                   // "Reconnecting..." - edits made meanwhile are kept and sent on reconnect
     retryTimer=setTimeout(()=>{ retryTimer=0; open(); }, RETRY_MS[Math.min(retries, RETRY_MS.length-1)]);
@@ -20051,7 +20048,7 @@ const Collab = (function(){
     clearTimers(); clearTimeout(retryTimer); retryTimer=0;
     const s=ws; ws=null; room=null; active=false; opened=false; resync=false; awaitingRoomSnap=false;
     if(s){ try{ s.close(); }catch(e){} }
-    peers.clear(); parts.clear(); clearCursors(); updatePill(); if(notify) toast('Left live session');
+    peers.clear(); parts.clear(); clearCursors(); updatePill(); if(notify) toast('已退出实时会话');
   }
   // Sends one message, in parts if it is too large for one. Returns whether it went.
   function send(o){
@@ -20061,7 +20058,7 @@ const Collab = (function(){
       if(s.length<=COLLAB_PART_CHARS){ ws.send(s); return true; }
       const pieces=collabSplit(s, o.t, ((me&&me.id)||'me')+'-'+(++partSeq));
       if(!pieces.length){
-        if(!warnedTooBig){ warnedTooBig=true; toast('This map is too large to share live - collaborators may not see some changes'); }
+        if(!warnedTooBig){ warnedTooBig=true; toast('导图过大，协作者可能无法看到部分更改'); }
         return false;
       }
       for(const p of pieces) ws.send(JSON.stringify(p));
@@ -20069,7 +20066,7 @@ const Collab = (function(){
     }catch(e){ console.warn('live-session send failed; this edit was not broadcast:', e.message); return false; }
   }
   function link(){ return location.origin+location.pathname+'#live='+room; }
-  function copyLink(){ try{ navigator.clipboard.writeText(link()); }catch(e){ console.warn('clipboard write failed:', e.message); toast('Could not copy - copy the link from the address bar'); } }
+  function copyLink(){ try{ navigator.clipboard.writeText(link()); }catch(e){ console.warn('clipboard write failed:', e.message); toast('复制失败，请从地址栏复制链接'); } }
 
   function onMessage(data){
     let m;
@@ -20217,7 +20214,7 @@ const Collab = (function(){
     if(!map){ return; }
     try{ sessionStorage.setItem('mindspark:pendingImport', JSON.stringify(_shareePayload(map))); }catch(e){}
     stop(false);
-    toast('Opening your copy…');
+    toast('正在打开你的副本…');
     location.href = location.origin + location.pathname;
   }
 
@@ -20247,7 +20244,7 @@ function leaveLiveForSwitch(){
     return false;
   }
   // Host: confirm before disconnecting collaborators.
-  if(!confirm('Leave the live session? Your collaborators will be disconnected from this map.')) return false;
+  if(!confirm('退出实时会话？协作者将与导图断开连接。')) return false;
   Collab.stop(false); toast('Left the live session');
   return true;
 }
@@ -20311,7 +20308,7 @@ function rememberSharedMap(entry){
   if(at>=0) a[at]=rec; else a.unshift(rec);
   _saveSharedStore(a);
 }
-function forgetSharedMap(id){ _saveSharedStore(_sharedStore().filter(x=>x.id!==id)); refreshList(); toast('Removed from list'); }
+function forgetSharedMap(id){ _saveSharedStore(_sharedStore().filter(x=>x.id!==id)); refreshList(); toast('已从列表移除'); }
 function openSharedFromLibrary(sm){ openSharedInPlace(sm.id, sm.token); }
 // ---- "Shared by me" library: maps you've published; opening one connects to the LIVE
 // shared copy (polling + merge) so you actually see collaborators' edits. ----
@@ -20326,22 +20323,22 @@ function rememberSharedByMe(entry){
   _saveSharedByMeStore(a);
   if(typeof refreshList==='function') refreshList();
 }
-function forgetSharedByMe(room){ _saveSharedByMeStore(_sharedByMeStore().filter(x=>x.room!==room)); refreshList(); toast('Removed from Shared by me'); }
+function forgetSharedByMe(room){ _saveSharedByMeStore(_sharedByMeStore().filter(x=>x.room!==room)); refreshList(); toast('已从我的分享中移除'); }
 function openSharedByMeRowMenu(btn, sm){
   if(_rowPop && _rowPop._for==='sbm:'+sm.room){ closeRowMenu(); return; }
   if(typeof closeAllMenus==='function') closeAllMenus();
   closeRowMenu();
   const pop=document.createElement('div'); pop.className='row-pop'; pop._for='sbm:'+sm.room;
-  pop.innerHTML='<button data-a="open"><span class="rp-ic">\u2197</span>Open live copy</button>'+
-    '<button data-a="copyedit"><span class="rp-ic">\u270F\uFE0F</span>Copy edit link</button>'+
-    (accessControlAvailable()?'<button data-a="access"><span class="rp-ic">\uD83D\uDD10</span>Manage access</button>':'')+
-    '<button data-a="forget" class="danger"><span class="rp-ic">\u2715</span>Remove from list</button>';
+  pop.innerHTML='<button data-a="open"><span class="rp-ic">↗</span>打开实时副本</button>'+
+    '<button data-a="copyedit"><span class="rp-ic">✏️</span>复制编辑链接</button>'+
+    (accessControlAvailable()?'<button data-a="access"><span class="rp-ic">🔐</span>管理访问权限</button>':'')+
+    '<button data-a="forget" class="danger"><span class="rp-ic">✕</span>从列表移除</button>';
   pop.style.visibility='hidden'; pop.style.left='-9999px'; pop.style.top='-9999px';
   document.body.appendChild(pop);
   positionRowPop(pop, btn);
   const editLink=location.origin+location.pathname+'#shared='+sm.room+':'+sm.token;
   pop.querySelector('[data-a="open"]').onclick=ev=>{ ev.stopPropagation(); closeRowMenu(); openSharedInPlace(sm.room, sm.token); };
-  pop.querySelector('[data-a="copyedit"]').onclick=async ev=>{ ev.stopPropagation(); closeRowMenu(); try{ await navigator.clipboard.writeText(editLink); toast('Edit link copied'); }catch(e){} };
+  pop.querySelector('[data-a="copyedit"]').onclick=async ev=>{ ev.stopPropagation(); closeRowMenu(); try{ await navigator.clipboard.writeText(editLink); toast('编辑链接已复制'); }catch(e){} };
   const sbmAc=pop.querySelector('[data-a="access"]');
   if(sbmAc) sbmAc.onclick=ev=>{ ev.stopPropagation(); closeRowMenu(); openAccessPanel(sm.room); };
   pop.querySelector('[data-a="forget"]').onclick=ev=>{ ev.stopPropagation(); closeRowMenu(); forgetSharedByMe(sm.room); };
@@ -20354,26 +20351,26 @@ function openSharedRowMenu(btn, sm){
   closeRowMenu();
   const room=sm.room||sm.id;
   const pop=document.createElement('div'); pop.className='row-pop'; pop._for=key;
-  pop.innerHTML='<button data-a="open"><span class="rp-ic">\u2197</span>Open</button>'+
-    (sm.token?'<button data-a="copyedit"><span class="rp-ic">\u270F\uFE0F</span>Copy edit link</button>':'')+
-    '<button data-a="copyview"><span class="rp-ic">\uD83D\uDD17</span>Copy view link</button>'+
-    (sm.mine && accessControlAvailable()?'<button data-a="access"><span class="rp-ic">\uD83D\uDD10</span>Manage access</button>':'')+
-    '<button data-a="forget" class="danger"><span class="rp-ic">\u2715</span>Remove from list</button>';
+  pop.innerHTML='<button data-a="open"><span class="rp-ic">↗</span>打开</button>'+
+    (sm.token?'<button data-a="copyedit"><span class="rp-ic">✏️</span>复制编辑链接</button>':'')+
+    '<button data-a="copyview"><span class="rp-ic">🔗</span>复制查看链接</button>'+
+    (sm.mine && accessControlAvailable()?'<button data-a="access"><span class="rp-ic">🔐</span>管理访问权限</button>':'')+
+    '<button data-a="forget" class="danger"><span class="rp-ic">✕</span>从列表移除</button>';
   pop.style.visibility='hidden'; pop.style.left='-9999px'; pop.style.top='-9999px';
   document.body.appendChild(pop);
   positionRowPop(pop, btn);
   const base=location.origin+location.pathname+'#shared='+room;
   pop.querySelector('[data-a="open"]').onclick=ev=>{ ev.stopPropagation(); closeRowMenu(); openSharedInPlace(room, sm.token); };
-  const ce=pop.querySelector('[data-a="copyedit"]'); if(ce) ce.onclick=async ev=>{ ev.stopPropagation(); closeRowMenu(); try{ await navigator.clipboard.writeText(base+':'+sm.token); toast('Edit link copied'); }catch(e){} };
-  pop.querySelector('[data-a="copyview"]').onclick=async ev=>{ ev.stopPropagation(); closeRowMenu(); try{ await navigator.clipboard.writeText(base); toast('View link copied'); }catch(e){} };
+  const ce=pop.querySelector('[data-a="copyedit"]'); if(ce) ce.onclick=async ev=>{ ev.stopPropagation(); closeRowMenu(); try{ await navigator.clipboard.writeText(base+':'+sm.token); toast('编辑链接已复制'); }catch(e){} };
+  pop.querySelector('[data-a="copyview"]').onclick=async ev=>{ ev.stopPropagation(); closeRowMenu(); try{ await navigator.clipboard.writeText(base); toast('查看链接已复制'); }catch(e){} };
   const ac=pop.querySelector('[data-a="access"]'); if(ac) ac.onclick=ev=>{ ev.stopPropagation(); closeRowMenu(); openAccessPanel(room); };
   pop.querySelector('[data-a="forget"]').onclick=ev=>{ ev.stopPropagation(); closeRowMenu(); if(sm.mine) forgetSharedByMe(room); else forgetSharedMap(room); };
   armRowPop(pop, btn);
 }
 // Publish the current map to the cloud store; returns a short #shared=<id> link.
 async function publishSharedMap(){
-  if(!map || !map.id){ toast('Open a map first'); return; }
-  if(!sharedApiUrl(map.id)){ toast('Cloud sharing isn\u2019t configured'); return; }
+  if(!map || !map.id){ toast('请先打开导图'); return; }
+  if(!sharedApiUrl(map.id)){ toast('未配置云端分享'); return; }
   // Publishing still works without a verified identity, but on materially weaker
   // terms: the worker claims the room by edit-token instead of creating an ACL,
   // so linkAccess falls back to plain 'edit' and the edit-auth upgrade below
@@ -20398,7 +20395,7 @@ async function publishSharedMap(){
     }
     if(!r.ok) throw new Error('HTTP '+r.status);
     const editLink=location.origin+location.pathname+'#shared='+room+':'+map._editToken;
-    try{ await navigator.clipboard.writeText(editLink); }catch(e){ console.warn('clipboard write failed:', e.message); toast('Could not copy the edit link'); }
+    try{ await navigator.clipboard.writeText(editLink); }catch(e){ console.warn('clipboard write failed:', e.message); toast('无法复制编辑链接'); }
     map._shareRoom = room;
     // New editable shares require collaborators to sign in (legacy links stay anonymous
     // until re-shared). Owner-only route: without an identity it 401s, so don't pretend.
@@ -20442,12 +20439,12 @@ async function _resolveCollaborator(login){
 function _accessRoomId(){ return (map && (map._cloudView || map._shareRoom || map.id)) || null; }
 async function openAccessPanel(roomId){
   roomId = roomId || _accessRoomId();
-  if(!roomId){ toast('Publish or open a shared map first'); return; }
-  if(!sharedApiUrl(roomId)){ toast('Cloud sharing isn\u2019t configured'); return; }
+  if(!roomId){ toast('请先发布或打开共享导图'); return; }
+  if(!sharedApiUrl(roomId)){ toast('未配置云端分享'); return; }
   const acl=await accessApi(roomId,'acl',{method:'GET'});
-  if(acl.status===401){ toast('Sign in to manage access'); return; }
-  if(acl.status===403){ toast('Only the map owner can manage access'); return; }
-  if(!acl.ok){ toast('Couldn\u2019t load access settings - publish the map first'); return; }
+  if(acl.status===401){ toast('请登录后管理访问权限'); return; }
+  if(acl.status===403){ toast('仅导图所有者可管理访问权限'); return; }
+  if(!acl.ok){ toast('无法加载权限设置，请先发布导图'); return; }
   _renderAccessPanel(roomId, acl.d);
 }
 function _timeAgo(ts){
@@ -20468,27 +20465,27 @@ function _renderAccessPanel(roomId, data){
     const mem=members[id]||{};
     return '<div class="am-row"><span class="am-who">@'+escapeHtml(mem.login||id)+'</span>'+
       '<span class="am-role">'+(mem.role==='viewer'?'Viewer':'Editor')+'</span>'+
-      '<button class="am-rm" data-id="'+escapeHtml(id)+'">Remove</button></div>';
-  }).join('') || '<div class="am-empty">No named collaborators yet.</div>';
+      '<button class="am-rm" data-id="'+escapeHtml(id)+'">移除</button></div>';
+  }).join('') || '<div class="am-empty">暂无指定协作者。</div>';
   const vis=data.visitors||{};
   const vkeys=Object.keys(vis).sort((a,b)=>(vis[b].lastSeen||0)-(vis[a].lastSeen||0));
   const visitorsHtml = vkeys.length ? (
-    '<div class="am-sec"><div class="am-lbl">Recently opened by</div><div class="am-vis">'+
+    '<div class="am-sec"><div class="am-lbl">最近访问者</div><div class="am-vis">'+
     vkeys.map(id=>'<div class="am-visrow"><span class="am-who">@'+escapeHtml(vis[id].login||id)+'</span>'+
       '<span class="am-vtime">'+_timeAgo(vis[id].lastSeen)+'</span></div>').join('')+
     '</div></div>') : '';
-  ov.innerHTML='<div class="am-card"><div class="am-head"><b>Manage access</b><button class="am-x" aria-label="Close">\u00d7</button></div>'+
-    '<div class="am-sec"><div class="am-lbl">Anyone with the link</div><div class="am-link">'+
-      '<label><input type="radio" name="amlink" value="none" '+(level==='none'?'checked':'')+'> No access</label>'+
-      '<label><input type="radio" name="amlink" value="view" '+(level==='view'?'checked':'')+'> Can view</label>'+
-      '<label><input type="radio" name="amlink" value="edit" '+(level==='edit'?'checked':'')+'> Can edit</label>'+
+  ov.innerHTML='<div class="am-card"><div class="am-head"><b>管理访问权限</b><button class="am-x" aria-label="关闭">×</button></div>'+
+    '<div class="am-sec"><div class="am-lbl">拥有链接的任何人</div><div class="am-link">'+
+      '<label><input type="radio" name="amlink" value="none" '+(level==='none'?'checked':'')+'> 禁止访问</label>'+
+      '<label><input type="radio" name="amlink" value="view" '+(level==='view'?'checked':'')+'> 可查看</label>'+
+      '<label><input type="radio" name="amlink" value="edit" '+(level==='edit'?'checked':'')+'> 可编辑</label>'+
     '</div>'+
     '<label class="am-auth"><input type="checkbox" class="am-reqauth" '+(requireAuth?'checked':'')+' '+(level==='none'?'disabled':'')+'> Require '+forgeName()+' sign-in to open</label>'+
     '</div>'+
-    '<div class="am-sec"><div class="am-lbl">Collaborators</div><div class="am-list">'+rows+'</div>'+
+    '<div class="am-sec"><div class="am-lbl">协作者</div><div class="am-list">'+rows+'</div>'+
       '<div class="am-add"><input class="am-user" type="text" placeholder="'+forgeName()+' username" autocomplete="off">'+
-      '<select class="am-newrole"><option value="editor">Editor</option><option value="viewer">Viewer</option></select>'+
-      '<button class="am-addbtn">Add</button></div></div>'+
+      '<select class="am-newrole"><option value="editor">编辑者</option><option value="viewer">查看者</option></select>'+
+      '<button class="am-addbtn">添加</button></div></div>'+
     visitorsHtml+
     '<div class="am-foot">Owner: @'+escapeHtml(data.ownerLogin||data.ownerId||'')+'</div></div>';
   document.body.appendChild(ov);
@@ -20512,7 +20509,7 @@ function _renderAccessPanel(roomId, data){
   ov.querySelector('.am-reqauth').onchange=applyLink;
   ov.querySelectorAll('.am-rm').forEach(b=>b.onclick=async()=>{
     const res=await accessApi(roomId,'acl/'+encodeURIComponent(b.dataset.id),{method:'DELETE'});
-    if(res&&res.ok) openAccessPanel(roomId); else toast('Couldn\u2019t remove collaborator');
+    if(res&&res.ok) openAccessPanel(roomId); else toast('无法移除协作者');
   });
   ov.querySelector('.am-addbtn').onclick=async()=>{
     const login=ov.querySelector('.am-user').value; const role=ov.querySelector('.am-newrole').value;
@@ -20582,9 +20579,9 @@ async function _recoverCloudSave(ce){
     try{ _saveSharedStore(_sharedStore().filter(x=>x.id!==baseId)); }catch(e){}   // drop the dead base-room entry
     const link=location.origin+location.pathname+'#shared='+room+':'+token;
     try{ window.history.replaceState(null,'',link); }catch(e){}
-    try{ await navigator.clipboard.writeText(link); }catch(e){ console.warn('clipboard write failed:', e.message); toast('Could not copy the link'); }
+    try{ await navigator.clipboard.writeText(link); }catch(e){ console.warn('clipboard write failed:', e.message); toast('无法复制链接'); }
     _cloudPollSig=JSON.stringify(_shareePayload(map)); _cloudPollRev=null; stopCloudPoll(); startCloudPoll(room);
-    toast('Old share link was out of sync - created a fresh editable link (copied). Re-share it with collaborators.');
+    toast('旧分享链接已失效，已创建并复制新编辑链接，请重新分享。');
     return true;
   } finally { map._healing=false; }
 }
@@ -20611,10 +20608,10 @@ async function _doCloudSave(ce, retried){
   if(_cloudRetryTimer){ clearTimeout(_cloudRetryTimer); _cloudRetryTimer=0; }   // this run is the retry
   const target=map;
   const url=sharedApiUrl(ce.id);
-  if(!url){ $('#saveText').textContent='Save failed'; return; }
+  if(!url){ $('#saveText').textContent='保存失败'; return; }
   const cur=_shareePayload(map);
   const ops=cloudDiff(map._cloudBase||cur, cur);
-  if(!ops.length){ _cloudSaveSettled(); $('#savePill').classList.remove('saving'); $('#saveText').textContent='Saved'; return; }
+  if(!ops.length){ _cloudSaveSettled(); $('#savePill').classList.remove('saving'); $('#saveText').textContent='已保存'; return; }
   try{
     const r=await _collabFetch(url, { method:'PATCH', headers:{'Content-Type':'application/json','X-Edit-Token':ce.token}, body:JSON.stringify({ops}) });
     if(!r.ok) throw new Error('HTTP '+r.status);
@@ -20625,17 +20622,17 @@ async function _doCloudSave(ce, retried){
     if(res && res.map) _noteCloudRev(r); else _cloudPollRev=null;   // what we hold is that revision
     nudgeCloudPoll();
     _cloudSaveSettled();
-    $('#savePill').classList.remove('saving'); $('#saveText').textContent='Saved';
+    $('#savePill').classList.remove('saving'); $('#saveText').textContent='已保存';
   }catch(e){
     if(!retried && /\b403\b/.test(String(e.message))){
       if(await _recoverCloudSave(ce)) return _doCloudSave(map._cloudEdit, true);
       _cloudSaveFailed(target, false);
-      $('#savePill').classList.remove('saving'); $('#saveText').textContent='Save failed';
-      toast('This shared link is out of sync. Ask the map owner for a fresh edit link.');
+      $('#savePill').classList.remove('saving'); $('#saveText').textContent='保存失败';
+      toast('此共享链接已不同步，请向导图所有者索取新链接。');
       return;
     }
     console.warn('shared map save failed:', e && e.message);
-    $('#savePill').classList.remove('saving'); $('#saveText').textContent = _cloudFails ? 'Not saved - retrying' : 'Retrying…';
+    $('#savePill').classList.remove('saving'); $('#saveText').textContent = _cloudFails ? '未保存 - 正在重试' : '正在重试…';
     // Said once per run of failures, not on every retry.
     if(!_cloudFails) toast('Couldn’t save the shared map ('+(e.message||e)+') - retrying. Keep this tab open until it says Saved.');
     _cloudSaveFailed(target, true);
@@ -20646,7 +20643,7 @@ function scheduleCloudSave(){
   if(map._opening) return;                    // just opened this shared map - not a user edit
   const cur=_shareePayload(map);
   if(!cloudDiff(map._cloudBase||cur, cur).length) return;   // nothing actually changed - don't flash "Saving…"
-  $('#savePill').classList.add('saving'); $('#saveText').textContent='Saving…';
+  $('#savePill').classList.add('saving'); $('#saveText').textContent='保存中…';
   clearTimeout(_cloudSaveTimer);
   _cloudSaveTimer=setTimeout(()=>{ _cloudSaveTimer=0; _doCloudSave(ce); }, 1200);
 }
@@ -20753,7 +20750,7 @@ function showCloudEditBanner(){
   if($('#cloudEditBanner')) return;
   const b=document.createElement('div'); b.id='cloudEditBanner'; b.className='shared-banner';
   b.innerHTML='<span class="sb-eye">\u270F\uFE0F</span>'
-    +'<span class="sb-text">You\u2019re editing a <b>shared</b> map - changes save for everyone with the link</span>';
+    +'<span class="sb-text">你正在编辑 <b>共享</b> 导图，更改对拥有链接的用户生效</span>';
   document.body.appendChild(b);
   _setBannerHeightVar(b);
 }
@@ -20822,7 +20819,7 @@ async function openSharedInPlace(id, token){
   exitSharedMode();            // clear any previous shared banner/poll
   showSharedPill(!!token);     // set the shared pill NOW so the username doesn't flash during the fetch
   const data=await _fetchSharedMap(id);
-  if(!data){ toast('Couldn\u2019t open the shared map'); if(typeof CloudStore!=='undefined' && CloudStore.user) showUserPill(); return false; }
+  if(!data){ toast('无法打开共享导图'); if(typeof CloudStore!=='undefined' && CloudStore.user) showUserPill(); return false; }
   _applySharedMap(id, token, data);
   refreshList();               // keep the sidebar populated + highlight the shared row
   try{ window.history.replaceState(null,'', location.origin+location.pathname+'#shared='+id+(token?(':'+token):'')); }catch(e){}

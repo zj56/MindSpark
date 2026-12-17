@@ -11,7 +11,7 @@ describe('the creation menu offers what the store can make', () => {
 
   test('a store with folders offers both, map first', () => {
     assert.deepEqual(items(true).map(i => i.action), ['map', 'folder']);
-    assert.deepEqual(items(true).map(i => i.label), ['New mind map', 'New folder']);
+    assert.deepEqual(items(true).map(i => i.label), ['新建思维导图', '新建文件夹']);
   });
 
   test('a host store without folder methods is only offered a map', () => {

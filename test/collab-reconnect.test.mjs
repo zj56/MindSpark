@@ -194,7 +194,7 @@ describe('a live session survives a dropped connection', () => {
     assert.equal(h.intervals(), 2, 'heartbeat and reaper');
     ws.drop();
     assert.equal(h.intervals(), 0, 'cleared with the socket');
-    assert.equal(h.pill().querySelector('.cp-txt').textContent, 'Reconnecting…');
+    assert.equal(h.pill().querySelector('.cp-txt').textContent, '重新连接中…');
     assert.equal(h.Collab.isActive(), true, 'still in the session');
     await h.advance(999);
     assert.equal(h.sockets.length, 1, 'not before the back-off');
@@ -236,7 +236,7 @@ describe('a live session survives a dropped connection', () => {
     h.sockets[0].drop();
     await h.advance(120000);
     assert.equal(h.sockets.length, 1);
-    assert.ok(h.toasts.includes('Could not connect to the live session'));
+    assert.ok(h.toasts.includes('无法连接实时会话'));
     assert.equal(h.Collab.isActive(), false);
   });
 

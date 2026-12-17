@@ -204,7 +204,7 @@ describe('appearance controls share their apply functions', () => {
     const { setOverviewCollapsed, isOverviewCollapsed } = loadFns(['setOverviewCollapsed', 'isOverviewCollapsed'], { $: d.$, localStorage: d.localStorage });
     setOverviewCollapsed(true);
     assert.equal(isOverviewCollapsed(), true);
-    assert.equal(d.els.overviewToggle.title, 'Expand overview');
+    assert.equal(d.els.overviewToggle.title, '展开缩略图');
     assert.equal(d.store.get('mindspark:overviewCollapsed'), '1');
     setOverviewCollapsed(false);
     assert.equal(isOverviewCollapsed(), false);
@@ -219,7 +219,7 @@ describe('appearance controls share their apply functions', () => {
     assert.ok(d.classes.has('zen-pinned'));
     assert.equal(d.store.get('mindspark:zenPinned'), '1');
     assert.ok(d.els.zenPin.cls.has('on'));
-    assert.equal(d.els.zenPin.title, 'Unpin toolbar');
+    assert.equal(d.els.zenPin.title, '取消固定工具栏');
     delete d.els.zenPin;   // any layout but zen
     setZenPinned(false);
     assert.ok(!d.classes.has('zen-pinned'));

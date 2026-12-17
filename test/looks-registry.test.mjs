@@ -126,7 +126,7 @@ describe('look registry', () => {
   });
 
   test('every name completes the panel\'s "I am" label', () => {
-    // public/app.js renders `<div class="tp-label">I am` and each card finishes
+    // public/app.js renders `<div class="tp-label">界面风格` and each card finishes
     // the sentence, which is why "Groot" needs no punchline of its own.
     //
     // The <br> is about how the text wraps, NOT about card geometry: every card
@@ -134,7 +134,7 @@ describe('look registry', () => {
     // with one line instead of two. (An earlier version of this comment claimed
     // the break kept the cards a uniform height. Measured in the browser, it
     // does not - which is what makes the exemption below cheap.)
-    assert.ok(APP.includes('<div class="tp-label">I am'),
+    assert.ok(APP.includes('<div class="tp-label">界面风格'),
       'the "I am" label is gone; the look names no longer read as sentences');
     for (const l of LOOKS) {
       if (!SINGLE_LINE_NAMES.includes(l.id)) {
